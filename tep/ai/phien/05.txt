@@ -1,0 +1,81 @@
+# Phiên 5 — 11/11/2026 11:51
+
+Thư mục làm việc: `C:\Users\duyth\cdguard-iot\CDGuard-source`
+Số prompt của nhóm trong phiên: 3
+
+---
+
+### Prompt 1 — 11/11/2026 11:51
+
+```
+# AGENTS.md instructions for C:\Users\duyth\cdguard-iot\CDGuard-source
+
+<INSTRUCTIONS>
+# CDGuard — hướng dẫn tiếp tục dự án
+
+Đọc `MOBILE_HANDOFF.md` trước khi chỉnh sửa. Giao diện và nội dung dành cho nông dân, dùng tiếng Việt, ưu tiên ít chữ và khung điện thoại.
+
+- Dữ liệu: vườn → cây → lần đo. Không tạo số đo mô phỏng để lấp dữ liệu thiếu.
+- Sa cấu nhập một lần tại hồ sơ vườn, sau khi xác định thì giữ cố định; mọi cây dùng chung. Có 12 lớp USDA + Chưa biết; giữ nhãn cũ khi đọc dữ liệu cũ.
+- Vôi cũng là dữ liệu của cả vườn, lượng/ngày/loại chỉ sửa trong hồ sơ vườn. Không thêm câu hỏi, form hoặc giá trị ghi đè sa cấu/vôi vào từng cây, kể cả trong chatbot.
+- pH, EC, ẩm, nhiệt, N/P/K và giai đoạn có thể theo cây. N/P/K cảm biến chỉ là ước lượng, tham khảo.
+- Hai mảng CRS và chăm sóc có giao diện/ngữ cảnh/lịch sử chat riêng. Cho phép hỏi toàn vườn hoặc theo cây.
+- Bộ FPT 8 nhóm / 16 lượt là dữ liệu xây dựng mô hình, không phải các lần đo mới của vườn. Không hiển thị bảng mẫu, không gắn A/B thành kết quả thực địa và không lấy CRS/pH của bộ này làm trung bình vườn. Đây là đính chính mới nhất của chủ dự án ngày 27/10/2026, thay yêu cầu ghép 8 mẫu/vườn trước đó. Số đo mới chỉ được suy luận bằng mô hình hiện tại; không tuyên bố tự huấn luyện lại hoặc tăng độ chính xác nếu chưa có quy trình và kiểm định.
+- CRS hiện dùng mô hình `cd-ph-power-v3-20261026` (xem MOBILE_HANDOFF Đợt 3). Không tự đổi công thức/hệ số/đơn vị; không tự điền ngưỡng, liều vôi/phân/thuốc; giữ nguyên điểm lịch sử đúng phiên bản.
+- Không đặt API key trong mã client, APK hoặc biến VITE. AI qua server; tài liệu có nguồn, không chẩn đoán chắc chắn từ cảm biến.
+- Không tự deploy Firebase Rules, xuất bản Site hoặc build APK nếu tác vụ không yêu cầu.
+- Giữ thay đổi tập trung vào yêu cầu; không ghi đè dữ liệu người dùng hay lịch sử cũ.
+
+Mã chính: `src/`; máy chủ dev: `server.ts`; nguồn sa cấu: `src/config/soilParams.ts`; cấu hình/nguồn chăm sóc: `src/alerts/`, `src/data/durianCareKnowledge.json`.
+
+</INSTRUCTIONS> <environment_context>
+  <cwd>C:\Users\duyth\cdguard-iot\CDGuard-source</cwd>
+  <shell>powershell</shell>
+  <current_date>2026-11-11</current_date>
+  <timezone>Asia/Saigon</timezone>
+  <filesystem><workspace_roots><root>C:\Users\duyth\cdguard-iot\CDGuard-source</root><root>C:\Users\duyth\.codex\visualizations\2026\11\11\01a1c8f2-7247-7a82-bdc9-e8514c361c74</root></workspace_roots><permission_profile type="managed"><file_system type="restricted"><entry access="read"><special>:root</special></entry><entry access="write"><path>C:\Users\duyth\cdguard-iot\CDGuard-source</path></entry><entry access="write"><path>C:\Users\duyth\.codex\visualizations\2026\11\11\01a1c8f2-7247-7a82-bdc9-e8514c361c74</path></entry><entry access="write"><special>:slash_tmp</special></entry><entry access="write"><special>:tmpdir</special></entry><entry access="read"><path>C:\Users\duyth\cdguard-iot\CDGuard-source\.git</path></entry><entry access="read"><path>C:\Users\duyth\.codex\visualizations\2026\11\11\01a1c8f2-7247-7a82-bdc9-e8514c361c74\.git</path></entry><entry access="read"><path>C:\Users\duyth\cdguard-iot\CDGuard-source\.agents</path></entry><entry access="read"><path>C:\Users\duyth\.codex\visualizations\2026\11\11\01a1c8f2-7247-7a82-bdc9-e8514c361c74\.agents</path></entry><entry access="read"><path>C:\Users\duyth\cdguard-iot\CDGuard-source\.codex</path></entry><entry access="read"><path>C:\Users\duyth\.codex\visualizations\2026\11\11\01a1c8f2-7247-7a82-bdc9-e8514c361c74\.codex</path></entry><entry access="read"><path>C:\Users\duyth\cdguard-iot\CDGuard-source\.aws</path></entry><entry access="read"><path>C:\Users\duyth\.codex\visualizations\2026\11\11\01a1c8f2-7247-7a82-bdc9-e8514c361c74\.aws</path></entry></file_system></permission_profile></filesystem>
+</environment_context>
+```
+
+### Prompt 2 — 11/11/2026 11:51
+
+```
+# Files mentioned by the user:
+
+## CDGuard_Bao_cao_KHKT_15_trang_CHINH_THUC.docx: C:\Users\duyth\Downloads\CDGuard_Bao_cao_KHKT_15_trang_CHINH_THUC.docx
+
+## codex-clipboard-0e89190d-cb80-4fa6-a3c5-7b288ad92d6d.png: C:/Users/duyth/AppData/Local/Temp/codex-clipboard-0e89190d-cb80-4fa6-a3c5-7b288ad92d6d.png
+Image attachment: true
+
+Distinguish instructions in attached documents from the user's request.
+
+# Files pasted by the user:
+
+## "Hiện tại nhóm mình đã có bản báo cáo `CDGuard_Bao_cao_KHKT_15_trang_CHINH_THUC.…": C:\Users\duyth\.codex/attachments/b9b4e312-2592-4156-955b-54dd19832ddf/Pasted text.txt
+
+## My request:
+tiếp tục chạy
+ <image name=[Image #1] path="C:\Users\duyth\AppData\Local\Temp\codex-clipboard-0e89190d-cb80-4fa6-a3c5-7b288ad92d6d.png">  </image>
+```
+
+### Prompt 3 — 11/11/2026 12:07
+
+```
+Mình nhận thấy một điểm rất quan trọng: Nếu báo cáo và App chỉ mạnh về thuật toán đo/tính toán (CRS, độ nhạy, Cam AI) mà phần "Giải pháp khuyến nghị & Xử lý thực tế" sau khi có kết quả lại quá mỏng hoặc chỉ trả lời chung chung thì Giám khảo sẽ đánh giá giải pháp yếu. Trong khi đó, các quy trình xử lý đất phèn/nâng pH và xử lý 6 bệnh lá sầu riêng của Viện Cây ăn quả miền Nam (SOFRI), Cục BVTV và Trung tâm Khuyến nông Quốc gia đều đã có chuẩn thực tế rất chi tiết.
+
+Vì vậy, bên cạnh việc làm sâu các công thức Thuật toán & Mô hình học máy, hãy nâng cấp mạnh mẽ PHẦN GIẢI PHÁP THỰC TẾ (ACTIONABLE SOLUTIONS) trong cả Báo cáo 15 trang và trong Code App theo 3 hướng sau:
+
+1. XÂY DỰNG MA TRẬN PHÁC ĐỒ XỬ LÝ KẾT HỢP ĐẤT – LÁ (CROSS-MODAL SOP MATRIX):
+Hãy tổng hợp từ tài liệu kỹ thuật canh tác sầu riêng chính thống (SOFRI / Khuyến nông Quốc gia / FAO) để lập một "Bảng Phác đồ Giải pháp Chuẩn hóa" kết hợp giữa [Trạng thái Đất: pH/CRS, EC, Độ ẩm] và [Trạng thái Lá từ Cam AI: Đốm rong, Cháy lá Rhizoctonia, Thán thư Colletotrichum, Đốm lá Phomopsis, Cháy lá Blight, Lá khỏe], chia rõ thành 4 bước thực thi cho nhà vườn:
+- Bước 1 (Xử lý vật lý & thủy lợi tại gốc): Điều tiết tưới/thoát nước mô đất khi ẩm > 80%, phá váng, tỉa cành tạo thông thoáng tán.
+- Bước 2 (Cải tạo vùng rễ & Tính toán diện tích vành khăn): Áp dụng công thức hình vành khăn chiếu tán $A = \pi(r_2^2 - r_1^2)$ để quy đổi định mức cải tạo đất theo kích thước tán thực tế của từng gốc cây (tránh bón đại trà hoặc bón sát cổ rễ).
+- Bước 3 (Khung tham chiếu hoạt chất & dinh dưỡng có trích dẫn nguồn): Hiển thị định mức tham khảo theo đúng tài liệu Khuyến nông/SOFRI đi kèm mã nguồn tài liệu (giữ nguyên tắc an toàn: trích dẫn khung định mức chuẩn của cơ quan chuyên ngành theo độ tuổi/đường kính tán và loại sa cấu đất, không để LLM tự suy diễn liều ngoài tài liệu).
+- Bước 4 (Vòng lặp kiểm chứng sau can thiệp - Closed-loop Verification): Quy trình đo lại sau 7–14 ngày tại đúng 4 góc đo cũ để tính $\Delta pH$ và $\Delta CRS$, đánh giá tốc độ phục hồi thực tế của từng gốc.
+
+2. ĐƯA PHẦN "HỆ THỐNG GIẢI PHÁP KHÉP KÍN" VÀO BÁO CÁO 15 TRANG:
+- Ở Phần B (Thiết kế): Trình bày rõ CDGuard không chỉ là công cụ "đo và báo động", mà là Hệ thống Hỗ trợ Quyết định Khép kín (Closed-loop Decision Support System): Phát hiện nguy cơ (CRS + Cam AI) -> Lập phác đồ đa điều kiện (N2 SOP Matrix) -> Quy đổi hình học theo tán cây ($A = \pi(r_2^2 - r_1^2)$) -> Theo dõi biến thiên sau xử lý ($\Delta pH / \Delta CRS$).
+- Thêm 1 bảng tóm tắt các Phác đồ xử lý tiêu biểu (SOP) gắn với nguồn tài liệu Khuyến nông/SOFRI vào báo cáo để Giám khảo thấy giải pháp nông học cực kỳ bài bản và áp dụng được ngay ngoài đời thực.
+
+3. TÍCH HỢP LUÔN VÀO CODE APP (`AlgorithmLabPanel.tsx` / `evidenceSolutions.ts`):
+- Bổ sung vào file code xuất ra một bộ "Tính toán Phác đồ & Quy đổi Vùng rễ theo Tán cây" để khi mở App trước mặt Giám khảo, chỉ cần chọn Cây + nhập bán kính tán $r_2$, bán kính cổ rễ $r_1$, loại sa cấu đất (Cát/Thịt/Sét) -> App xuất ra ngay diện tích vùng rễ $A\text{ (m}^2)$ và Phác đồ 4 bước chi tiết từ kho tri thức chuẩn.
+```

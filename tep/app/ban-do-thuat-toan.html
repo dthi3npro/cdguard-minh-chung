@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDGuard · Bản đồ thuật toán</title>
+<style>
+:root{color-scheme:dark;--page:#0b1715;--panel:#11221e;--line:#29443b;--bright:#deeee6;--mid:#adc7bb;--mint:#a7f4b6;--wire:#4b6b5e;--amber:#ffd280}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--bright);font:16px/1.5 "Segoe UI",system-ui,sans-serif}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}a{color:var(--mint)}[hidden]{display:none!important}
+main{max-width:1180px;margin:auto;padding:22px 22px 30px}.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.brand{font-weight:850;color:var(--mint);letter-spacing:.02em}.env{font-size:.8rem;color:var(--mid)}h1,h2,p{margin:0}h1{font-size:clamp(1.95rem,5vw,3.5rem);line-height:1.08;letter-spacing:-.05em;margin:14px 0 6px}.intro{color:var(--mid)}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 12px}.pickers,.actions{display:flex;gap:6px;flex-wrap:wrap}.actions{margin-left:auto}button{min-height:42px;border-radius:9px;border:1px solid var(--line);padding:7px 12px;background:var(--panel);color:var(--bright);font-weight:650;font-size:.92rem}button[aria-pressed=true]{border-color:#78b790;background:#203c2e;color:var(--mint)}button:disabled{opacity:.46;cursor:default}.fire{background:var(--mint);border-color:var(--mint);color:#10271a}
+.frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0e1e1a}.frame-head{display:flex;justify-content:space-between;gap:6px 12px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.84rem;color:var(--mid)}.light{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:7px}.frame-head strong{color:var(--bright)}
+.board{position:relative;background:radial-gradient(circle,#315347 1px,transparent 1px) 0 0/17px 17px;padding:22px;--cols:4}.grid{display:grid;position:relative;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:34px 27px}.wires{position:absolute;inset:0;pointer-events:none}.node{position:relative;min-width:0;min-height:112px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#131f1c;display:grid;align-content:start;gap:4px;color:#c5d7ce;box-shadow:0 3px 7px #0004}.node h2{font-size:1rem;line-height:1.2}.num{font:700 .72rem/1.3 Consolas,monospace;color:#a3b9ae}.value{overflow-wrap:anywhere;color:#acc2b7;font:600 .83rem/1.35 Consolas,monospace}.node[data-state=done]{border-color:#4b805d;background:#142b21}.node[data-state=done] .value{color:var(--mint)}.node[data-state=active]{border-color:var(--mint);background:#1b392a;box-shadow:0 0 0 2px #a7f44f21,0 0 22px #82ef6b2b;color:#f6fff9}.node[data-state=active] .value{color:var(--mint)}.node.warn[data-state=active],.node.warn[data-state=done]{border-color:#aa8752;background:#342924}.node.warn .value{color:var(--amber)}
+.packet{position:absolute;z-index:3;pointer-events:none;width:12px;height:12px;border-radius:50%;background:#f1ff92;box-shadow:0 0 0 3px #dcf98336,0 0 22px 5px #cff48b87;transform:translate(-50%,-50%)}
+.readout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line);background:#11231d}.readout>div{padding:13px 16px;min-width:0}.readout>div+div{border-left:1px solid var(--line)}.readout h2{font-size:1rem;margin-bottom:3px}.readout p{color:var(--mid);overflow-wrap:anywhere}.mono{font:600 .9rem/1.45 Consolas,monospace;color:var(--mint)!important}.foot{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.84rem;color:var(--mid);padding:12px 0}
+@media(max-width:850px){.actions{margin-left:0}}
+@media(max-width:670px){main{padding:14px 12px}.board{--cols:2;padding:13px 12px}.grid{gap:27px 22px}.node{min-height:84px;padding:8px}.node h2{font-size:.89rem}.value{font-size:.77rem}.readout{grid-template-columns:1fr}.readout>div+div{border-left:0;border-top:1px solid var(--line)}button{font-size:.86rem;padding-inline:10px}}
+.scene{border-top:1px solid var(--line);padding:12px 16px 14px;background:#0f221b;min-height:130px}.scene h2{font-size:.9rem;color:var(--mid);margin-bottom:8px}.scene-body{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.scene-card{min-width:108px;padding:8px 12px;border:1px solid #426e56;border-radius:8px;background:#193428;color:var(--bright);animation:reveal .26s ease-out}.scene-card b,.scene-card small{display:block}.scene-card b{font:750 1.25rem/1.35 Consolas,monospace;color:var(--mint)}.scene-card small{color:var(--mid)}.scene-card[data-warn=true]{background:#392c21;border-color:#8f6d41}.scene-card[data-warn=true] b{color:var(--amber)}.scene-arrow{color:var(--mint);font-weight:800}.bars{width:min(100%,600px);display:grid;gap:6px}.bar{display:grid;grid-template-columns:minmax(78px,122px) minmax(0,1fr) 46px;gap:7px;align-items:center;font-size:.83rem}.bar-track{height:9px;background:#263c32;border-radius:7px;overflow:hidden}.bar-track span{display:block;height:100%;background:#92e3a3;animation:fill .45s ease-out;transform-origin:left}.bar[data-warn=true] .bar-track span{background:var(--amber)}.plot{display:block;width:min(100%,600px);height:125px}.tensor{display:grid;grid-template-columns:repeat(4,14px);gap:2px;padding:5px;border:1px solid var(--line);border-radius:6px}.tensor i{width:14px;height:14px;background:#82bc82}.tensor i:nth-child(3n){opacity:.37}.tensor i:nth-child(5n){opacity:.58}@keyframes fill{from{transform:scaleX(0)}}@keyframes reveal{from{opacity:.35;transform:translateY(3px)}}@media(prefers-reduced-motion:reduce){.scene-card,.bar-track span{animation:none}}
+.catalog{display:grid;gap:4px;min-width:0;margin:14px 0 0;width:min(100%,490px);font-size:.83rem;color:var(--mid)}.catalog select{max-width:100%;width:100%;min-height:44px;background:#152920;border:1px solid #527a65;color:var(--bright);border-radius:9px;padding:7px 12px;font:650 .95rem/1.3 "Segoe UI",sans-serif}.catalog select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.scene-card b{overflow-wrap:anywhere}.bar{grid-template-columns:minmax(76px,122px) minmax(0,1fr) 54px}.source{font-size:.77rem;color:var(--mid);overflow-wrap:anywhere}.input-route{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);background:#11231d}.input-route strong{font-size:.84rem;color:var(--mid);margin-right:3px}.input-route button{min-height:37px}.input-route-note{color:var(--mid);font-size:.8rem;margin-left:auto}@media(max-width:670px){.input-route-note{width:100%;margin-left:0}}.architecture{margin:22px 0 36px}
+.architecture h2,.simulation-title{font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.2}
+.architecture>p,.simulation-intro{color:var(--mid);margin:6px 0 14px}
+.system-map{border:1px solid var(--line);border-radius:18px;padding:clamp(12px,2.5vw,25px);background:#10221c}
+.system-row{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.system-entry{display:grid;gap:8px}
+.system-route{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 12px;border:1px solid #395b4b;border-radius:10px;background:#142d24}
+.system-route strong{color:#edfff2}.system-route i,.system-down{color:var(--mint);font-style:normal;font-weight:800}
+.system-route span,.system-store span,.system-output p,.system-evidence p{color:var(--mid);font-size:.87rem}
+.system-store{display:flex;align-items:center;gap:12px;border:1px solid #679d76;border-radius:12px;background:#19382c;padding:10px 14px;position:relative}
+.system-store::before{content:'→';position:absolute;left:-19px;color:var(--mint);font-weight:800}
+.system-store img{display:block;width:44px;height:auto;border-radius:6px}.system-store span{display:block}
+.system-down{text-align:center;margin:7px 0;font-size:1.2rem}
+.system-outputs,.system-evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.system-output,.system-evidence article{border:1px solid var(--line);border-radius:12px;background:#142a22;padding:12px;min-width:0}
+.system-output{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px}
+.system-output h3,.system-evidence h3{margin:0;font-size:1rem;line-height:1.3}
+.system-output img{display:block;width:42px;height:auto;border-radius:6px;grid-column:2;grid-row:1 / 4}
+.system-output a,.system-route a{font-weight:700;font-size:.84rem;text-underline-offset:3px}
+.system-output a{align-self:end}
+.evidence-title{margin:22px 0 8px;font-size:1.12rem}
+.system-evidence p{margin-top:6px}.system-evidence code{color:var(--mint);overflow-wrap:anywhere}
+.simulation-title{scroll-margin-top:12px}
+@media(min-width:901px){
+.system-map{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.85fr) minmax(0,1.25fr);gap:22px;align-items:stretch}
+.system-row{display:contents}
+.system-entry{grid-column:1;align-content:center}
+.system-store{grid-column:2;flex-direction:column;justify-content:center;text-align:center}
+.system-store img{width:86px;margin-top:6px}
+.system-outputs{grid-column:3;grid-template-columns:minmax(0,1fr)}
+.system-down{display:none}
+.system-output{position:relative}
+.system-output::before{content:'→';position:absolute;left:-19px;top:50%;transform:translateY(-50%);color:var(--mint);font-weight:800}
+.system-route{padding:11px 12px}
+.system-route a{flex-basis:100%}
+}
+@media(max-width:720px){.system-row,.system-outputs,.system-evidence{grid-template-columns:minmax(0,1fr)}.system-row{gap:21px}.system-store::before{content:'↓';top:-24px;left:50%}}
+</style>
+</head>
+<body>
+<main>
+<div class="head"><a class="brand" href="../../CDGuard_Minh_Chung.html">← Hồ sơ bảo vệ CDGuard</a><span class="env" id="flow-count">Mô phỏng offline</span></div>
+<h1>Bản đồ thuật toán CDGuard</h1>
+<section class="architecture" id="kien-truc" aria-labelledby="architecture-title">
+<h2 id="architecture-title">Kiến trúc hệ thống CDGuard</h2>
+<p>Số đo đi vào hồ sơ cây. Từ hồ sơ, app tính CRS, đề xuất việc chăm sóc và cung cấp ngữ cảnh cho trợ lý.</p>
+<div class="system-map" aria-label="Kiến trúc thu thập số liệu và xử lý trên CDGuard">
+<div class="system-row">
+<div class="system-entry">
+<div class="system-route"><strong>ESP32</strong><i aria-hidden="true">→</i><strong>Firebase RTDB</strong><i aria-hidden="true">→</i><span>Xem &amp; lưu vào cây và góc</span><a href="#soil" data-architecture-flow="soil">Demo máy đo</a></div>
+<div class="system-route"><strong>Giấy thử hoặc máy pH</strong><i aria-hidden="true">→</i><span>Nhập pH vào cây và góc</span><a href="#manual" data-architecture-flow="manual">Demo nhập pH</a></div>
+</div>
+<div class="system-store"><div><b>Hồ sơ vườn và cây</b><span>Chung cho Web và Android. Lưu lịch sử theo cây, góc và thời gian.</span></div><img src="kien-truc/02_ho_so.png" width="44" height="95" alt="Ảnh chụp hồ sơ Cây 09"></div>
+</div>
+<div class="system-down" aria-hidden="true">↓</div>
+<div class="system-outputs">
+<article class="system-output"><h3>CRS và checklist</h3><p>Hồ sơ đo → lọc góc lệch → tính CRS → chọn việc theo cây.</p><a href="#dss" data-architecture-flow="dss">Chạy demo checklist →</a><img src="kien-truc/06_checklist.png" width="42" height="91" alt="Ảnh chụp checklist cải tạo"></article>
+<article class="system-output"><h3>Trợ lý CRS và chăm sóc vườn cây</h3><p>Câu hỏi + hồ sơ đang xem → tra cứu tài liệu → kiểm tra câu trả lời.</p><a href="#chat" data-architecture-flow="chat">Chạy demo trợ lý →</a><img src="kien-truc/05_tro_ly.png" width="42" height="91" alt="Ảnh chụp trợ lý trên CDGuard"></article>
+<article class="system-output"><h3>Cam AI sàng lọc ảnh lá</h3><p>Ảnh lá → phân loại trên thiết bị → gợi ý hoặc yêu cầu chụp lại. Có thể lưu kết quả vào hồ sơ cây.</p><a href="#cam" data-architecture-flow="cam">Chạy demo Cam AI →</a><img src="kien-truc/04_cam.png" width="42" height="91" alt="Ảnh chụp kết quả Cam AI"></article>
+</div>
+</div>
+<h3 class="evidence-title">Mô hình và tài liệu app sử dụng</h3>
+<div class="system-evidence">
+<article><h3>CRS và khuyến nghị</h3><p><code>cd-ph-power-v3-20261026</code> tính từ pH, có nhánh pH + vôi đã bón khi đủ điều kiện. Mô hình dựa trên thí nghiệm 8 mức vôi, đối chiếu Cd hòa tan bằng AAS.</p><p>Checklist dùng bộ quy tắc cùng số đo và lịch sử xử lý. Nguồn kỹ thuật gồm Sổ tay canh tác sầu riêng VietGAP và hướng dẫn sau thu hoạch, thoát nước của Trung tâm Khuyến nông Quốc gia.</p><p><a href="../../Du_Lieu.html#crs">Xem dữ liệu CRS–AAS</a></p></article>
+<article><h3>Trợ lý hỏi đáp</h3><p>Naive Bayes hỗ trợ nhận diện ý định. TF-IDF và cosine tìm mục liên quan trong kho 100 FAQ. Trợ lý ghép hồ sơ cây với FAQ, hướng dẫn trong app và quy tắc trước khi trả lời.</p><p>Máy chủ Groq trong mã nguồn cấu hình <code>openai/gpt-oss-120b</code> cho chat và phân tích, <code>openai/gpt-oss-20b</code> cho chế độ chăm sóc của bản nhập liệu. App dùng phản hồi cục bộ khi dịch vụ không khả dụng hoặc câu trả lời không qua hậu kiểm.</p><p><a href="../../Du_Lieu.html#chatbot">Xem kho dữ liệu trợ lý</a></p></article>
+<article><h3>Cam AI</h3><p>MobileNetV3-Small <code>mekong-leaf-mnv3-2.1</code> chạy qua ONNX Runtime. App chuẩn hóa ảnh RGB 224 × 224 và kiểm tra độ tin cậy trước khi hiển thị nhóm lá.</p><p>Nhánh sầu riêng dùng bộ ảnh của Nguyễn Thanh Trường và Nguyễn Xuân Linh, gồm 2.595 ảnh thuộc 6 nhóm.</p><p><a href="../../Du_Lieu.html#cam">Xem ảnh, tài liệu và đánh giá Cam AI</a></p></article>
+</div>
+</section>
+<h2 class="simulation-title" id="mo-phong" tabindex="-1">Mô phỏng thuật toán</h2>
+<p class="simulation-intro">Bấm phát và theo dõi chấm sáng. Mỗi ô hiển thị kết quả của một bước.</p>
+<label class="catalog" for="catalog">Chọn thuật toán để mô phỏng<select id="catalog"></select></label><div class="controls">
+<div class="pickers" aria-label="Chọn luồng"><button type="button" data-flow="soil" aria-pressed="true">Tổng quan</button><button type="button" data-flow="chat" aria-pressed="false">Chatbot</button><button type="button" data-flow="cam" aria-pressed="false">Cam AI</button></div>
+<div class="actions"><button class="fire" id="play" type="button">▶ Phát tín hiệu</button><button id="next" type="button">Bước tiếp</button><button id="reset" type="button">Về đầu</button></div>
+</div>
+<section class="frame" aria-label="Sơ đồ luồng đang chạy">
+<div class="frame-head"><strong id="flow-title"><i class="light" aria-hidden="true"></i>Số đo → việc cần làm</strong><span id="counter">Chờ phát tín hiệu</span></div>
+<div class="input-route" id="input-route" role="group" aria-label="Nguồn số đo"><strong>Đầu vào</strong><button type="button" data-input="soil" aria-pressed="true">ESP32</button><button type="button" data-input="manual" aria-pressed="false">Nhập pH tay</button><span class="input-route-note" id="input-route-note"></span></div><div class="board" id="board"><canvas id="wires" class="wires" aria-hidden="true"></canvas><div id="grid" class="grid"></div><div id="packet" class="packet" hidden aria-hidden="true"></div></div>
+<section class="scene" aria-label="Diễn biến tại ô đang chạy"><h2 id="scene-title">Phép xử lý đang diễn ra</h2><div class="scene-body" id="scene-body"></div></section>
+<div class="readout" role="status"><div><h2 id="read-title">Sẵn sàng nhận dữ liệu</h2><p id="read-detail">Bấm phát để xem một gói dữ liệu đi qua từng ô.</p></div><div><h2>Dữ liệu của bước này</h2><p class="mono" id="read-value">—</p></div></div>
+</section>
+<div class="foot"><span>Các ví dụ dùng dữ liệu mô phỏng, chạy trực tiếp trong trình duyệt. <span class="source" id="source"></span></span></div>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const fmt=(n,d=2)=>n.toLocaleString('vi-VN',{maximumFractionDigits:d});
+const samples=[5.72,5.80,5.82,7.10];
+const median=values=>{const a=[...values].sort((x,y)=>x-y),m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2;};
+const m=median(samples),deviation=samples.map(p=>Math.abs(p-m)),mad=median(deviation);
+const threshold=3*Math.max(.1,1.4826*mad),kept=samples.filter((_,i)=>deviation[i]<=threshold);
+const ph=median(kept),crs=100*((ph-4.04972)/.39528)**(-1.04905);
+const flows={
+ soil:{name:'Số đo → việc cần làm · ESP32',nodes:[
+  ['ESP32','4 góc quanh tán','Gói ví dụ chứa pH từng góc của một phiên đo.','G1 5,72 · G2 5,80 · G3 5,82 · G4 7,10'],
+  ['Firebase','Ghi theo thời điểm','ESP32 gửi từng số đo lên Firebase. Ứng dụng đọc theo thời điểm đo.','Thiết bị esp32-01 · có dấu thời gian'],
+  ['Xem & lưu','Gắn số đo vào cây','Người dùng đối chiếu và chọn đúng cây, đúng góc trước khi lưu.','Cây 09 · Góc 1–4 đã xác nhận'],
+  ['Cờ chất lượng','4 góc hợp lệ','Kiểm tra dải pH, EC và độ ẩm. Ca này giả định cả bốn góc qua bước kiểm tra tiếp xúc đầu dò.','4 / 4 qua cổng chất lượng'],
+  ['Hampel / MAD','Góc 4 lệch','So độ lệch của góc 4 với ngưỡng. Giữ số gốc để đối chiếu và loại góc đó khỏi phép tổng hợp.','|7,10 − '+fmt(m)+'| = '+fmt(deviation[3])+' > '+fmt(threshold),true],
+  ['pH đại diện','pH '+fmt(ph),'Lấy trung vị ba góc còn lại.','median(5,72; 5,80; 5,82) = '+fmt(ph)],
+  ['CRS',''+fmt(crs)+' / 100','Đưa pH đại diện vào nhánh chỉ pH. Điểm dưới 25 thuộc mức thấp của thang CRS.','100 × ((5,80 − 4,04972) / 0,39528)^(−1,04905) = '+fmt(crs)],
+  ['Checklist','Ưu tiên theo cây','Ca ví dụ có góc 2 khô. Quy tắc dùng độ ẩm riêng của cây để chọn việc làm trước.','Góc 2 ẩm 23% → kiểm tra vùng khô quanh góc 2']
+ ]},
+ chat:{name:'Câu hỏi → câu trả lời đã kiểm tra',nodes:[
+  ['Câu hỏi','Cây này rủi ro gì?','Người dùng hỏi về cây đang mở.','Cây 09 · pH đã lưu 5,31'],
+  ['Cổng phạm vi','Cho qua','Câu này thuộc phạm vi CDGuard và không yêu cầu suy liều.','Chuyển sang xử lý nội dung'],
+  ['Naive Bayes','Nhận ý định','Bộ phân loại hỗ trợ nhận ra người dùng muốn biết rủi ro.','Từ khóa: cây · rủi ro'],
+  ['TF-IDF / cosine','Chọn FAQ liên quan','So từ và cụm từ với kho FAQ để lấy phần liên quan.','Ví dụ: ưu tiên FAQ giải thích CRS'],
+  ['Khóa ngữ cảnh','Cây 09 · pH 5,31','Chỉ ghép số đo của cây đang xem và tài liệu được chọn vào yêu cầu.','pH 5,31 · CRS 29,63 / 100'],
+  ['LLM trực tuyến','Trả lời mẫu sai pH','Trong ca minh họa, phản hồi tạo sinh nhầm số pH.','Phản hồi AI: pH 6,10',true],
+  ['Hậu kiểm','Sai số liệu → chặn','So pH trong câu AI với số đo đã lưu.','6,10 ≠ 5,31 → chuyển qua phản hồi cục bộ',true],
+  ['Trợ lý','Hiển thị đúng pH','App giữ dữ liệu gốc của Cây 09 để trả lời.','Cây 09 · pH 5,31 · CRS 29,63 / 100']
+ ]},
+ cam:{name:'Ảnh lá → quyết định hiển thị',nodes:[
+  ['Ảnh đầu vào','Ảnh lá sầu riêng','Ví dụ là một ảnh rõ, người dùng chọn loại sầu riêng.','Ảnh RGB'],
+  ['Kiểm chất lượng','Ảnh đạt','Ảnh đủ nét và độ sáng qua ngưỡng.','Độ sáng và Laplacian đạt yêu cầu'],
+  ['Chuẩn hóa','224 × 224','Chuyển dữ liệu màu thành tensor Float32 theo thứ tự RGB.','[1, 3, 224, 224] · 150.528 số thực'],
+  ['Đối chiếu loại','Khớp sầu riêng','Bộ nhận diện loại cây đồng ý với lựa chọn của người dùng.','Giả định qua ngưỡng loại cây'],
+  ['MobileNetV3','Chạy mô hình','ONNX Runtime chạy mô hình trên thiết bị.','Mô hình trả điểm cho sáu lớp'],
+  ['Điểm hai lớp','55% và 43%','Hai điểm này là dữ liệu mô phỏng, đưa vào cổng từ chối kép.','Top 1 55% · Top 2 43%'],
+  ['Cổng chênh lệch','12 điểm %','Điểm đầu đủ 55%, nhưng độ chênh cần ít nhất 15 điểm phần trăm.','55 − 43 = 12 < 15 → không hiện tên bệnh',true],
+  ['Kết quả','Yêu cầu chụp lại','Giữ màn hình ở trạng thái chưa đủ căn cứ phân loại.','Chụp một lá rõ nét với nền đơn giản']
+ ]}
+};
+
+const crsAt=(p,l=0)=>100*((l+.40985)/.40985)**(-.47414)*((p-4.04972)/(.39528+3.38412*l/(12.37517+l)))**(-1.04905);
+const frames=[5.30,5.32,5.31,5.33,5.29];
+const frameMean=frames.reduce((sum,p)=>sum+p,0)/frames.length;
+const ringArea=Math.PI*(1.2**2-.6**2),surface=750/(ringArea*10000),volume=surface/12;
+const limeL=volume*20*125,phExample=5.31;
+const low=crsAt(5.41),middle=crsAt(phExample),high=crsAt(5.21);
+const after=t=>5.31-.03/365*t+.40*(1-Math.exp(-t/(14/3)))*Math.exp(-.4/365*t);
+const stepsForForecast=[0,14,35].map(t=>['Ngày '+t,crsAt(after(t))]);
+const faqDocs=[['crs','rủi ro','điểm','cadimi'],['ph','đất chua','vôi'],['ec','độ ẩm','tưới']];
+const faqQuery=['crs','rủi ro','cây'];
+const idf=word=>1+Math.log((1+faqDocs.length)/(1+faqDocs.filter(doc=>doc.includes(word)).length));
+const faqScores=faqDocs.map(doc=>{
+ const norm=terms=>Math.hypot(...terms.map(idf));
+ return doc.filter(w=>faqQuery.includes(w)).reduce((sum,w)=>sum+idf(w)**2,0)/(norm(doc)*norm(faqQuery));
+});
+const mk=(name,source,nodes,visuals={})=>({name,source,nodes,visuals});
+const values=(title,...rows)=>({title,rows});
+const chart=(title,max,unit,...rows)=>({title,rows,max,unit});
+Object.assign(flows,{
+
+ manual:mk('Số đo → việc cần làm · Nhập pH tay','ManualPhInput.tsx · manualPhStorage.ts · phIndex.ts · evidenceSolutions.ts',[
+ ['Chọn hồ sơ','Cây 09 · Góc 2','Chọn đúng vườn, cây và góc đo trước khi nhập.','Vườn → cây → góc'],
+ ['Chọn cách nhập','Giấy thử hoặc máy pH','Giấy thử cho giá trị ước lượng. Ví dụ đang chạy dùng số đọc từ máy pH cầm tay.','Giấy thử → chọn theo thang màu · Máy pH → nhập số đọc'],
+ ['Nhập và lưu','pH 5,31','Kiểm tra giá trị rồi lưu vào lịch sử cây kèm cách đo và thời gian.','EC · ẩm · nhiệt · N · P · K: chưa đo'],
+ ['Chọn nhánh CRS','Chỉ pH','Ca minh họa có pH trong miền hiệu chỉnh và chưa đủ hồ sơ vôi. Nếu hồ sơ vôi đủ điều kiện, app chọn nhánh pH + vôi.','pH 5,31 · L = 0'],
+ ['Tính CRS',''+fmt(middle)+' / 100','Kết quả của số đo tại Góc 2. Một số đo riêng lẻ không đại diện cho cả cây.','Cây 09 · Góc 2 · Mức vừa'],
+ ['Checklist','Ưu tiên xử lý đất chua','Gợi ý dựa trên pH và hồ sơ cây. Đối chiếu sa cấu và lịch bón vôi trước khi chọn cách cải tạo.','Chưa đủ căn cứ để gợi ý việc dựa trên EC, ẩm hoặc N/P/K']
+ ],{2:values('Dữ liệu thật sự có trong bản ghi',['Máy pH','5,31'],['Kênh khác','Chưa đo']),4:values('Kết quả tại Góc 2',['pH','5,31'],['CRS',fmt(middle)+'/100'])}),
+ bands:mk('CRS · Chấm điểm, phân mức và đổi ra Cd dự đoán','cdResearchModel.ts · phIndex.ts',[
+ ['Mẫu đại diện','pH 5,31','Mẫu nằm trong miền hiệu chỉnh. Chọn nhánh chỉ pH cho ca này.','L = 0'],
+ ['Phương trình','CRS '+fmt(middle)+' / 100','Hàm lũy thừa đổi pH thành điểm sàng lọc.','100 × ((5,31 − 4,04972) / 0,39528)^(−1,04905)'],
+ ['Phân mức','25–<50 · Vừa','So với các vạch 25, 50 và 75 để chọn mức hiển thị.','Thấp <25 · Vừa 25–<50 · Cao 50–<75 · Rất cao 75–100'],
+ ['Quy đổi','Cd dự đoán '+fmt(middle*4.15625/100,4)+' µg/kg','Dùng hệ số tham chiếu của thí nghiệm để hiện Cd hòa tan dự đoán.','Cd = CRS × 4,15625 ÷ 100'],
+ ['Diễn giải','Cây 09 · Ưu tiên theo dõi','Điểm phục vụ sàng lọc đất vùng rễ. Cd trong đất và lượng Cd cây hấp thu là hai đại lượng khác nhau.','Hiển thị pH, điểm, mức và nhánh mô hình']
+ ],{2:values('Các vạch phân mức',['Thấp','< 25'],['Vừa','25–<50',true],['Cao','50–<75'],['Rất cao','75–100'])}),
+ esp:mk('ESP32 · Lấy mẫu qua RS-485','CDGuard_Nut_Firebase_OLED.ino',[
+ ['Bấm nút đo','Bắt đầu phiên','ESP32 khởi động một phiên và yêu cầu số đo từ đầu dò.','Một phiên · tối đa các khung trong cửa sổ đo'],
+ ['Đọc thanh ghi','Modbus RTU','Mỗi khung truyền các kênh cảm biến theo thứ tự thanh ghi firmware.','Ẩm · Nhiệt · EC · pH · N · P · K'],
+ ['Kiểm CRC-16','Giữ khung hợp lệ','Khung lỗi truyền bị bỏ. Hình bên dưới mô phỏng năm khung pH hợp lệ.','CRC sai → bỏ khung',true],
+ ['Đủ 5 khung','Nhịp 2 giây','Thu đủ 5 khung hợp lệ trước khi tổng hợp.','5,30 · 5,32 · 5,31 · 5,33 · 5,29'],
+ ['Trung bình','pH '+fmt(frameMean),'Lấy trung bình riêng từng kênh có dữ liệu.','Tổng pH ÷ 5 = '+fmt(frameMean)],
+ ['Gói Firebase','Có thiết bị và giờ','Gắn mã thiết bị, dấu thời gian và giá trị trung bình.','device_id · ts · values']
+ ],{3:values('Năm khung cảm biến',...frames.map((v,i)=>['Khung '+(i+1),fmt(v)]))}),
+ firebase:mk('Firebase · Nhận, gắn cây và đồng bộ lại','firebaseService.ts · measurementOutboxService.ts',[
+ ['Mẫu từ máy','esp32-01 · pH 5,31','Số đo đến cùng dấu thời gian thiết bị gửi.','ts minh họa 14:05:23'],
+ ['Lọc thiết bị','Đúng esp32-01','Tách luồng của thiết bị đang chọn, đối chiếu dấu thời gian.','esp32-02 → bỏ qua trong luồng này'],
+ ['Chuẩn hóa','171 µS/cm → 0,171 dS/m','Chuẩn hóa đơn vị EC để app trình bày nhất quán.','171 ÷ 1.000 = 0,171'],
+ ['Trùng mẫu','Một màn Xem & lưu','Nhận diện bản trùng bằng mã máy và thời điểm trong luồng nhận.','Cùng thiết bị + cùng ts → một mẫu'],
+ ['Xác nhận','Cây 09 · Góc 2','Người dùng xác nhận đúng vườn và cây trước khi gắn lịch sử.','Số đo gốc và giờ đo được giữ'],
+ ['Mất mạng','Vào hàng chờ','Bản ghi phía app có mã ổn định để đồng bộ lại khi kết nối.','Chờ đồng bộ · giữ nguyên mã',true],
+ ['Có mạng','Đồng bộ và xác nhận','Hàng chờ chỉ đánh dấu thành công sau khi nhận xác nhận.','Một bản ghi trong lịch sử cây']
+ ]),
+ texture:mk('Sa cấu · Cây quyết định vê đất','soilTextureByFeel.ts',[
+ ['Chuẩn bị','Mẫu đủ ẩm','Mẫu khô hoặc nhão cần được chuẩn bị lại.','Đủ ẩm → tiếp tục'],
+ ['Vo viên','Giữ được viên','Nếu mẫu đủ ẩm vẫn không giữ viên thì đi nhánh cát.','Giữ viên → thử ép dải'],
+ ['Ép thành dải','3,0 cm','Phân nhánh dưới 2,54 cm, từ 2,54 đến dưới 5,08 cm, và từ 5,08 cm.','3,0 cm → dải trung bình'],
+ ['Xoa đất','Sạn và mịn tương đương','Trong nhánh dải trung bình, cảm giác xoa tách ba nhóm sa cấu.','Cân bằng → Clay Loam'],
+ ['Gợi ý','Thịt pha sét','Vê tay cung cấp ước lượng sa cấu để đối chiếu hồ sơ vườn.','Thịt pha sét · Clay Loam']
+ ]),
+ lime:mk('Vôi · Quy đổi vùng rải và chọn nhánh CRS','limingRing.ts · gardenLiming.ts · cdResearchModel.ts',[
+ ['Lượng đã nhập','750 g · r₁ 0,6 m · r₂ 1,2 m','Dùng lượng người dùng nhập và hình học vòng rải.','π × (1,2² − 0,6²)'],
+ ['Diện tích',''+fmt(ringArea)+' m²','Đổi diện tích vùng rải sang cm² để tính mật độ.','750 g ÷ diện tích ÷ 10.000'],
+ ['Mật độ mặt',''+fmt(surface,4)+' g/cm²','Chia thêm độ sâu trộn đã nhập để được mật độ thể tích.','Độ sâu minh họa 12 cm'],
+ ['Mật độ đất',''+fmt(volume,5)+' g/cm³','Mật độ tính từ hình học. Kiểm tra nằm trong miền hiệu chỉnh của nhánh vôi.','0 < mật độ ≤ 0,035 g/cm³'],
+ ['Điều kiện vôi','Còn tồn lưu','Kiểm tra đã bón, ngày bón, xới trộn và mật độ. Kỳ mặc định 180 ngày.','Dùng pH + vôi khi đủ điều kiện'],
+ ['So hai nhánh','Cùng pH 5,31','Quy đổi mật độ của vùng rải ở trên sang L theo hệ số của mô hình.','L = '+fmt(volume,5)+' × 20 × 125 ≈ '+fmt(limeL)],
+ ['Tính điểm',''+fmt(crsAt(phExample,limeL))+' / 100','Nhánh có vôi dùng pH và L. Khi hồ sơ vôi không đủ điều kiện, app quay về nhánh chỉ pH.','Chỉ pH '+fmt(middle)+' · pH + vôi '+fmt(crsAt(phExample,limeL))]
+ ],{6:chart('Cùng pH, thay đổi nhánh mô hình',100,'',['Chỉ pH',middle],['pH + vôi',crsAt(phExample,limeL)])}),
+ uncertainty:mk('CRS · Độ nhạy với sai số pH','phSensitivity.ts · cdResearchModel.ts',[
+ ['Số đã đo','pH 5,31 ± 0,10','Dùng một biên pH để minh họa tác động của sai số đầu vào.','pH thấp 5,21 · pH cao 5,41'],
+ ['Miền hiệu chỉnh','4,445–7,565','Kiểm tra phạm vi được hiệu chỉnh trước khi diễn giải.','Cả hai biên của ví dụ vẫn trong miền'],
+ ['Tính ở hai biên',''+fmt(low)+'–'+fmt(high),'Ở nhánh chỉ pH, pH thấp hơn dẫn đến CRS cao hơn.','pH 5,21 → '+fmt(high)+' · pH 5,41 → '+fmt(low)],
+ ['Hiển thị dải',''+fmt(middle)+' / 100','Dải mô tả độ nhạy theo biên pH đầu vào đã chọn.','CRS '+fmt(middle)+' · dải '+fmt(low)+'–'+fmt(high)]
+ ],{2:chart('Ba phép tính cùng nhánh chỉ pH',45,'',['pH 5,21',high,true],['pH 5,31',middle],['pH 5,41',low])}),
+ dss:mk('Checklist · Cá nhân hóa theo từng cây','solutionDecision.ts · treeSoilCare.ts',[
+ ['Cùng CRS','Ba cây · 17,78','Ba cây có pH đại diện 6,10. Cùng điểm sàng lọc nên cần thêm bối cảnh để chọn việc làm.','A1 · A2 · A3'],
+ ['Hồ sơ riêng','Ẩm · pH trước · lịch can thiệp','Xét nước quanh gốc, xu hướng pH, ghi chú can thiệp và chất lượng dữ liệu.','A1 ẩm góc 2 là 23% · A2 pH 6,50 → 6,10 · A3 ổn định'],
+ ['Ưu tiên A1','Xử lý vùng khô','Điều tiết nước ở vùng góc khô dựa trên điều kiện thực tế.','Việc đầu tiên: kiểm tra vùng khô góc 2'],
+ ['Ưu tiên A2','Rà lịch bón phân','Xem lại nguyên nhân pH giảm theo thời gian trước khi chọn can thiệp.','Việc đầu tiên: đối chiếu lịch bón của cây'],
+ ['Ưu tiên A3','Duy trì chăm sóc','Cây có số đo ổn định tiếp tục chế độ chăm sóc phù hợp.','Việc đầu tiên: giữ nếp chăm sóc'],
+ ['Theo dõi','Gắn việc vào đúng cây','Tiến độ việc làm và so sánh sau xử lý gắn vào hồ sơ của chính cây đó.','3 cây · 3 ưu tiên khác nhau']
+ ],{5:values('Cùng CRS, ba việc ưu tiên',['A1','Vùng khô'],['A2','Lịch bón'],['A3','Duy trì'])}),
+ trends:mk('Biểu đồ · Gom số đo theo thời gian','gardenMonitoring.ts',[
+ ['Lọc dữ liệu','Đúng cây và kỳ xem','Chỉ gom số đo thuộc phạm vi đang chọn và có dấu thời gian.','Cây 09 · xem theo ngày'],
+ ['Gom theo ngày','Hai điểm có dữ liệu','Ngày 1 có hai mẫu pH. Ngày 2 không có mẫu. Ngày 3 có một mẫu.','Ngày 1: 5,30 và 5,50 · Ngày 3: 5,60'],
+ ['Tính theo kênh','Ngày 1: pH 5,40','Mỗi kênh tính trung bình từ các giá trị hữu hạn, hợp lệ. Nếu thiếu kênh thì để trống.','(5,30 + 5,50) ÷ 2 = 5,40'],
+ ['Gắn nhật ký','Mốc bón phân','Gắn các mốc chăm sóc đúng cây/vườn theo khoảng thời gian đang xem.','Giờ bón được đánh dấu riêng'],
+ ['Vẽ xu hướng','5,40 → 5,60','Ngày 2 không có lần đo nên không sinh điểm cho ngày đó.','Hai điểm pH theo ngày']
+ ],{4:values('Các ngày trên trục thời gian',['Ngày 1','pH 5,40'],['Ngày 2','Chưa đo',true],['Ngày 3','pH 5,60'])}),
+ alerts:mk('Cảnh báo · Nền vườn và điều kiện kích hoạt','alerts/evaluateAlerts.ts · alerts/baseline.ts',[
+ ['Kiểm tra mẫu','Đúng vườn · đúng thời điểm','Cổng chất lượng lọc dữ liệu trước khi xét cảnh báo.','Sai vườn hoặc dữ liệu lỗi → dừng'],
+ ['So nền vườn','Trung vị và MAD','Tính nền lịch sử riêng cho các kênh có đủ số mẫu.','Ước lượng nền và khoảng dao động'],
+ ['Đọc bối cảnh','Đang xiết nước','Cùng độ ẩm có thể cần hành động khác nhau tùy giai đoạn sinh trưởng.','Dùng trạng thái xiết nước của vườn'],
+ ['Áp điều kiện','Chặn luật khô hơn nền','Luật cảnh báo khô hơn nền không kích hoạt ở giai đoạn đang xiết nước.','KHO_HON_NEN → không kích hoạt'],
+ ['Kết quả','Hiển thị đang xiết nước','Cảnh báo đủ điều kiện mang theo phạm vi và căn cứ.','DANG_XIET_NUOC']
+ ]),
+ forecast:mk('Dự báo · Đường cong sau bón vôi','crsForecast.ts · treeFollowUp.ts',[
+ ['Hồ sơ trước bón','pH nền 5,31','Dùng phiên đo đại diện của chính cây trước can thiệp.','CRS nền '+fmt(middle)],
+ ['Chờ thêm mẫu','Cần pH sau bón','Nếu chưa có số đo sau bón, app chờ thêm dữ liệu cho nhánh khớp đáp ứng.','Chưa ước lượng ΔpH',true],
+ ['Khớp đáp ứng','ΔpH minh họa +0,40','Sau khi có pH mới, thuật toán khớp biên độ bằng bình phương tối thiểu. Ca này minh họa một hệ số đã khớp.','Mô hình tăng rồi suy giảm chậm theo thời gian'],
+ ['Đổi ra CRS','Ngày 14: '+fmt(stepsForForecast[1][1]),'Đưa đường pH(t) qua hàm CRS. Ca này minh họa L = 0 vì hồ sơ chưa đủ để chọn nhánh vôi.','Ngày 35: CRS '+fmt(stepsForForecast[2][1])],
+ ['Đối chiếu','Kiểm tra bằng mẫu sau xử lý','Công cụ theo dõi riêng đánh dấu cửa sổ 7–14 ngày để so các phép đo có thể đối chiếu.','Đường cong là dự báo mô hình']
+ ],{3:chart('Điểm CRS dự báo theo thời gian',40,'',...stepsForForecast)}),
+ faq:mk('Chatbot · Tách từ, chấm điểm và chọn tài liệu','localDialogueService.ts · tfidfRuleGate.ts',[
+ ['Câu hỏi','CRS rủi ro gì cho cây?','Tách từ đơn và cụm hai từ trước khi phân loại và truy xuất.','Ví dụ rút gọn: crs · rủi ro · cây'],
+ ['Naive Bayes','Ý định hỏi rủi ro','Cộng log prior và log xác suất của các đặc trưng xuất hiện cho mỗi nhóm.','Chọn nhóm có tổng điểm tốt nhất'],
+ ['TF-IDF','Tạo vector theo từ','Ví dụ tính trên ba FAQ rút gọn. Từ ít xuất hiện trong kho nhận trọng số IDF cao hơn.','w = (1 + ln tf) × (1 + ln((1 + N) / (1 + df)))'],
+ ['Cosine','Xếp theo độ giống','Chuẩn hóa L2 rồi tính tích vô hướng của câu hỏi với từng FAQ.','FAQ CRS '+fmt(faqScores[0],3)+' · FAQ pH 0 · FAQ EC 0'],
+ ['Cổng liên quan','Giữ nội dung có điểm','Cơ chế lấy tối đa Top 3 theo độ giống, qua cổng liên quan trước khi dùng làm ngữ cảnh.','Ca này chỉ FAQ về CRS có điểm dương'],
+ ['Ghép ngữ cảnh','FAQ CRS + cây đã chọn','Câu trả lời cuối dùng hồ sơ thực tế của cây và tài liệu phù hợp.','Cây 09 · pH 5,31']
+ ],{3:chart('Điểm cosine · kho minh họa 3 mục',1,'',['CRS',faqScores[0]],['pH',faqScores[1]],['EC',faqScores[2]])}),
+ camGate:mk('Cam AI · Khi ảnh bị từ chối','leafImage.ts · leafCropRecognition.ts',[
+ ['Hai ảnh thử','Ảnh mờ · Lá xoài','Cả hai ca cùng thử chọn sầu riêng trong giao diện.','Ca A: ảnh mờ · Ca B: lá khác loại'],
+ ['Ca A · độ nét','Laplacian 8 < 12','Cổng chất lượng dừng ảnh mờ trước khi chạy phân loại bệnh.','Yêu cầu chụp lại · không hiện tên bệnh',true],
+ ['Ca B · ảnh rõ','Qua kiểm chất lượng','Ảnh rõ đi tiếp qua bước đối chiếu loại cây đã chọn.','Ảnh rõ ≠ đúng loại cây'],
+ ['Ca B · loại cây','Xoài 82% · sầu riêng 11%','Điểm minh họa: loài được mô hình nhận dạng không khớp loại người dùng chọn.','Dừng trước đầu phân loại bệnh',true],
+ ['Thông báo','Chọn đúng loại lá','Ứng dụng yêu cầu ảnh đúng loại cây thay vì gắn một nhãn bệnh sầu riêng.','Ca A: chụp lại · Ca B: kiểm tra loại cây']
+ ],{3:chart('Giả lập đầu ra nhận diện loài',100,'%',['Xoài',82],['Sầu riêng',11,true])}),
+ sop:mk('Nghiên cứu · Kết hợp ảnh, đất và đối chiếu 4 góc','crossModalSop.ts',[
+ ['Ghép đúng hồ sơ','Cùng vườn và cây','Đối chiếu số đo đủ điều kiện với ảnh được lưu trong nhật ký của cây.','Cây 09 · ảnh + đất'],
+ ['Sàng lọc đất','Ưu tiên vùng rễ','Ca có ghi nhận nước đọng ưu tiên kiểm tra và khơi đường thoát nước hiện có.','Thoát nước trước khi đổi vật tư'],
+ ['Đọc ảnh lá','Chưa đủ căn cứ','Khi thiếu ảnh hợp lệ, yêu cầu thêm ảnh hai mặt lá và toàn tán.','Không chọn tác nhân từ ảnh chưa rõ',true],
+ ['Đối chiếu 4 góc','Cặp trước và sau','Ghép đúng góc, máy, phương pháp và độ sâu. So ΔpH và ΔCRS theo từng cặp.','G1 −3 · G2 −5 · G3 −2 · G4 −4 (CRS minh họa)'],
+ ['Tổng hợp','Chỉ tổng hợp đủ 4/4','Ghép đủ bốn cặp mới tổng hợp diễn biến toàn cây.','4 cặp có thể so sánh']
+ ]),
+ knn:mk('Nghiên cứu · kNN ước lượng từ cặp số cảm biến và Cd lab','cdKnnResearch.ts',[
+ ['Tệp ứng viên','Ít nhất 80 cặp · ≥3 vườn','Kiểm định giữ riêng từng vườn và MAE tốt hơn đường cơ sở trước khi nhận ứng viên.','Cùng phương pháp chiết · định danh mẫu duy nhất'],
+ ['Chuẩn hóa khoảng cách','pH · EC · ẩm · nhiệt','So chênh từng kênh theo độ phân tán của kênh rồi cộng bình phương.','Σ ((giá trị mẫu − giá trị đầu vào) / scale)²'],
+ ['Chọn lân cận','5 mẫu gần nhất','Xếp theo khoảng cách tăng dần, giữ đúng năm mẫu gần nhất.','Nhãn Cd ví dụ: 0,21 · 0,24 · 0,22 · 0,29 · 0,25'],
+ ['Ước lượng','Trung vị = 0,24','Sắp xếp Cd của năm mẫu gần và lấy giá trị giữa.','0,21 · 0,22 · [0,24] · 0,25 · 0,29'],
+ ['Kiểm chứng','Mô hình nghiên cứu','Chỉ diễn giải kết quả theo dữ liệu và phương pháp chiết của ứng viên đã duyệt.','Kết quả độc lập với màn CRS chính']
+ ],{3:values('Trung vị của năm nhãn Cd đã sắp xếp',...['0,21','0,22','0,24','0,25','0,29'].map((x,i)=>[i===2?'Trung vị':'Mẫu '+(i+1),x,i===2]))}),
+ rls:mk('Nghiên cứu · Cập nhật mô hình bằng sai lệch log','incrementalCd.ts',[
+ ['Cặp huấn luyện','pH + Cd phòng lab','Mỗi tập học phải thống nhất sa cấu và phương pháp. Mẫu trùng bị chặn.','Tách vườn huấn luyện và vườn đối chiếu'],
+ ['Tính sai lệch log','ln(Cd lab / Cd nền)','Ví dụ Cd lab 1,10 và mô hình nền 1,00 theo cùng đơn vị.','ln(1,10 / 1,00) = '+fmt(Math.log(1.1),3)],
+ ['Cập nhật RLS','Cập nhật θ và hiệp phương sai','RLS điều chỉnh tham số theo sai lệch từng mẫu huấn luyện đủ điều kiện.','Giữ vườn đối chiếu riêng'],
+ ['Dự báo ứng viên','Cd nền × exp(θ·x)','Bổ sung thành phần hiệu chỉnh vào đường cơ sở.','Cập nhật tuần tự trên số đo huấn luyện'],
+ ['Đánh giá','MAE và RMSE','So sánh mô hình nền với ứng viên trên dữ liệu riêng.','Kết quả chỉ phục vụ nghiên cứu']
+ ])
+});
+const catalogGroups={
+ 'Số đo → việc cần làm':['soil','manual'],
+ 'Thiết bị và dữ liệu':['esp','firebase','trends','alerts'],
+ 'CRS và chăm sóc':['texture','lime','bands','uncertainty','dss','forecast'],
+ 'Trợ lý và ảnh lá':['chat','faq','cam','camGate'],
+ 'Mô-đun nghiên cứu':['sop','knn','rls']
+};
+const sourceFiles={soil:'treeCornerAggregate.ts · cdResearchModel.ts',chat:'localDialogueService.ts · tfidfRuleGate.ts · ModuleChat.tsx',cam:'leafImage.ts · leafCropRecognition.ts · MobileNetV3 ONNX'};
+for(const [name,keys] of Object.entries(catalogGroups)){
+ const group=document.createElement('optgroup');group.label=name;
+ keys.forEach(key=>group.append(new Option(flows[key].name,key)));
+ el('catalog').append(group);
+}
+el('flow-count').textContent=Object.keys(flows).length+' luồng · chạy offline';
+
+let active='soil',index=-1,running=false,moving=false,nextAt=0,raf=0,edges=[];
+const board=el('board'),grid=el('grid'),canvas=el('wires'),ctx=canvas.getContext('2d'),packet=el('packet');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function place(){
+ const cols=Number(getComputedStyle(board).getPropertyValue('--cols'));
+ const cards=[...grid.children];
+ cards.forEach((node,i)=>{const row=Math.floor(i/cols),col=i%cols;node.style.gridRow=row+1;node.style.gridColumn=row%2?cols-col:col+1;});
+ const b=board.getBoundingClientRect(),ratio=devicePixelRatio||1;
+ canvas.style.width=b.width+'px';canvas.style.height=b.height+'px';canvas.width=Math.round(b.width*ratio);canvas.height=Math.round(b.height*ratio);ctx.scale(ratio,ratio);
+ const boxes=cards.map(x=>x.getBoundingClientRect());
+ edges=boxes.slice(1).map((to,i)=>{
+  const from=boxes[i];
+  if(Math.abs(from.top-to.top)<3){
+   const y=(from.top+from.bottom)/2-b.top;
+   return from.left<to.left?[[from.right-b.left,y],[to.left-b.left,y]]:[[from.left-b.left,y],[to.right-b.left,y]];
+  }
+  const x=(from.left+from.right)/2-b.left;
+  return [[x,from.bottom-b.top],[x,to.top-b.top]];
+ });
+ paint();
+}
+function paint(){
+ const b=board.getBoundingClientRect();ctx.clearRect(0,0,b.width,b.height);
+ edges.forEach(([[x,y],[a,z]],i)=>{
+  ctx.strokeStyle=i<index?'#8be3a3':'#577668';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=i<index?2.6:1.6;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,z);ctx.stroke();
+  const angle=Math.atan2(z-y,a-x),cx=(x+a)/2,cy=(y+z)/2;
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.beginPath();ctx.moveTo(5,0);ctx.lineTo(-4,-4);ctx.lineTo(-4,4);ctx.closePath();ctx.fill();ctx.restore();
+ });
+}
+function sceneCard(title,value,warn=false){
+ const node=document.createElement('div'),small=document.createElement('small'),text=document.createElement('b');
+ node.className='scene-card';node.dataset.warn=String(warn);small.textContent=title;text.textContent=value;node.append(small,text);return node;
+}
+function arrow(){const node=document.createElement('span');node.className='scene-arrow';node.textContent='→';return node;}
+function bars(rows,max,unit=''){
+ const list=document.createElement('div');list.className='bars';
+ rows.forEach(([label,n,warn])=>{
+  const row=document.createElement('div');row.className='bar';row.dataset.warn=String(!!warn);
+  const name=document.createElement('span'),track=document.createElement('span'),fill=document.createElement('span'),value=document.createElement('strong');
+  name.textContent=label;track.className='bar-track';fill.style.width=Math.min(100,n/max*100)+'%';value.textContent=fmt(n)+unit;track.append(fill);row.append(name,track,value);list.append(row);
+ });return list;
+}
+function plot(){
+ const graph=document.createElement('canvas');graph.className='plot';graph.setAttribute('role','img');graph.setAttribute('aria-label','Đường cong CRS giảm khi pH tăng, đánh dấu pH 5,80');
+ requestAnimationFrame(()=>{
+  const w=graph.clientWidth,h=graph.clientHeight;if(!w)return;
+  const device=window.devicePixelRatio||1;graph.width=w*device;graph.height=h*device;
+  const g=graph.getContext('2d');g.scale(device,device);const x=p=>30+(p-4.445)/3.12*(w-43),y=score=>h-19-score*(h-30)/100;
+  g.font='11px Segoe UI';g.fillStyle='#adc7bb';g.strokeStyle='#325346';
+  for(const score of [0,25,50,75,100]){g.fillText(score,2,y(score)+4);g.beginPath();g.moveTo(28,y(score));g.lineTo(w-9,y(score));g.stroke();}
+  for(const p of [4.5,5,6,7,7.5])g.fillText(fmt(p),x(p)-8,h-4);
+  g.strokeStyle='#a7f4b6';g.lineWidth=2;g.beginPath();
+  for(let p=4.445;p<=7.565;p+=.018){const score=100*((p-4.04972)/.39528)**(-1.04905);if(p===4.445)g.moveTo(x(p),y(score));else g.lineTo(x(p),y(score));}g.stroke();
+  g.fillStyle='#ffd280';g.beginPath();g.arc(x(ph),y(crs),5,0,Math.PI*2);g.fill();g.fillText('CRS '+fmt(crs),x(ph)+8,y(crs)-7);
+ });return graph;
+}
+let lastScene='';
+function drawScene(){
+ const state=active+':'+index;if(state===lastScene)return;lastScene=state;
+ const body=el('scene-body'),title=el('scene-title');
+ let content;
+ const view=flows[active].visuals?.[index];
+ if(view){title.textContent=view.title;content=view.max?[bars(view.rows,view.max,view.unit)]:view.rows.map(row=>sceneCard(...row));}
+ else if(index<0){title.textContent='Dữ liệu đầu vào';content=active==='soil'?samples.map((n,i)=>sceneCard('Góc '+(i+1),n.toFixed(2).replace('.',','))):[sceneCard(flows[active].nodes[0][0],flows[active].nodes[0][1])];}
+ else if(active==='soil'&&index>=4&&index<=5){
+  title.textContent=index===4?'So khoảng lệch từng góc với ngưỡng '+fmt(threshold):'Ba góc còn lại để lấy trung vị';
+  content=index===4?[bars(deviation.map((n,i)=>['Góc '+(i+1),n,n>threshold]),1.4)]:kept.map((n,i)=>sceneCard(i===1?'Giá trị ở giữa':'Góc '+(i+1),fmt(n)));
+ }else if(active==='soil'&&index===6){title.textContent='Từ pH đại diện đến điểm trên đường cong';content=[plot()];}
+ else if(active==='cam'&&index===2){
+  title.textContent='Tách ảnh thành ba kênh màu';content=['R','G','B'].map((channel,i)=>{
+   const node=sceneCard('Kênh '+channel,'224 × 224'),tiles=document.createElement('span');tiles.className='tensor';
+   for(let x=0;x<16;x++){const px=document.createElement('i');px.style.background=['#e7a395','#92cda0','#8faede'][i];tiles.append(px);}node.append(tiles);return node;
+  });
+ }else if(active==='cam'&&index>=5&&index<=6){title.textContent='Hai lớp đứng đầu cách nhau 12 điểm phần trăm';content=[bars([['Lớp 1',55,false],['Lớp 2',43,true]],100,'%')];}
+ else if(active==='chat'&&index>=5&&index<=6){title.textContent='Đối chiếu câu trả lời với hồ sơ';content=[sceneCard('Câu AI','pH 6,10',true),arrow(),sceneCard('Số đã lưu','pH 5,31')];}
+ else {const nodes=flows[active].nodes;title.textContent='Dữ liệu trước và sau bước này';content=[sceneCard(index?nodes[index-1][0]:'Đầu vào',index?nodes[index-1][1]:'Gói mẫu'),arrow(),sceneCard(nodes[index][0],nodes[index][1],nodes[index][4])];}
+ body.replaceChildren(...content);
+}
+function show(){
+ const nodes=flows[active].nodes,item=nodes[index];
+ [...grid.children].forEach((node,i)=>{
+  node.dataset.state=i===index?'active':i<index?'done':'idle';
+  node.querySelector('.value').textContent=i<=index?nodes[i][1]:'—';
+ });
+ el('read-title').textContent=item?item[0]:'Sẵn sàng nhận dữ liệu';
+ el('read-detail').textContent=item?item[2]:'Bấm phát để xem một gói dữ liệu đi qua từng ô.';
+ el('read-value').textContent=item?item[3]:'—';
+ el('counter').textContent=item?'Ô '+(index+1)+' / '+nodes.length:'Chờ phát tín hiệu';
+ el('play').textContent=running?'Tạm dừng':index===nodes.length-1?'↻ Phát lại':index<0?'▶ Phát tín hiệu':'▶ Phát tiếp';
+ el('next').disabled=moving||index===nodes.length-1;
+ drawScene();
+ paint();
+}
+function clear(){clearTimeout(nextAt);cancelAnimationFrame(raf);running=false;moving=false;packet.hidden=true;}
+function select(key){
+ clear();active=key;index=-1;
+ el('catalog').value=key;
+ const overview=key==='soil'||key==='manual';
+ el('input-route').hidden=!overview;
+ el('input-route-note').textContent=key==='manual'?'Giấy thử pH hoặc máy pH cầm tay':'Số đo cảm biến qua Firebase';
+ document.querySelectorAll('[data-input]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.input===key)));
+ el('source').textContent='Mã nguồn đối chiếu · '+(flows[key].source??sourceFiles[key]);
+ document.querySelectorAll('[data-flow]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.flow==='soil'?overview:b.dataset.flow===key)));
+ el('flow-title').lastChild.textContent=flows[key].name;
+ grid.replaceChildren(...flows[key].nodes.map(([title,,,,warn],i)=>{
+  const card=document.createElement('article');card.className='node'+(warn?' warn':'');
+  const num=document.createElement('span');num.className='num';num.textContent=String(i+1).padStart(2,'0');
+  const name=document.createElement('h2');name.textContent=title;
+  const val=document.createElement('span');val.className='value';
+  card.append(num,name,val);return card;
+ }));
+ place();show();
+}
+function advance(){
+ if(moving)return;
+ const last=flows[active].nodes.length-1;if(index>=last)return;
+ const complete=()=>{moving=false;packet.hidden=true;index++;if(index===last)running=false;show();if(running)nextAt=setTimeout(advance,640);};
+ if(index<0||reduced.matches){complete();return;}
+ moving=true;show();const start=performance.now();
+ const tick=now=>{
+  const t=Math.min(1,(now-start)/580),[[x,y],[a,z]]=edges[index];
+  packet.hidden=false;packet.style.left=(x+(a-x)*t)+'px';packet.style.top=(y+(z-y)*t)+'px';
+  if(t<1)raf=requestAnimationFrame(tick);else complete();
+ };
+ raf=requestAnimationFrame(tick);
+}
+document.querySelectorAll('[data-flow]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.flow)));
+document.querySelectorAll('[data-input]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.input)));
+el('catalog').addEventListener('change',event=>select(event.target.value));
+el('play').addEventListener('click',()=>{
+ if(running){clear();show();return;}
+ if(index===flows[active].nodes.length-1)select(active);
+ running=true;show();advance();
+});
+el('next').addEventListener('click',()=>{clear();advance();});
+el('reset').addEventListener('click',()=>select(active));
+new ResizeObserver(place).observe(board);
+function selectFromHash(){
+ const key=location.hash.slice(1);
+ select(Object.hasOwn(flows,key)?key:'soil');
+}
+window.addEventListener('hashchange',selectFromHash);
+document.querySelectorAll('[data-architecture-flow]').forEach(link=>{
+ link.addEventListener('click',event=>{
+  if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  const key=link.dataset.architectureFlow;
+  history.replaceState(null,'','#'+key);
+  select(key);
+  el('play').click();
+  el('mo-phong').focus({preventScroll:true});
+  el('mo-phong').scrollIntoView({block:'start'});
+ });
+});
+selectFromHash();
+</script>
+</body>
+</html>
+
