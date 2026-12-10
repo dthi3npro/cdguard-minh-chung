@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdguard.local/schemas/remediation-protocol-v1.json",
+  "title": "CDGuard Individual-Tree Remediation Protocol & Action Plan Schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "protocolId",
+    "version",
+    "evidenceLevel",
+    "sources",
+    "contextBinding",
+    "applicableConditions",
+    "contraindications",
+    "requiredInputs",
+    "missingInputs",
+    "selectedActions",
+    "excludedActions",
+    "steps",
+    "completionCriteria",
+    "followUp"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "cdguard-protocol-v1"
+    },
+    "protocolId": {
+      "type": "string",
+      "pattern": "^PROT-[A-Z0-9-]+$"
+    },
+    "version": {
+      "type": "string"
+    },
+    "evidenceLevel": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "sourceId",
+          "claimScope"
+        ],
+        "properties": {
+          "sourceId": {
+            "type": "string"
+          },
+          "claimScope": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "contextBinding": {
+      "type": "object",
+      "required": [
+        "gardenId",
+        "treeId",
+        "corner",
+        "measurementId",
+        "modelVersion",
+        "createdAt"
+      ],
+      "properties": {
+        "gardenId": {
+          "type": "string"
+        },
+        "treeId": {
+          "type": "string"
+        },
+        "corner": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 4
+        },
+        "measurementId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modelVersion": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "applicableConditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contraindications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requiredInputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missingInputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "selectedActions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "actionId",
+          "title",
+          "priorityTier",
+          "location",
+          "materials",
+          "dosePolicy",
+          "recommendedReferenceRate",
+          "actualAppliedLog",
+          "sourceIds"
+        ],
+        "properties": {
+          "actionId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "priorityTier": {
+            "type": "string",
+            "enum": [
+              "immediate_verify",
+              "urgent_physical",
+              "soil_remediation",
+              "input_control",
+              "monitoring",
+              "lab_confirm"
+            ]
+          },
+          "location": {
+            "type": "string"
+          },
+          "materials": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dosePolicy": {
+            "type": "string"
+          },
+          "recommendedReferenceRate": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "valueText": {
+                "type": "string"
+              },
+              "scopeWarning": {
+                "type": "string"
+              },
+              "sourceId": {
+                "type": "string"
+              }
+            }
+          },
+          "actualAppliedLog": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "material": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "amount": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "appliedOn": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "scope": {
+                "type": "string",
+                "enum": [
+                  "garden_shared",
+                  "tree_recorded",
+                  "unknown"
+                ]
+              }
+            }
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "excludedActions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "actionId",
+          "reason"
+        ],
+        "properties": {
+          "actionId": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "completionCriteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "followUp": {
+      "type": "object",
+      "required": [
+        "followUpType",
+        "triggerEvent",
+        "earliestDays",
+        "latestDays",
+        "timingStatus",
+        "requiredConditions",
+        "measurements",
+        "delayConditions",
+        "decisionRules",
+        "sourceIds"
+      ],
+      "properties": {
+        "followUpType": {
+          "type": "string",
+          "enum": [
+            "verification_recheck",
+            "post_intervention",
+            "routine_monitoring",
+            "lab_cd_confirmation"
+          ]
+        },
+        "triggerEvent": {
+          "type": "string"
+        },
+        "earliestDays": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "latestDays": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "timingStatus": {
+          "type": "string",
+          "enum": [
+            "sourced_range",
+            "awaiting_field_validation_user_or_officer_confirmed",
+            "condition_driven"
+          ]
+        },
+        "requiredConditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "delayConditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decisionRules": {
+          "type": "object",
+          "required": [
+            "continueWhen",
+            "adjustWhen",
+            "escalateToLabWhen"
+          ],
+          "properties": {
+            "continueWhen": {
+              "type": "string"
+            },
+            "adjustWhen": {
+              "type": "string"
+            },
+            "escalateToLabWhen": {
+              "type": "string"
+            }
+          }
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

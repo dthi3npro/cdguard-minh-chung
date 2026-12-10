@@ -1,0 +1,17 @@
+{
+  "examples": 35,
+  "counts": {
+    "train": 15,
+    "validation": 8,
+    "holdout": 12
+  },
+  "scenarioGroups": 33,
+  "gardens": 13,
+  "trees": 14,
+  "assistantTurns": 41,
+  "sourceIds": 22,
+  "protocols": 10,
+  "controlProfiles": 14,
+  "scopeLeaks": 0,
+  "numericMismatches": 0
+}
