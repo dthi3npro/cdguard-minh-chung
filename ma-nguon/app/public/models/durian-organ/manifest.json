@@ -1,0 +1,44 @@
+{
+  "modelVersion": "durian-organ-mnv3-1",
+  "classes": [
+    "anthracnose_disease",
+    "canker_disease",
+    "fruit_rot",
+    "mealybug_infestation",
+    "pink_disease",
+    "sooty_mold",
+    "stem_blight",
+    "stem_cracking_gummosis",
+    "thrips_disease",
+    "yellow_leaf"
+  ],
+  "inputSize": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "temperature": 1.0999999999999999,
+  "confidenceThreshold": 0.65,
+  "marginThreshold": 0.15,
+  "hasHealthyClass": false,
+  "supportedTrunkClasses": [
+    "canker_disease",
+    "pink_disease",
+    "stem_blight",
+    "stem_cracking_gummosis"
+  ],
+  "modelSha256": "29779f6304e50e5b29963e6b01003a354990579a8b2686feef225908fa40f67a",
+  "dataset": {
+    "title": "Image Dataset of Ten Durian Diseases Captured in Real-Field Conditions from a Family Orchard in Vinh Long, Vietnam",
+    "url": "https://data.mendeley.com/datasets/mhjwyb5p48/1",
+    "author": "Tan Nguyen",
+    "license": "CC BY 4.0",
+    "derivative": "Publisher ZIP images, sampled at most 150/class; EXIF oriented, resized to 224px and JPEG re-encoded; per-image ZIP CRC verified"
+  }
+}

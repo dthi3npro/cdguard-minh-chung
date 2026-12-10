@@ -1,0 +1,238 @@
+{
+  "modelVersion": "mekong-leaf-mnv3-2.1",
+  "classes": [
+    "Leaf_Algal",
+    "Leaf_Blight",
+    "Leaf_Colletotrichum",
+    "Leaf_Healthy",
+    "Leaf_Phomopsis",
+    "Leaf_Rhizoctonia",
+    "rice_bacterial_blight",
+    "rice_blast",
+    "rice_healthy",
+    "rice_tungro",
+    "mango_anthracnose",
+    "mango_bacterial_canker",
+    "mango_cutting_weevil",
+    "mango_die_back",
+    "mango_gall_midge",
+    "mango_healthy",
+    "mango_powdery_mildew",
+    "mango_sooty_mould",
+    "citrus_black_spot",
+    "citrus_canker",
+    "citrus_greening",
+    "citrus_healthy",
+    "banana_cordana",
+    "banana_healthy",
+    "banana_pestalotiopsis",
+    "banana_sigatoka",
+    "coconut_gray_leaf_spot",
+    "coconut_leaf_rot"
+  ],
+  "crops": {
+    "durian": {
+      "classes": [
+        "Leaf_Algal",
+        "Leaf_Blight",
+        "Leaf_Colletotrichum",
+        "Leaf_Healthy",
+        "Leaf_Phomopsis",
+        "Leaf_Rhizoctonia"
+      ],
+      "temperature": 0.8999999999999999,
+      "confidenceThreshold": 0.55,
+      "marginThreshold": 0.15,
+      "hasHealthyClass": true
+    },
+    "rice": {
+      "classes": [
+        "rice_bacterial_blight",
+        "rice_blast",
+        "rice_healthy",
+        "rice_tungro"
+      ],
+      "temperature": 1.0999999999999999,
+      "confidenceThreshold": 0.55,
+      "marginThreshold": 0.15,
+      "hasHealthyClass": true
+    },
+    "mango": {
+      "classes": [
+        "mango_anthracnose",
+        "mango_bacterial_canker",
+        "mango_cutting_weevil",
+        "mango_die_back",
+        "mango_gall_midge",
+        "mango_healthy",
+        "mango_powdery_mildew",
+        "mango_sooty_mould"
+      ],
+      "temperature": 0.8999999999999999,
+      "confidenceThreshold": 0.55,
+      "marginThreshold": 0.15,
+      "hasHealthyClass": true
+    },
+    "citrus": {
+      "classes": [
+        "citrus_black_spot",
+        "citrus_canker",
+        "citrus_greening",
+        "citrus_healthy"
+      ],
+      "temperature": 0.7999999999999999,
+      "confidenceThreshold": 0.55,
+      "marginThreshold": 0.15,
+      "hasHealthyClass": true
+    },
+    "banana": {
+      "classes": [
+        "banana_cordana",
+        "banana_healthy",
+        "banana_pestalotiopsis",
+        "banana_sigatoka"
+      ],
+      "temperature": 1.0999999999999999,
+      "confidenceThreshold": 0.55,
+      "marginThreshold": 0.15,
+      "hasHealthyClass": true
+    },
+    "coconut": {
+      "classes": [
+        "coconut_gray_leaf_spot",
+        "coconut_leaf_rot"
+      ],
+      "temperature": 0.7,
+      "confidenceThreshold": 0.85,
+      "marginThreshold": 0.15,
+      "hasHealthyClass": false
+    }
+  },
+  "inputSize": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "modelSha256": "52f94dd8661dc64be4fd5b7edb455750ac2bb097644c6b7a7269d1905c44d9e6",
+  "datasets": [
+    {
+      "dataset": "pxzvksbwnj",
+      "version": 2,
+      "doi": "10.17632/pxzvksbwnj.2",
+      "source": "https://data.mendeley.com/datasets/pxzvksbwnj/2",
+      "authors": [
+        "Nguyen Thanh Truong",
+        "Nguyen Xuan Linh"
+      ],
+      "license": "CC BY 4.0",
+      "sha256": "5e271cfd89e8a738ef760aa48bb1081e68e0f6f2c53e689566a7920a09be8dce"
+    },
+    {
+      "crop": "rice",
+      "id": "g7tcwvshff",
+      "version": 1,
+      "folder": "root",
+      "authors": [
+        "Rafi Labib",
+        "Sanjida Mim",
+        "Mayen Uddin Mojumdar"
+      ],
+      "license": "CC BY 4.0",
+      "archiveSha256": "e4cc1f4bd98609167a1929d05bd4cc69ad5e80ea5b70dbcc47e97e77883678c5",
+      "source": "https://data.mendeley.com/datasets/g7tcwvshff/1"
+    },
+    {
+      "crop": "mango",
+      "id": "7ghdbftp54",
+      "version": 1,
+      "folder": "root",
+      "authors": [
+        "Md Shajedur Rahman",
+        "Rakibul Hasan",
+        "Mayen Uddin Mojumdar"
+      ],
+      "license": "CC BY 4.0",
+      "archiveSha256": "1ccf1520499dd61efc71fd24d1af5928af865b1a542a8e818eae344965539249",
+      "source": "https://data.mendeley.com/datasets/7ghdbftp54/1"
+    },
+    {
+      "crop": "citrus",
+      "id": "3f83gxmv57",
+      "version": 2,
+      "folder": "6cba649d-9d2f-460f-89a1-167533a45797",
+      "authors": [
+        "Hafiz Tayyab Rauf",
+        "Basharat ALi Saleem",
+        "M. Ikram Ullah Lali",
+        "Muhammad Attique Khan",
+        "Muhammad Sharif",
+        "Syed Ahmad Chan Bukhari"
+      ],
+      "license": "CC BY 4.0",
+      "archiveSha256": "9786d349b136a6e45359e64ababc857496d5909b313811707e0cb28a951977c7",
+      "source": "https://data.mendeley.com/datasets/3f83gxmv57/2"
+    },
+    {
+      "crop": "banana",
+      "id": "9tb7k297ff",
+      "version": 1,
+      "originalParent": "9d9907ac-9178-4edc-8f38-c28514c66981",
+      "authors": [
+        "Shifat E Arman",
+        "Md Abdullahil Baki Bhuiyan",
+        "Hasan Muhammad Abdullah",
+        "Shariful Islam",
+        "Tahsin Tanha Chowdhury",
+        "Md. Arban Hossain"
+      ],
+      "license": "CC BY 4.0",
+      "source": "https://data.mendeley.com/datasets/9tb7k297ff/1"
+    },
+    {
+      "crop": "coconut",
+      "id": "gh56wbsnj5",
+      "version": 1,
+      "folder": "root",
+      "authors": [
+        "Kailas PATIL",
+        "Sandip Thite",
+        "Yogesh Suryawanshi",
+        "prawit chumchu"
+      ],
+      "license": "CC BY 4.0",
+      "archiveSha256": "0701eecefbad2e0f27f582dc17eb3fdae6e4e3d78aa341f19be033e2c015fb42",
+      "source": "https://data.mendeley.com/datasets/gh56wbsnj5/1"
+    }
+  ],
+  "backboneWeights": "torchvision MobileNet_V3_Small_Weights.IMAGENET1K_V1",
+  "cropRecognition": {
+    "classes": [
+      "durian",
+      "rice",
+      "mango",
+      "citrus",
+      "banana",
+      "coconut"
+    ],
+    "temperature": 0.7,
+    "confidenceThreshold": 0.6500000000000001,
+    "marginThreshold": 0.2
+  },
+  "photoGate": {
+    "version": "leaf-vs-organ-v1",
+    "validationLeaves": 1794,
+    "testLeaves": 1780,
+    "testLeavesAccepted": 1739,
+    "testTrunks": 87,
+    "testTrunksRejected": 86,
+    "testFruit": 22,
+    "testFruitRejected": 22,
+    "minimumScore": 4.365245819091797
+  }
+}

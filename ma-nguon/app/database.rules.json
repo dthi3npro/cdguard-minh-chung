@@ -1,0 +1,444 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && ((auth.uid === $uid && ((!data.exists() && newData.child('role').val() === 'farmer') || (data.exists() && newData.child('role').val() === data.child('role').val()))) || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".validate": "newData.hasChildren(['name', 'role', 'createdAt']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 100 && newData.child('role').isString() && (newData.child('role').val() === 'farmer' || newData.child('role').val() === 'staff' || newData.child('role').val() === 'admin') && newData.child('createdAt').isNumber()",
+        "care_events": {
+          "$gardenId": {
+            "$id": {
+              ".validate": "root.child('gardens').child($gardenId).child('ownerUid').val() === $uid && newData.hasChildren(['id','gardenId','type','occurredAt','createdAt']) && newData.child('gardenId').isString() && newData.child('id').isString() && newData.child('type').val().matches(/^(lime|fertilizer|watering|flood|drought|flood_ended)$/) && newData.child('occurredAt').isNumber() && newData.child('occurredAt').val() > 0 && newData.child('createdAt').isNumber() && (!newData.child('amount').exists() || (newData.child('amount').isNumber() && newData.child('amount').val() > 0)) && newData.child('gardenId').val() === $gardenId"
+            }
+          }
+        },
+        "water_readings": {
+          "$gardenId": {
+            "$id": {
+              ".validate": "root.child('gardens').child($gardenId).child('ownerUid').val() === $uid && newData.hasChildren(['id','gardenId','medium','ec','source','measuredAt','savedAt']) && newData.child('medium').val() === 'water' && newData.child('ec').isNumber() && newData.child('ec').val() >= 0 && newData.child('source').val().matches(/^(sensor|manual)$/) && newData.child('measuredAt').isNumber() && newData.child('measuredAt').val() > 0 && newData.child('savedAt').isNumber() && newData.child('gardenId').val() === $gardenId"
+            }
+          }
+        },
+        "garden_alerts": {
+          "$gardenId": {
+            "$id": {
+              ".validate": "root.child('gardens').child($gardenId).child('ownerUid').val() === $uid && newData.hasChildren(['id','ruleId','scope','level','status','sourceIds','message','readingId','measuredAt','lastEvaluatedAt','createdAt','updatedAt']) && newData.child('scope').child('gardenId').isString() && newData.child('id').isString() && newData.child('ruleId').val().matches(/^[A-Z_]+$/) && newData.child('level').val().matches(/^(info|chu_y|canh_bao)$/) && newData.child('status').val().matches(/^(mo|da_xu_ly|tam_an)$/) && newData.child('message').isString() && newData.child('message').val().length <= 4000 && newData.child('measuredAt').isNumber() && newData.child('lastEvaluatedAt').isNumber() && newData.child('scope').child('gardenId').val() === $gardenId"
+            }
+          }
+        }
+      }
+    },
+    "gardens": {
+      ".indexOn": [
+        "ownerUid"
+      ],
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin' || (query.orderByChild == 'ownerUid' && query.equalTo == auth.uid))",
+      "$gardenId": {
+        ".read": "auth != null && (data.child('ownerUid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin' || (!data.exists() && newData.child('ownerUid').val() === auth.uid) || (data.exists() && data.child('ownerUid').val() === auth.uid && (!newData.exists() || newData.child('ownerUid').val() === auth.uid)))",
+        ".validate": "newData.hasChildren(['ownerUid', 'name', 'crop', 'createdAt']) && newData.child('ownerUid').isString() && newData.child('ownerUid').val().length > 0 && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 120 && newData.child('crop').isString() && newData.child('createdAt').isNumber()",
+        "soilTexture": {
+          ".validate": "newData.isString() && newData.val().matches(/^(unknown|sand|loamy_sand|sandy_loam|loam|silt_loam|silt|sandy_clay_loam|clay_loam|silty_clay_loam|sandy_clay|silty_clay|clay|light_loam|medium_loam|heavy_loam)$/)"
+        },
+        "limingHistory": {
+          ".validate": "newData.hasChildren(['status'])",
+          "status": {
+            ".validate": "newData.isString() && newData.val().matches(/^(unknown|never|applied)$/)"
+          },
+          "product": {
+            ".validate": "newData.isString() && newData.val().length <= 200"
+          },
+          "appliedOn": {
+            ".validate": "newData.isString() && (newData.val() === '' || newData.val().matches(/^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/))"
+          },
+          "amount": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "unit": {
+            ".validate": "newData.val() === 'g' || newData.val() === 'kg'"
+          },
+          "amountPerTreeKg": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "ringInnerM": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && (!newData.parent().child('ringOuterM').exists() || newData.parent().child('ringOuterM').val() > newData.val())"
+          },
+          "ringOuterM": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && (!newData.parent().child('ringInnerM').exists() || newData.val() > newData.parent().child('ringInnerM').val())"
+          },
+          "mixDepthM": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "bulkDensityTPerM3": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "notes": {
+            ".validate": "newData.isString() && newData.val().length <= 4000"
+          },
+          "soilTilled": {
+            ".validate": "newData.isBoolean()"
+          },
+          "persistenceDays": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 1095"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "careProfile": {
+          ".validate": "(newData.child('ecChannelVerified').val() !== true || (newData.child('ecVerificationReference').isString() && newData.child('ecVerificationReference').val().length > 0)) && (newData.child('waterProbeSupported').val() !== true || (newData.child('waterProbeReference').isString() && newData.child('waterProbeReference').val().length > 0))",
+          "stage": {
+            ".validate": "newData.isString() && newData.val().matches(/^(unknown|sau_thu_hoach|ra_dot|xiet_nuoc|ra_hoa|nuoi_trai|truoc_thu_hoach)$/)"
+          },
+          "soilRisk": {
+            ".validate": "newData.isString() && newData.val().matches(/^(unknown|phen|other)$/)"
+          },
+          "coastal": {
+            ".validate": "newData.isBoolean()"
+          },
+          "ecChannelVerified": {
+            ".validate": "newData.isBoolean()"
+          },
+          "waterProbeSupported": {
+            ".validate": "newData.isBoolean()"
+          },
+          "ecVerificationReference": {
+            ".validate": "newData.isString() && newData.val().length <= 4000"
+          },
+          "waterProbeReference": {
+            ".validate": "newData.isString() && newData.val().length <= 4000"
+          },
+          "harvestAt": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "saturation": {
+            ".validate": "newData.hasChildren(['value','measuredAt','readingId'])",
+            "value": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+            },
+            "measuredAt": {
+              ".validate": "newData.isNumber() && newData.val() > 0"
+            },
+            "readingId": {
+              ".validate": "newData.isString() && newData.val().length > 0"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "fertilizerLogs": {
+      "$gardenId": {
+        ".read": "auth != null && (root.child('gardens').child($gardenId).child('ownerUid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        "$entryId": {
+          ".write": "auth != null && (root.child('gardens').child($gardenId).child('ownerUid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+          ".validate": "newData.hasChildren(['id', 'gardenId', 'dateStr', 'type', 'fertilizerType', 'productName', 'amount', 'unit', 'dosage', 'purpose', 'createdAt', 'updatedAt']) && newData.child('gardenId').val() === $gardenId && newData.child('id').val() === $entryId",
+          "id": {
+            ".validate": "newData.isString()"
+          },
+          "gardenId": {
+            ".validate": "newData.isString()"
+          },
+          "dateStr": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/)"
+          },
+          "type": {
+            ".validate": "newData.val() === 'fertilizer'"
+          },
+          "fertilizerType": {
+            ".validate": "newData.isString() && newData.val().matches(/^(urea|dap|superphosphate|fused_phosphate|kcl|k2so4|mixed_npk|organic|other)$/)"
+          },
+          "productName": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+          },
+          "amount": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "unit": {
+            ".validate": "newData.isString() && newData.val().matches(/^(kg|g|l|ml)$/)"
+          },
+          "dosage": {
+            ".validate": "newData.isString() && newData.val().length <= 300"
+          },
+          "purpose": {
+            ".validate": "newData.isString() && newData.val().length <= 4000"
+          },
+          "notes": {
+            ".validate": "newData.isString() && newData.val().length <= 4000"
+          },
+          "spotId": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber() && newData.val() >= newData.parent().child('createdAt').val()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "trees": {
+      "$gardenId": {
+        ".read": "auth != null && (root.child('gardens').child($gardenId).child('ownerUid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && (root.child('gardens').child($gardenId).child('ownerUid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        "$treeId": {
+          ".validate": "newData.hasChildren(['code']) && newData.child('code').isString() && newData.child('code').val().length > 0 && newData.child('code').val().length <= 40",
+          "careStage": {
+            ".validate": "newData.isString() && newData.val().matches(/^(unknown|sau_thu_hoach|ra_dot|xiet_nuoc|ra_hoa|nuoi_trai|truoc_thu_hoach)$/)"
+          }
+        }
+      }
+    },
+    "sessions": {
+      "$sessionId": {
+        ".read": "auth != null && (root.child('gardens').child(data.child('gardenId').val()).child('ownerUid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin' || (newData.exists() && newData.child('uid').val() === auth.uid && root.child('gardens').child(newData.child('gardenId').val()).child('ownerUid').val() === auth.uid) || (!newData.exists() && data.child('uid').val() === auth.uid && root.child('gardens').child(data.child('gardenId').val()).child('ownerUid').val() === auth.uid))",
+        ".validate": "newData.hasChildren(['gardenId', 'uid', 'startedAt', 'deviceId', 'fw']) && newData.child('gardenId').isString() && newData.child('uid').isString() && newData.child('startedAt').isNumber() && newData.child('deviceId').isString() && newData.child('fw').isString()"
+      }
+    },
+    "readings": {
+      "$gardenId": {
+        ".read": "auth != null && (root.child('gardens').child($gardenId).child('ownerUid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".indexOn": [
+          "treeId",
+          "ts",
+          "sessionId",
+          "simulated"
+        ],
+        "$readingId": {
+          ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin' || (auth.token.device !== true && root.child('gardens').child($gardenId).child('ownerUid').val() === auth.uid) || (auth.token.device === true && auth.token.deviceId === newData.child('deviceId').val() && root.child('devices').child(auth.token.deviceId).child('ownerUid').val() === root.child('gardens').child($gardenId).child('ownerUid').val()))",
+          ".validate": "newData.hasChildren(['treeId', 'sessionId', 'deviceId', 'ts', 'ph', 'ec', 'moisture', 'temp', 'raw', 'quality', 'simulated']) && newData.child('treeId').isString() && newData.child('sessionId').isString() && newData.child('deviceId').isString() && newData.child('ts').isNumber() && newData.child('ts').val() === now && newData.child('ph').isNumber() && newData.child('ph').val() >= 0 && newData.child('ph').val() <= 14 && newData.child('ec').isNumber() && newData.child('ec').val() >= 0 && newData.child('moisture').isNumber() && newData.child('moisture').val() >= 0 && newData.child('moisture').val() <= 100 && newData.child('temp').isNumber() && newData.child('temp').val() >= -10 && newData.child('temp').val() <= 70 && newData.child('simulated').isBoolean() && ((!newData.child('legacy').exists() && newData.child('quality').child('score').isNumber() && newData.child('quality').child('score').val() >= 0 && newData.child('quality').child('score').val() <= 1) || (newData.child('legacy').val() === true && !newData.child('quality').child('score').exists())) && ((newData.child('crs').exists() && (!newData.child('indexVersion').exists() || newData.child('indexVersion').val() !== 'ph-pending-1')) || (!newData.child('crs').exists() && newData.child('indexVersion').val() === 'ph-pending-1' && newData.child('phIndex').exists()))",
+          "n": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "p": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "k": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "indexVersion": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+          },
+          "phIndex": {
+            ".validate": "newData.hasChildren(['version', 'status', 'ph', 'soilTexture', 'limingHistory']) && newData.child('version').val() === 'ph-pending-1' && newData.parent().child('indexVersion').val() === 'ph-pending-1' && newData.child('status').val() === 'awaiting_formula' && newData.child('ph').val() === newData.parent().child('ph').val() && !newData.child('score').exists() && !newData.child('source').exists()",
+            "version": {
+              ".validate": "newData.val() === 'ph-pending-1'"
+            },
+            "status": {
+              ".validate": "newData.val() === 'awaiting_formula'"
+            },
+            "ph": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+            },
+            "soilTexture": {
+              ".validate": "newData.isString() && newData.val().matches(/^(unknown|sand|loamy_sand|sandy_loam|loam|silt_loam|silt|sandy_clay_loam|clay_loam|silty_clay_loam|sandy_clay|silty_clay|clay|light_loam|medium_loam|heavy_loam)$/)"
+            },
+            "limingHistory": {
+              ".validate": "newData.hasChildren(['status'])",
+              "status": {
+                ".validate": "newData.isString() && newData.val().matches(/^(unknown|never|applied)$/)"
+              },
+              "product": {
+                ".validate": "newData.isString() && newData.val().length <= 200"
+              },
+              "appliedOn": {
+                ".validate": "newData.isString() && (newData.val() === '' || newData.val().matches(/^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/))"
+              },
+              "amount": {
+                ".validate": "newData.isNumber() && newData.val() > 0"
+              },
+              "unit": {
+                ".validate": "newData.val() === 'g' || newData.val() === 'kg'"
+              },
+              "amountPerTreeKg": {
+                ".validate": "newData.isNumber() && newData.val() > 0"
+              },
+              "ringInnerM": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && (!newData.parent().child('ringOuterM').exists() || newData.parent().child('ringOuterM').val() > newData.val())"
+              },
+              "ringOuterM": {
+                ".validate": "newData.isNumber() && newData.val() > 0 && (!newData.parent().child('ringInnerM').exists() || newData.val() > newData.parent().child('ringInnerM').val())"
+              },
+              "mixDepthM": {
+                ".validate": "newData.isNumber() && newData.val() > 0"
+              },
+              "bulkDensityTPerM3": {
+                ".validate": "newData.isNumber() && newData.val() > 0"
+              },
+              "notes": {
+                ".validate": "newData.isString() && newData.val().length <= 4000"
+              },
+              "soilTilled": {
+                ".validate": "newData.isBoolean()"
+              },
+              "persistenceDays": {
+                ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 1095"
+              },
+              "$other": {
+                ".validate": false
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "nutrientSources": {
+            "n": {
+              ".validate": "newData.val() === 'manual' || newData.val() === 'sensor'"
+            },
+            "p": {
+              ".validate": "newData.val() === 'manual' || newData.val() === 'sensor'"
+            },
+            "k": {
+              ".validate": "newData.val() === 'manual' || newData.val() === 'sensor'"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "sensorNutrients": {
+            "n": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "p": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "k": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "raw": {
+            ".validate": "newData.hasChildren(['n', 'std']) && newData.child('n').isNumber() && newData.child('n').val() >= 1",
+            "std": {
+              ".validate": "newData.hasChildren(['ph', 'ec', 'moisture', 'temp']) && newData.child('ph').isNumber() && newData.child('ec').isNumber() && newData.child('moisture').isNumber() && newData.child('temp').isNumber()"
+            }
+          },
+          "quality": {
+            ".validate": "newData.hasChildren(['soilPreset', 'depthCm', 'tiltDeg', 'insertTries', 'pilotUsed', 'mudFoot', 'battV', 'stable']) && newData.child('soilPreset').isString() && newData.child('soilPreset').val().matches(/^(kho|cung|am|nut|uot|mem)$/) && newData.child('depthCm').isNumber() && newData.child('depthCm').val() > 0 && newData.child('depthCm').val() <= 100 && newData.child('tiltDeg').isNumber() && newData.child('tiltDeg').val() >= 0 && newData.child('tiltDeg').val() <= 180 && newData.child('insertTries').isNumber() && newData.child('insertTries').val() >= 1 && newData.child('pilotUsed').isBoolean() && newData.child('mudFoot').isBoolean() && newData.child('battV').isNumber() && newData.child('battV').val() >= 0 && newData.child('stable').isBoolean()"
+          },
+          "crs": {
+            ".validate": "newData.hasChildren(['value', 'level', 'version']) && newData.child('value').isNumber() && newData.child('value').val() >= 0 && newData.child('value').val() <= 100 && newData.child('level').isString() && newData.child('level').val().matches(/^(xanh|vang|cam|do)$/) && newData.child('version').isString()"
+          }
+        }
+      }
+    },
+    "labResults": {
+      "$gardenId": {
+        ".read": "auth != null && (root.child('gardens').child($gardenId).child('ownerUid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        "$sampleId": {
+          ".validate": "newData.hasChildren(['treeId', 'readingIds', 'cdMgKg', 'method', 'lab', 'sampledAt', 'fileUrl']) && newData.child('treeId').isString() && newData.child('cdMgKg').isNumber() && newData.child('cdMgKg').val() >= 0 && newData.child('method').isString() && (newData.child('method').val() === 'AAS' || newData.child('method').val() === 'ICP-MS') && newData.child('lab').isString() && newData.child('sampledAt').isNumber() && newData.child('fileUrl').isString()"
+        }
+      }
+    },
+    "devices": {
+      "$deviceId": {
+        ".read": "auth != null && (data.child('ownerUid').val() === auth.uid || (auth.token.device === true && auth.token.deviceId === $deviceId) || root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (auth.token.device === true && auth.token.deviceId === $deviceId && data.exists() && newData.child('ownerUid').val() === data.child('ownerUid').val()))",
+        ".validate": "newData.hasChildren(['ownerUid', 'fw', 'lastSeen', 'battV']) && newData.child('ownerUid').isString() && newData.child('fw').isString() && newData.child('lastSeen').isNumber() && newData.child('battV').isNumber() && newData.child('battV').val() >= 0",
+        "target": {
+          ".write": "auth != null && (root.child('devices').child($deviceId).child('ownerUid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'staff' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+          ".validate": "newData.hasChildren(['gardenId', 'treeId', 'sessionId', 'soilPreset', 'depthCm', 'selectedAt']) && newData.child('gardenId').isString() && newData.child('treeId').isString() && newData.child('sessionId').isString() && newData.child('soilPreset').val().matches(/^(kho|cung|am|nut|uot|mem)$/) && newData.child('depthCm').isNumber() && newData.child('depthCm').val() > 0 && newData.child('selectedAt').isNumber() && newData.child('selectedAt').val() === now && (!newData.child('corner').exists() || (newData.child('corner').isNumber() && newData.child('corner').val() >= 1 && newData.child('corner').val() <= 4 && newData.child('corner').val() % 1 === 0))"
+        }
+      }
+    },
+    "data": {
+      ".indexOn": ["device_id", "ts"],
+      ".read": true,
+      "$record": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['device_id', 'ts', 'values'])",
+        "device_id": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 64"
+        },
+        "ts": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now + 60000"
+        },
+        "values": {
+          ".validate": "newData.hasChildren(['ph', 'ec', 'moisture', 'temp'])",
+          "ph": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+          },
+          "ec": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000"
+          },
+          "moisture": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "temp": {
+            ".validate": "newData.isNumber() && newData.val() >= -50 && newData.val() <= 100"
+          },
+          "n": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "p": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "k": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "garden_id": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 300"
+        },
+        "tree_id": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 300"
+        },
+        "session_id": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+        },
+        "measurement_id": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,80}$/)"
+        },
+        "tree_num": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100000 && newData.val() % 1 === 0"
+        },
+        "spot_num": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 4 && newData.val() % 1 === 0"
+        },
+        "corner": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 4 && newData.val() % 1 === 0"
+        },
+        "sample_count": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() % 1 === 0"
+        },
+        "action": {
+          ".validate": "newData.isString() && newData.val().matches(/^(MEASURE_DONE|NEXT_TREE|RESET|BUTTON_PRESS)$/)"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "latest": {
+      ".read": "auth != null",
+      ".write": false
+    },
+    "gardenAlertNotificationDays": {
+      ".read": false,
+      ".write": false
+    },
+    "gardenAlertNotificationTokens": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}

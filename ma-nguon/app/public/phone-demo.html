@@ -1,0 +1,10 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>CDGuard</title></head><body><p>Đang mở CDGuard… <a id="open" href="/">Mở ứng dụng</a></p><script>
+// Old preview links now open the same phone layout as the main app.
+const target = new URL('/', location.origin);
+for (const [key, value] of new URLSearchParams(location.search)) {
+  if (key !== 'device') target.searchParams.append(key, value);
+}
+target.hash = location.hash;
+document.getElementById('open').href = target.href;
+location.replace(target.href);
+</script></body></html>

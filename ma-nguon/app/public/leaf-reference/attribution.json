@@ -1,0 +1,68 @@
+[
+  {
+    "label": "Leaf_Algal",
+    "originalFilename": "Leaf_Algal_00104.jpg",
+    "source": "https://data.mendeley.com/datasets/pxzvksbwnj/2",
+    "license": "CC BY 4.0",
+    "authors": [
+      "Nguyen Thanh Truong",
+      "Nguyen Xuan Linh"
+    ],
+    "changes": "EXIF orientation applied; re-encoded as JPEG at quality 90"
+  },
+  {
+    "label": "Leaf_Blight",
+    "originalFilename": "Leaf_Blight_00038.jpg",
+    "source": "https://data.mendeley.com/datasets/pxzvksbwnj/2",
+    "license": "CC BY 4.0",
+    "authors": [
+      "Nguyen Thanh Truong",
+      "Nguyen Xuan Linh"
+    ],
+    "changes": "EXIF orientation applied; re-encoded as JPEG at quality 90"
+  },
+  {
+    "label": "Leaf_Colletotrichum",
+    "originalFilename": "Leaf_Colletotrichum_00392.jpg",
+    "source": "https://data.mendeley.com/datasets/pxzvksbwnj/2",
+    "license": "CC BY 4.0",
+    "authors": [
+      "Nguyen Thanh Truong",
+      "Nguyen Xuan Linh"
+    ],
+    "changes": "EXIF orientation applied; re-encoded as JPEG at quality 90"
+  },
+  {
+    "label": "Leaf_Healthy",
+    "originalFilename": "Leaf_Healthy_00043.jpg",
+    "source": "https://data.mendeley.com/datasets/pxzvksbwnj/2",
+    "license": "CC BY 4.0",
+    "authors": [
+      "Nguyen Thanh Truong",
+      "Nguyen Xuan Linh"
+    ],
+    "changes": "EXIF orientation applied; re-encoded as JPEG at quality 90"
+  },
+  {
+    "label": "Leaf_Phomopsis",
+    "originalFilename": "Leaf_Phomopsis_00396.jpg",
+    "source": "https://data.mendeley.com/datasets/pxzvksbwnj/2",
+    "license": "CC BY 4.0",
+    "authors": [
+      "Nguyen Thanh Truong",
+      "Nguyen Xuan Linh"
+    ],
+    "changes": "EXIF orientation applied; re-encoded as JPEG at quality 90"
+  },
+  {
+    "label": "Leaf_Rhizoctonia",
+    "originalFilename": "Leaf_Rhizoctonia_00359.jpg",
+    "source": "https://data.mendeley.com/datasets/pxzvksbwnj/2",
+    "license": "CC BY 4.0",
+    "authors": [
+      "Nguyen Thanh Truong",
+      "Nguyen Xuan Linh"
+    ],
+    "changes": "EXIF orientation applied; re-encoded as JPEG at quality 90"
+  }
+]

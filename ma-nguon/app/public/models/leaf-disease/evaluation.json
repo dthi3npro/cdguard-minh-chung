@@ -1,0 +1,172 @@
+{
+  "modelVersion": "durian-leaf-mnv3-1",
+  "seed": 42,
+  "trainedAt": "2026-10-03T17:35:02.502405+00:00",
+  "architecture": "ImageNet MobileNetV3 Small frozen backbone; trained six-class linear head",
+  "dataset": {
+    "dataset": "pxzvksbwnj",
+    "version": 2,
+    "doi": "10.17632/pxzvksbwnj.2",
+    "source": "https://data.mendeley.com/datasets/pxzvksbwnj/2",
+    "authors": [
+      "Nguyen Thanh Truong",
+      "Nguyen Xuan Linh"
+    ],
+    "license": "CC BY 4.0",
+    "sha256": "5e271cfd89e8a738ef760aa48bb1081e68e0f6f2c53e689566a7920a09be8dce"
+  },
+  "dataAudit": {
+    "imagesFound": 2595,
+    "nearDuplicateGroups": 2507,
+    "excludedConflictingImages": 0,
+    "phashMaxHammingDistance": 4,
+    "splitCounts": {
+      "train": 1809,
+      "validation": 389,
+      "test": 397
+    },
+    "classCounts": {
+      "train": {
+        "Leaf_Algal": 321,
+        "Leaf_Blight": 306,
+        "Leaf_Colletotrichum": 280,
+        "Leaf_Healthy": 337,
+        "Leaf_Phomopsis": 287,
+        "Leaf_Rhizoctonia": 278
+      },
+      "validation": {
+        "Leaf_Algal": 68,
+        "Leaf_Blight": 67,
+        "Leaf_Colletotrichum": 60,
+        "Leaf_Healthy": 73,
+        "Leaf_Phomopsis": 62,
+        "Leaf_Rhizoctonia": 59
+      },
+      "test": {
+        "Leaf_Algal": 73,
+        "Leaf_Blight": 67,
+        "Leaf_Colletotrichum": 60,
+        "Leaf_Healthy": 74,
+        "Leaf_Phomopsis": 62,
+        "Leaf_Rhizoctonia": 61
+      }
+    }
+  },
+  "epochsRun": 17,
+  "validationMacroF1": 0.9152298852039089,
+  "test": {
+    "accuracy": 0.8916876574307305,
+    "balancedAccuracy": 0.8881668564974389,
+    "macroF1": 0.8868887633553704,
+    "acceptedCoverage": 0.924433249370277,
+    "acceptedAccuracy": 0.9318801089918256,
+    "abstainedImages": 30,
+    "perClass": {
+      "Leaf_Algal": {
+        "precision": 0.9459459459459459,
+        "recall": 0.958904109589041,
+        "f1-score": 0.9523809523809523,
+        "support": 73.0
+      },
+      "Leaf_Blight": {
+        "precision": 0.8909090909090909,
+        "recall": 0.7313432835820896,
+        "f1-score": 0.8032786885245902,
+        "support": 67.0
+      },
+      "Leaf_Colletotrichum": {
+        "precision": 0.828125,
+        "recall": 0.8833333333333333,
+        "f1-score": 0.8548387096774194,
+        "support": 60.0
+      },
+      "Leaf_Healthy": {
+        "precision": 0.9866666666666667,
+        "recall": 1.0,
+        "f1-score": 0.9932885906040269,
+        "support": 74.0
+      },
+      "Leaf_Phomopsis": {
+        "precision": 0.7702702702702703,
+        "recall": 0.9193548387096774,
+        "f1-score": 0.8382352941176471,
+        "support": 62.0
+      },
+      "Leaf_Rhizoctonia": {
+        "precision": 0.9272727272727272,
+        "recall": 0.8360655737704918,
+        "f1-score": 0.8793103448275862,
+        "support": 61.0
+      },
+      "accuracy": 0.8916876574307305,
+      "macro avg": {
+        "precision": 0.8915316168441167,
+        "recall": 0.8881668564974389,
+        "f1-score": 0.8868887633553704,
+        "support": 397.0
+      },
+      "weighted avg": {
+        "precision": 0.8961364977296967,
+        "recall": 0.8916876574307305,
+        "f1-score": 0.8910470509069951,
+        "support": 397.0
+      }
+    },
+    "confusionMatrix": [
+      [
+        70,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        49,
+        11,
+        0,
+        4,
+        3
+      ],
+      [
+        0,
+        1,
+        53,
+        0,
+        5,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        74,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        1,
+        57,
+        0
+      ],
+      [
+        1,
+        4,
+        0,
+        0,
+        5,
+        51
+      ]
+    ]
+  },
+  "limitations": [
+    "Random split of perceptual-hash groups; no orchard/tree identifiers are available.",
+    "Six classes only; no non-leaf or other-crop negative class; softmax does not prove a disease.",
+    "No independent orchard evaluation or expert verification of user photographs."
+  ],
+  "exportMaximumAbsoluteError": 1.1444091796875e-05
+}

@@ -1,0 +1,29 @@
+{
+  "modelVersion": "durian-leaf-mnv3-1",
+  "classes": [
+    "Leaf_Algal",
+    "Leaf_Blight",
+    "Leaf_Colletotrichum",
+    "Leaf_Healthy",
+    "Leaf_Phomopsis",
+    "Leaf_Rhizoctonia"
+  ],
+  "inputSize": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "temperature": 0.8999999999999999,
+  "confidenceThreshold": 0.55,
+  "marginThreshold": 0.15,
+  "modelSha256": "b39cd0e8f9bf61d2f95b4d64627687df1ae79ff2a76d9335fc9d535efdae22d9",
+  "datasetUrl": "https://data.mendeley.com/datasets/pxzvksbwnj/2",
+  "datasetLicense": "CC BY 4.0",
+  "backboneWeights": "torchvision MobileNet_V3_Small_Weights.IMAGENET1K_V1"
+}

@@ -1,0 +1,386 @@
+[
+  {
+    "classId": "Leaf_Algal",
+    "crop": "durian",
+    "originalFilename": "Leaf_Algal_00104.jpg",
+    "source": "https://data.mendeley.com/datasets/pxzvksbwnj/2",
+    "authors": [
+      "Nguyen Thanh Truong",
+      "Nguyen Xuan Linh"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "Leaf_Blight",
+    "crop": "durian",
+    "originalFilename": "Leaf_Blight_00038.jpg",
+    "source": "https://data.mendeley.com/datasets/pxzvksbwnj/2",
+    "authors": [
+      "Nguyen Thanh Truong",
+      "Nguyen Xuan Linh"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "Leaf_Colletotrichum",
+    "crop": "durian",
+    "originalFilename": "Leaf_Colletotrichum_00392.jpg",
+    "source": "https://data.mendeley.com/datasets/pxzvksbwnj/2",
+    "authors": [
+      "Nguyen Thanh Truong",
+      "Nguyen Xuan Linh"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "Leaf_Healthy",
+    "crop": "durian",
+    "originalFilename": "Leaf_Healthy_00043.jpg",
+    "source": "https://data.mendeley.com/datasets/pxzvksbwnj/2",
+    "authors": [
+      "Nguyen Thanh Truong",
+      "Nguyen Xuan Linh"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "Leaf_Phomopsis",
+    "crop": "durian",
+    "originalFilename": "Leaf_Phomopsis_00396.jpg",
+    "source": "https://data.mendeley.com/datasets/pxzvksbwnj/2",
+    "authors": [
+      "Nguyen Thanh Truong",
+      "Nguyen Xuan Linh"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "Leaf_Rhizoctonia",
+    "crop": "durian",
+    "originalFilename": "Leaf_Rhizoctonia_00359.jpg",
+    "source": "https://data.mendeley.com/datasets/pxzvksbwnj/2",
+    "authors": [
+      "Nguyen Thanh Truong",
+      "Nguyen Xuan Linh"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "rice_bacterial_blight",
+    "crop": "rice",
+    "originalFilename": "20241114_160031.jpg",
+    "source": "https://data.mendeley.com/datasets/g7tcwvshff/1",
+    "authors": [
+      "Rafi Labib",
+      "Sanjida Mim",
+      "Mayen Uddin Mojumdar"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "rice_blast",
+    "crop": "rice",
+    "originalFilename": "IMG_20241114_144646.jpg",
+    "source": "https://data.mendeley.com/datasets/g7tcwvshff/1",
+    "authors": [
+      "Rafi Labib",
+      "Sanjida Mim",
+      "Mayen Uddin Mojumdar"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "rice_healthy",
+    "crop": "rice",
+    "originalFilename": "20241114_154009.jpg",
+    "source": "https://data.mendeley.com/datasets/g7tcwvshff/1",
+    "authors": [
+      "Rafi Labib",
+      "Sanjida Mim",
+      "Mayen Uddin Mojumdar"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "rice_tungro",
+    "crop": "rice",
+    "originalFilename": "IMG_20241114_145258.jpg",
+    "source": "https://data.mendeley.com/datasets/g7tcwvshff/1",
+    "authors": [
+      "Rafi Labib",
+      "Sanjida Mim",
+      "Mayen Uddin Mojumdar"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "mango_anthracnose",
+    "crop": "mango",
+    "originalFilename": "IMG_20211011_165900 (Custom).jpg",
+    "source": "https://data.mendeley.com/datasets/7ghdbftp54/1",
+    "authors": [
+      "Md Shajedur Rahman",
+      "Rakibul Hasan",
+      "Mayen Uddin Mojumdar"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "mango_bacterial_canker",
+    "crop": "mango",
+    "originalFilename": "20241028_154446.jpg",
+    "source": "https://data.mendeley.com/datasets/7ghdbftp54/1",
+    "authors": [
+      "Md Shajedur Rahman",
+      "Rakibul Hasan",
+      "Mayen Uddin Mojumdar"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "mango_cutting_weevil",
+    "crop": "mango",
+    "originalFilename": "20211011_161453 (Custom) (Custom).jpg",
+    "source": "https://data.mendeley.com/datasets/7ghdbftp54/1",
+    "authors": [
+      "Md Shajedur Rahman",
+      "Rakibul Hasan",
+      "Mayen Uddin Mojumdar"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "mango_die_back",
+    "crop": "mango",
+    "originalFilename": "IMG_20211027_193648 (Custom).jpg",
+    "source": "https://data.mendeley.com/datasets/7ghdbftp54/1",
+    "authors": [
+      "Md Shajedur Rahman",
+      "Rakibul Hasan",
+      "Mayen Uddin Mojumdar"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "mango_gall_midge",
+    "crop": "mango",
+    "originalFilename": "IMG_20211106_164222 (Custom).jpg",
+    "source": "https://data.mendeley.com/datasets/7ghdbftp54/1",
+    "authors": [
+      "Md Shajedur Rahman",
+      "Rakibul Hasan",
+      "Mayen Uddin Mojumdar"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "mango_healthy",
+    "crop": "mango",
+    "originalFilename": "20211231_162059 (Custom).jpg",
+    "source": "https://data.mendeley.com/datasets/7ghdbftp54/1",
+    "authors": [
+      "Md Shajedur Rahman",
+      "Rakibul Hasan",
+      "Mayen Uddin Mojumdar"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "mango_powdery_mildew",
+    "crop": "mango",
+    "originalFilename": "20211109_121702 (Custom).jpg",
+    "source": "https://data.mendeley.com/datasets/7ghdbftp54/1",
+    "authors": [
+      "Md Shajedur Rahman",
+      "Rakibul Hasan",
+      "Mayen Uddin Mojumdar"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "mango_sooty_mould",
+    "crop": "mango",
+    "originalFilename": "IMG-20241104-WA0246.jpg",
+    "source": "https://data.mendeley.com/datasets/7ghdbftp54/1",
+    "authors": [
+      "Md Shajedur Rahman",
+      "Rakibul Hasan",
+      "Mayen Uddin Mojumdar"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "citrus_black_spot",
+    "crop": "citrus",
+    "originalFilename": "b (196).png",
+    "source": "https://data.mendeley.com/datasets/3f83gxmv57/2",
+    "authors": [
+      "Hafiz Tayyab Rauf",
+      "Basharat ALi Saleem",
+      "M. Ikram Ullah Lali",
+      "Muhammad Attique Khan",
+      "Muhammad Sharif",
+      "Syed Ahmad Chan Bukhari"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "citrus_canker",
+    "crop": "citrus",
+    "originalFilename": "44.pn.png",
+    "source": "https://data.mendeley.com/datasets/3f83gxmv57/2",
+    "authors": [
+      "Hafiz Tayyab Rauf",
+      "Basharat ALi Saleem",
+      "M. Ikram Ullah Lali",
+      "Muhammad Attique Khan",
+      "Muhammad Sharif",
+      "Syed Ahmad Chan Bukhari"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "citrus_greening",
+    "crop": "citrus",
+    "originalFilename": "g (72).png",
+    "source": "https://data.mendeley.com/datasets/3f83gxmv57/2",
+    "authors": [
+      "Hafiz Tayyab Rauf",
+      "Basharat ALi Saleem",
+      "M. Ikram Ullah Lali",
+      "Muhammad Attique Khan",
+      "Muhammad Sharif",
+      "Syed Ahmad Chan Bukhari"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "citrus_healthy",
+    "crop": "citrus",
+    "originalFilename": "12.pn.png",
+    "source": "https://data.mendeley.com/datasets/3f83gxmv57/2",
+    "authors": [
+      "Hafiz Tayyab Rauf",
+      "Basharat ALi Saleem",
+      "M. Ikram Ullah Lali",
+      "Muhammad Attique Khan",
+      "Muhammad Sharif",
+      "Syed Ahmad Chan Bukhari"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "banana_cordana",
+    "crop": "banana",
+    "originalFilename": "129.jpeg",
+    "source": "https://data.mendeley.com/datasets/9tb7k297ff/1",
+    "authors": [
+      "Shifat E Arman",
+      "Md Abdullahil Baki Bhuiyan",
+      "Hasan Muhammad Abdullah",
+      "Shariful Islam",
+      "Tahsin Tanha Chowdhury",
+      "Md. Arban Hossain"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "banana_healthy",
+    "crop": "banana",
+    "originalFilename": "28.jpeg",
+    "source": "https://data.mendeley.com/datasets/9tb7k297ff/1",
+    "authors": [
+      "Shifat E Arman",
+      "Md Abdullahil Baki Bhuiyan",
+      "Hasan Muhammad Abdullah",
+      "Shariful Islam",
+      "Tahsin Tanha Chowdhury",
+      "Md. Arban Hossain"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "banana_pestalotiopsis",
+    "crop": "banana",
+    "originalFilename": "36.jpeg",
+    "source": "https://data.mendeley.com/datasets/9tb7k297ff/1",
+    "authors": [
+      "Shifat E Arman",
+      "Md Abdullahil Baki Bhuiyan",
+      "Hasan Muhammad Abdullah",
+      "Shariful Islam",
+      "Tahsin Tanha Chowdhury",
+      "Md. Arban Hossain"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "banana_sigatoka",
+    "crop": "banana",
+    "originalFilename": "393.jpeg",
+    "source": "https://data.mendeley.com/datasets/9tb7k297ff/1",
+    "authors": [
+      "Shifat E Arman",
+      "Md Abdullahil Baki Bhuiyan",
+      "Hasan Muhammad Abdullah",
+      "Shariful Islam",
+      "Tahsin Tanha Chowdhury",
+      "Md. Arban Hossain"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "coconut_gray_leaf_spot",
+    "crop": "coconut",
+    "originalFilename": "GrayLeafSpot1267.jpg",
+    "source": "https://data.mendeley.com/datasets/gh56wbsnj5/1",
+    "authors": [
+      "Kailas PATIL",
+      "Sandip Thite",
+      "Yogesh Suryawanshi",
+      "prawit chumchu"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  },
+  {
+    "classId": "coconut_leaf_rot",
+    "crop": "coconut",
+    "originalFilename": "LeafRot275.jpg",
+    "source": "https://data.mendeley.com/datasets/gh56wbsnj5/1",
+    "authors": [
+      "Kailas PATIL",
+      "Sandip Thite",
+      "Yogesh Suryawanshi",
+      "prawit chumchu"
+    ],
+    "license": "CC BY 4.0",
+    "changes": "EXIF oriented, resized to 320x320, JPEG encoded"
+  }
+]
