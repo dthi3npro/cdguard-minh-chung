@@ -1,0 +1,12 @@
+# Phiên 21 — 16/11/2026 07:29
+
+Thư mục làm việc: `C:\Users\duyth\cdguard-iot`
+Số prompt của nhóm trong phiên: 1
+
+---
+
+### Prompt 1 — 16/11/2026 07:30
+
+```
+cài cái này https\://github.com/public-apis/public-apis  cài cái này  [https://github.com/DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
+```

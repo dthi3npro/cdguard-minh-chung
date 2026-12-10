@@ -1,0 +1,16 @@
+# CDGuard — hướng dẫn tiếp tục dự án
+
+Đọc `MOBILE_HANDOFF.md` trước khi chỉnh sửa. Giao diện và nội dung dành cho nông dân, dùng tiếng Việt, ưu tiên ít chữ và khung điện thoại.
+
+- Dữ liệu: vườn → cây → lần đo. Không tạo số đo mô phỏng để lấp dữ liệu thiếu.
+- Sa cấu nhập một lần tại hồ sơ vườn, sau khi xác định thì giữ cố định; mọi cây dùng chung. Có 12 lớp USDA + Chưa biết; giữ nhãn cũ khi đọc dữ liệu cũ.
+- Vôi cũng là dữ liệu của cả vườn, lượng/ngày/loại chỉ sửa trong hồ sơ vườn. Không thêm câu hỏi, form hoặc giá trị ghi đè sa cấu/vôi vào từng cây, kể cả trong chatbot.
+- pH, EC, ẩm, nhiệt, N/P/K và giai đoạn có thể theo cây. N/P/K cảm biến chỉ là ước lượng, tham khảo.
+- Hai mảng CRS và chăm sóc có giao diện/ngữ cảnh/lịch sử chat riêng. Cho phép hỏi toàn vườn hoặc theo cây.
+- Bộ FPT 8 nhóm / 16 lượt là dữ liệu xây dựng mô hình, không phải các lần đo mới của vườn. Không hiển thị bảng mẫu, không gắn A/B thành kết quả thực địa và không lấy CRS/pH của bộ này làm trung bình vườn. Đây là đính chính mới nhất của chủ dự án ngày 27/10/2026, thay yêu cầu ghép 8 mẫu/vườn trước đó. Số đo mới chỉ được suy luận bằng mô hình hiện tại; không tuyên bố tự huấn luyện lại hoặc tăng độ chính xác nếu chưa có quy trình và kiểm định.
+- CRS hiện dùng mô hình `cd-ph-power-v3-20261026` (xem MOBILE_HANDOFF Đợt 3). Không tự đổi công thức/hệ số/đơn vị; không tự điền ngưỡng, liều vôi/phân/thuốc; giữ nguyên điểm lịch sử đúng phiên bản.
+- Không đặt API key trong mã client, APK hoặc biến VITE. AI qua server; tài liệu có nguồn, không chẩn đoán chắc chắn từ cảm biến.
+- Không tự deploy Firebase Rules, xuất bản Site hoặc build APK nếu tác vụ không yêu cầu.
+- Giữ thay đổi tập trung vào yêu cầu; không ghi đè dữ liệu người dùng hay lịch sử cũ.
+
+Mã chính: `src/`; máy chủ dev: `server.ts`; nguồn sa cấu: `src/config/soilParams.ts`; cấu hình/nguồn chăm sóc: `src/alerts/`, `src/data/durianCareKnowledge.json`.

@@ -1,0 +1,94 @@
+# CDGuard — Báo cáo Đợt 1, ngày 26/10/2026
+
+## 1. Tóm tắt kết quả
+
+Nguồn: `C:/Users/duyth/cdguard-iot/CDGuard-source`, nhánh `feature/theo-doi-vuon`, HEAD `35a406a`, package 1.5.0. Mốc Before là working tree local chụp ngay trước tác vụ, không phải HEAD; không gộp các sửa đổi của người dùng có sẵn vào phạm vi báo cáo.
+
+| Kiểm tra | Trước Đợt 1 | Sau Đợt 1 |
+|---|---|---|
+| `npm run lint` | Đạt | Đạt, exit 0 |
+| `npm run test:unit` | 251/255, 4 lỗi UI | **263/263, 0 lỗi**, exit 0 |
+| `npm run test:rules` | 28/28 | **28/28**, emulator local, exit 0 |
+| `npm run build` | Đạt, cảnh báo chunk | Đạt, exit 0; còn cảnh báo bundle/import cũ |
+
+263 test gồm toàn bộ 255 test cũ và 8 test hồi quy mới; không xóa/skip test để làm xanh. Đã đối chiếu SHA-256: `src/utils/cdResearchModel.ts` và `database.rules.json` không đổi so với Before.
+
+Đã tái hiện đỏ rồi sửa xanh cho snapshot v2, guard, context, kiểm tra nguồn FPT, câu trả lời CRS tại chỗ và nội dung phân tích. Nhóm 4 UI fail được chạy trước sửa: 29/33 đạt; sau sửa: 33/33 đạt.
+
+## 2. Các tệp đã sửa, Before / After
+
+Tệp chi tiết đầy đủ, có số dòng Before/After và đoạn mã từng hunk:
+
+`C:/Users/duyth/cdguard-iot/outputs/CDGuard-Phase1-20261026/CHI_TIET_BEFORE_AFTER.md`
+
+Diff chỉ của Đợt 1:
+
+`C:/Users/duyth/cdguard-iot/outputs/CDGuard-Phase1-20261026/phase1-only.diff`
+
+| Tệp tương đối với repo | Before | After |
+|---|---|---|
+| `src/services/phIndex.ts` | Luôn trả pending, score null | Nhận thêm provenance của lần đo để gọi calculator v2; giữ nhánh không provenance tương thích cũ. Thêm derived reading view, xác minh nguồn nghiên cứu FPT |
+| `src/services/pendingCrsGuard.ts` | Gặp số CRS là đổi thành “chờ công thức” | Nhận kết quả v2, tính đối chiếu bằng hàm xác định, kiểm tra đúng quantity/value. Không gán pH thành CRS hoặc Cd thành CRS; chặn đơn vị Cd chưa xác nhận, kể cả ngoặc/xuống dòng. EC/ẩm/nhiệt thông thường không bị chặn nhầm |
+| `src/services/treeCRSContext.ts` | `newCRS: null` | Có kết quả v2 riêng của lần đo gần nhất đúng cây, giữ nguyên điểm đã lưu trong readings |
+| `src/services/gardenAssistantContext.ts` | CRS toàn vườn không có kết quả xác định | Kèm kết quả của mẫu gần nhất với treeId/measurementId; không coi là trung bình CRS đại diện cả vườn |
+| `src/services/geminiService.ts` | Guard không nhận calculator result | Truyền kết quả đã tính của scope vào guard; request/network/timeout/provider giữ nguyên |
+| `src/services/aiService.ts` | Local fallback tính tách rời context; hosted guard thiếu result | Truyền kết quả đúng scope vào cả hosted guard và local reply. Số CRS trong trợ lý module được render tại chỗ từ kết quả xác định; không giao việc tạo số cho LLM |
+| `src/services/crsAssistantReply.ts` | Có thể tính từ một pH trong danh sách, kể cả thiếu nguồn/thời gian | Chỉ dùng result gắn đúng ID, pH và thời điểm của lần đo. Thiếu result thì nói chưa đủ dữ liệu; không lấy pH gần hợp lệ khác để lấp vào |
+| `src/services/soilRuleAnalysis.ts` | Phân tích hiện tại luôn pending, mô tả chờ công thức | Có snapshot v2 riêng khi biết nguồn/thời gian, summary dùng kết quả đó; trường điểm lịch sử/current cũ không bị tính lại hoặc ghi đè |
+| `src/services/soilInsightService.ts` | Luôn ghi “Chờ công thức” trong giải thích | Diễn giải số CRS/Cd từ snapshot xác định, đúng phiên bản và giới hạn; thiếu dữ liệu vẫn thông báo rõ |
+| `src/services/geminiContext.ts` | Instruction cũ bắt buộc nói chưa có công thức | Diễn giải `phIndex.analysis` có sẵn, không tự tính, không suy đơn vị/an toàn, không dùng vôi/sa cấu trong công thức |
+| `server.ts` | System instruction sàng lọc cũ/chờ công thức | Mô tả v2, chỉ diễn giải input/result app cung cấp, null không thành 0, Cd là dự đoán, 8 nhóm chưa kiểm định độc lập, luôn nhắc khuyến nông |
+| `src/components/FirstUseGuide.tsx` | Bước 5 thiếu khuyến cáo | Bổ sung “CRS không thay xét nghiệm cadimi.” |
+| `src/tutorial/steps.ts` | Một nhãn vẫn “CRS mới chờ công thức” | “CRS nghiên cứu từ pH đã đo”; bổ sung sa cấu/vôi là metadata và disclaimer |
+| `tests/ui-150-structure.test.tsx` | Tìm placeholder/nhãn full/nhãn quay lại cũ | Kiểm tra nội dung tutorial thật, nút Để sau, card compact và aria-label quay lại, lựa chọn đúng tên cây hiện có |
+| `tests/durian-ph-clarity.test.tsx` | Fixture trợ lý chỉ có pH/time | Fixture cung cấp result xác định và measurement ID; vẫn kiểm tra pH cao không khuyên nâng pH bằng vôi |
+| `tests/ph-pending-inputs.test.tsx` | Context có pH hợp lệ vẫn phải nói chưa có công thức | Kỳ vọng lời giải thích nhận model v2; các assertion lưu pending/backup/QR/điểm cũ vẫn giữ |
+| `tests/crs-phase1.test.ts` | Chưa có | 8 test hồi quy mới, dùng fixture và localStorage riêng, không ghi vườn/Firebase thật |
+
+Ngoài các tệp mã/test trên, thêm báo cáo này và ghi chú bàn giao Đợt 1 trong MOBILE_HANDOFF.md. Danh sách 17 tệp mã/test không tính hai tệp tài liệu.
+
+## 3. Lý do và tác động luồng
+
+### Kết quả v2 có nguồn, không phá lịch sử
+
+`preparePhIndex(ph, garden, measurement, calculatedAt)` trả snapshot có phiên bản v2 khi có dữ liệu lần đo. Calculator gốc quyết định `research`, `outside` hoặc `missing`; không tự điền thời gian đo hiện tại cho bản thiếu ngày. Sa cấu/vôi nằm ở metadata, không đổi CRS/Cd. `readingPhIndex` chỉ là derived view, không gọi ghi dữ liệu.
+
+Khi người dùng chọn cây hoặc hỏi CRS toàn vườn, context có `newCRS` của một mẫu cụ thể, đồng thời giữ riêng `readings[].crs` và version đã lưu. Câu trả lời có nguồn/ID/thời điểm tương ứng; không lấy một cây khác hoặc một mẫu cũ khác để lấp pH còn thiếu.
+
+### Không tắt guard để cho AI tự tạo số
+
+Guard đối chiếu kết quả bằng calculator v2 và kiểm tra giá trị đi với đúng nhãn. Các trường hợp CRS 99,99, đổi pH thành CRS, đảo số trước nhãn, tự gắn mg/kg/µg/kg, hoặc nói an toàn vẫn bị chặn. Guard không còn chặn một câu chỉ giải thích EC/ẩm/nhiệt vì có số hoặc dấu %.
+
+Với trợ lý module CRS, câu có số vẫn được render tại chỗ từ scoped result; hosted prose có số sẽ trở về local answer an toàn. Điều này không phải huấn luyện/fine-tune mô hình. Server và prompt context cùng mô tả đúng mô hình nghiên cứu và yêu cầu tham khảo khuyến nông.
+
+### UI
+
+Bổ sung cảnh báo ở bước làm quen cuối. Test không còn yêu cầu quay về chữ giữ chỗ hoặc nhãn dài đã được thiết kế compact. Vẫn kiểm tra thứ tự Hôm nay → CRS → chăm sóc, mở workspace trước khi chọn cây và có nút quay lại với tên truy cập rõ ràng. Không thay toàn bộ UI.
+
+## 4. Phạm vi tương thích và lưu ý tồn đọng
+
+**Quan trọng: Đợt 1 chưa migrate snapshot đang lưu.** Các writer hiện tại vẫn gọi nhánh legacy không có provenance; cả bản ghi cũ và một số bản ghi mới vẫn có snapshot `ph-pending-1`/CRS null trong định dạng lưu. Kết quả v2 ở đây là derived analysis khi đọc lần đo có nguồn hoặc là kết quả phân tích lưu riêng của màn nghiên cứu. Không tuyên bố mọi trường CRS đã được chuyển sang v2.
+
+Lý do: Rules V2 và các adapter backup/QR hiện còn hợp đồng pending; tự thay định dạng writer trong tác vụ này sẽ kéo theo migration và làm gói ghi thật bị từ chối. Đợt tiếp theo cần thống nhất local + cloud + Rules + backup trước khi đổi định dạng, giữ reader lịch sử và không tự deploy. Báo cáo riêng giới hạn này để không đánh đồng “tính được” với “đã migrate bản ghi”.
+
+Chuyển sang Đợt 2:
+
+1. Tách dải cảm biến 0–14, miền hiệu chỉnh mô hình 4,445–7,565 và thang hiển thị. Đợt này **không sửa pH range hoặc công thức**.
+2. Backup V2 gom saved analyses Cd và chat module theo account/scope/version, có adapter cho backup cũ; Đợt này không đổi format backup.
+3. Đồng nhất lưu snapshot v2 và hai đường đồng bộ, device authentication và nguồn số đo; không làm live migration ngầm.
+4. Cảnh báo chunk/import tĩnh-động còn trong build; chưa tối ưu hiệu năng.
+5. Chưa test lại trên Android thật, chưa gọi AI online trả phí hoặc thử với cảm biến thật trong lượt này. Chưa kiểm định Cd ngoài vườn, chưa xác nhận đơn vị Cd.
+
+## 5. Review và bằng chứng
+
+### Standards
+
+Review phát hiện các trường hợp guard nhầm quantity/value, nguồn FPT chỉ có nhãn và đơn vị Cd ở trong ngoặc. Đã thêm test tái hiện trước, sửa rồi chạy xanh. Snapshot FPT hiện đối chiếu checker nguồn có sẵn, không chỉ tin một datasetId/hash do record khai báo.
+
+### Spec
+
+Review phát hiện guard đang chặn thông số chăm sóc trong trả lời chung và local CRS còn tính từ pH không đủ provenance. Đã sửa và có test hồi quy. Giới hạn persistence ở mục 4 được giữ có chủ đích và không che trong báo cáo.
+
+Log cuối: `outputs/CDGuard-Phase1-20261026/lint-final.log`, `unit-final.log`, `rules-final.log`, `build-final.log` (tính từ workspace cha repo). Có các log red/green của từng vòng trước sửa. Cảnh báo `permission_denied` trong log Rules là các phép thử từ chối có chủ đích; tổng 28 test đạt.
+
+Không dùng REA cho lượt này vì không cần phân tích APK/webDir hay artifact đóng gói độc lập; đây là sửa source thông thường. Đã dùng các skill chẩn đoán, TDD, implement, verification và review tách yêu cầu/tiêu chuẩn; không khởi chạy bảng GitHub tự động. Chưa commit/push, chưa deploy Site/Rules và chưa build APK. Giữ thay đổi local để chủ dự án xem cùng phần sửa có sẵn.

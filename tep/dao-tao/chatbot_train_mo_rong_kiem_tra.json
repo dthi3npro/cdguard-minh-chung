@@ -1,0 +1,16 @@
+{
+  "originalTrain": 15,
+  "syntheticParaphrases": 90,
+  "train": 105,
+  "validation": 8,
+  "holdout": 12,
+  "total": 125,
+  "sourceExamples": 15,
+  "checks": [
+    "unchanged_assistant_answers",
+    "unchanged_context",
+    "no_exact_normalized_question_overlap",
+    "scenario_group_split_verified"
+  ],
+  "trainingRun": false
+}

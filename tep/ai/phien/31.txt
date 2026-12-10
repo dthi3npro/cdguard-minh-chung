@@ -1,0 +1,42 @@
+# Phiên 31 — 18/11/2026 07:12
+
+Thư mục làm việc: `C:\Users\duyth\cdguard`
+Số prompt của nhóm trong phiên: 6
+
+---
+
+### Prompt 1 — 18/11/2026 07:12
+
+```
+claude --teleport session_012NU3UTcHDKxfHBPxwsamE8
+```
+
+### Prompt 2 — 18/11/2026 07:12
+
+```
+okay ban doc pptx thay cac hinh anh trong slides stempetion do rat chi la nho luon va toi muon cai hinh no to mot chut de ban giam khao thay ro hon ve cai slide quy trinh thuc nghiep can oke hon
+```
+
+### Prompt 3 — 18/11/2026 07:12
+
+```
+CNKT_12T3_13135F_CDGuard.pptx cung trong Downloads thoi thi co cai tep nay tui gen ra truoc do de thuyet trinh 5 phut ne ban sua lai chu ko phai sua lai slide cu do sua lai slide toi vua gui di
+```
+
+### Prompt 4 — 18/11/2026 07:12
+
+```
+cac hinh anh trong stempetion 2027 moi qua la nho di lam cais to va bujw hon de nhin ro
+```
+
+### Prompt 5 — 18/11/2026 07:12
+
+```
+oh no ko duoc dau bro slide pttx ma ko chinh duoc cai gi cap nhat thang trong CDGuard_STEMPETITION_2027.pptx o Downloads
+```
+
+### Prompt 6 — 18/11/2026 07:12
+
+```
+y la co the up len canva va chinh sua lai a
+```

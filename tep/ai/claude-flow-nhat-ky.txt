@@ -1,0 +1,79 @@
+# FLOW XUẤT NHẬT KÝ VIBE CODING — CDGuard
+
+Dùng cho mọi phiên làm việc với AI lập trình từ giờ tới lúc thi. Mỗi phiên sinh ra 2 file: log thô (export) và nhật ký phiên (AI tự tóm tắt). Cả hai đều là của phiên thật, không dựng lại.
+
+---
+
+## A. PROMPT MỞ PHIÊN — dán đầu mỗi phiên
+
+> Mình là Duy Thiên, đội 13135F, dự án CDGuard (thiết bị đo đất + app AI đánh giá nguy cơ cadimi trong đất vườn sầu riêng ĐBSCL), đang dự thi STEMPETITION 2027. Phiên này mình làm việc với bạn theo quy trình prompt – kiểm tra – tinh chỉnh, và phiên này sẽ được nộp làm minh chứng, nên bạn làm đúng mấy quy tắc sau.
+>
+> Trước khi code, viết cho mình một kế hoạch ngắn: sẽ sửa file nào, thêm file nào, rủi ro gì. Viết xong thì làm luôn, không cần chờ mình duyệt.
+>
+> Không hard-code hằng số khoa học vào mã. Mọi hệ số phải nằm trong file cấu hình, kèm mã nguồn trích dẫn và trạng thái `co_nguon` | `tinh_toan` | `tam_thoi`.
+>
+> Không bịa số, không bịa nguồn. Chỗ nào bạn đoán thì ghi rõ là đoán.
+>
+> Mỗi lần sửa xong một phần, nói rõ: đã đổi gì, cần chạy test nào để kiểm, và chỗ nào bạn không chắc.
+>
+> Khi mình nói kết quả sai hoặc test fail, đừng sửa lấp liếm — phân tích nguyên nhân trước rồi mới sửa.
+>
+> Việc cần làm trong phiên này là: **[ghi rõ việc ở đây]**
+
+---
+
+## B. PROMPT KẾT PHIÊN — dán khi làm xong, trước khi đóng chat
+
+> Phiên làm việc kết thúc. Viết cho mình một bản nhật ký phiên bằng tiếng Việt, chỉ dựa trên những gì đã thực sự diễn ra trong cuộc trò chuyện này, không thêm thắt, không tô hồng. Gồm các mục:
+>
+> 1. Mục tiêu phiên và ngày làm.
+> 2. Những gì AI đã tạo ra: liệt kê file thêm/sửa và chức năng chính.
+> 3. Các vòng tinh chỉnh: mỗi vòng ghi ba dòng — mình yêu cầu gì, bạn làm gì, kết quả có được chấp nhận không. Chỗ nào mình bác bỏ hoặc bắt làm lại thì phải ghi rõ, kể cả khi bạn làm sai.
+> 4. Việc nhóm đã kiểm chứng: test nào đã chạy, kết quả ra sao, số nào đối chiếu với dữ liệu thật.
+> 5. Những điểm còn chưa chắc hoặc chưa kiểm chứng được.
+> 6. Việc còn tồn để phiên sau làm.
+>
+> Xuất ra dạng Markdown để mình lưu thành file. Nếu một mục không có nội dung thì ghi "không có", đừng tự nghĩ ra.
+
+Mục 3 là mục ăn điểm nhất, vì nó cho thấy nhóm bác bỏ và chỉnh sửa kết quả AI chứ không nhận mù quáng. Đừng xoá mấy chỗ AI làm sai — đó chính là bằng chứng.
+
+---
+
+## C. Cách xuất log thô theo từng công cụ
+
+ChatGPT: Settings → Data controls → Export data, mail về một file zip, trong đó `conversations.json` chứa toàn bộ. Hoặc nhanh hơn thì bôi đen cả cuộc chat, copy, dán vào file `.md`.
+
+Claude: menu ba chấm của cuộc trò chuyện, chọn xuất, hoặc copy dán như trên.
+
+Gemini và các công cụ khác: chưa có nút export đàng hoàng thì copy dán vào `.md`, kèm một dòng đầu file ghi tên công cụ và ngày.
+
+Antigravity, Cursor, Claude Code: lịch sử nằm trong thư mục phiên của chính công cụ, chép cả thư mục ra là được.
+
+---
+
+## D. Quy ước lưu
+
+```
+05_Minh_chung_VibeCoding\
+    app_CDGuard\
+        2026-10-21_app_v1.6.0_CRS-pH_log.md
+        2026-10-21_app_v1.6.0_CRS-pH_nhatky.md
+    firmware_ESP32\
+    script_hoi_quy\
+    mo_hinh_ONNX\
+    apps.yaml
+```
+
+Mỗi phiên hai file cùng tên, khác đuôi `_log` và `_nhatky`. File `apps.yaml` ghi tên hiển thị của từng thư mục cho tool index đọc.
+
+Xong rồi chạy tool trong `CDGuard_PROMPT_Tool_gom_minh_chung_VibeCoding` để sinh `00_INDEX.md` và `01_Highlights.md`.
+
+---
+
+## E. Ranh giới không được vượt
+
+Log thô giữ nguyên, kể cả chỗ lộn xộn, chỗ AI làm sai, chỗ mình gắt. Không viết lại cho đẹp.
+
+Nhật ký phiên là AI tóm tắt phiên thật — hợp lệ. Nhật ký cho một phiên chưa từng xảy ra là bịa — không làm.
+
+Nếu một app cũ không còn log, ghi thẳng trong file index là "không còn lịch sử, làm trước khi nhóm bắt đầu lưu minh chứng". Thành thật một dòng vẫn hơn là dựng một cuộc chat giả.

@@ -1,0 +1,24 @@
+# Prompt bàn giao CDGuard cho Claude
+
+Bạn tiếp quản **CDGuard**, dự án IoT theo dõi đất vườn sầu riêng. Hãy đọc dự án, lập bản đồ mã nguồn và xác nhận những gì phiên bản hiện tại thực sự làm được. Lượt này chỉ đọc, đối chiếu và báo cáo bằng tiếng Việt.
+
+**Nguồn bàn giao**
+
+- Nếu dùng Claude trên web, đọc gói `CDGuard_Ban_Giao_20261202.zip` tôi đính kèm. Đọc `BAT_DAU_TU_DAY.md` trước.
+- Nếu dùng Claude Code trên máy Windows, workspace là `C:\Users\duyth\cdguard-iot`. App chính ở `CDGuard-source`, bản nhập liệu ở `outputs\site-cdguard-nhap-lieu-[Đã ẩn thông tin truy cập]`. Đọc `AGENTS.md` và kiểm tra trạng thái Git. Snapshot có cả thay đổi chưa commit.
+- Trạng thái bàn giao ngày 02/12/2026. Web chính đã lên **v132**. Web nhập liệu online ở **v6**, mã nhập liệu trong ZIP mới hơn. APK 1.6.3 đóng gói ngày 01/12 có phần Giải pháp trước lượt tích hợp nghiên cứu vào v132.
+
+**Luồng cần đọc**
+
+1. **ESP32 và Firebase.** Theo từ sketch đọc đầu dò RS-485, gửi gói đo, Firebase nhận bản ghi, app gán vào đúng vườn, cây và góc. Đọc `PHAN_CUNG_ESP32/`, `firebaseService.ts`, `realtimeReading.ts`, `incomingSensorReading.ts`, `roomStorageService.ts` và `database.rules.json`. Ghi rõ bản ghi mới, lịch sử đo và pH nhập tay đi qua luồng nào.
+2. **pH, CRS và Giải pháp.** Đọc `ManualPhInput.tsx`, `phIndex.ts`, `cdResearchModel.ts`, `gardenLiming.ts`, `EvidenceSolutionsPanel.tsx`, `evidenceSolutions.ts` và `limePrescription.ts`. Giải thích hai nhánh chỉ pH và pH + vôi, nguồn của biến `L`, cách app xử lý pH ngoài miền và luồng **Ghi đã xử lý → đo lại cùng góc → so CRS → đề xuất việc tiếp theo**. Đối chiếu bản nghiên cứu checklist trong `TAI_LIEU/` với mã đang chạy.
+3. **Cam AI và Trợ lý.** Đọc `leafModelService.ts`, manifest trong `public/models/`, `chatContextBuilder.ts`, `chatSafetyGate.ts`, `chatGrounding.ts`, `tfidfRuleGate.ts` và `src/data/knowledgeBase/`. Chỉ rõ ảnh lá đi qua các bước nào. Với Trợ lý, chỉ ra cách gắn ngữ cảnh từng cây và góc, cách lấy nguồn, và khi nào dùng trả lời tại chỗ hay proxy AI.
+4. **App chính, bản nhập liệu và Android.** So sánh điểm vào và tính năng của hai bản. Xác định chỗ cấu hình build, mã gói, lệnh kiểm tra, luồng lưu cục bộ và điều kiện đồng bộ. Đối chiếu các test liên quan với hành vi trong mã.
+
+**Kết quả tôi cần**
+
+- Tóm tắt dự án có thể đọc trong 2 phút và vẽ một sơ đồ Mermaid từ ESP32 hoặc pH nhập tay tới CRS và checklist.
+- Lập bảng `Tính năng | Tệp và hàm | Đã xác nhận bằng mã/test | Giới hạn hoặc phần chưa xác minh`. Với các nhận định quan trọng, dẫn đường dẫn và tên hàm, kèm số dòng nếu tìm được.
+- Nêu 3 điểm nên kiểm tra hoặc cải thiện trước, ưu tiên độ đúng của CRS, checklist dễ làm theo và xử lý mất mạng. Nếu thiếu file hoặc quyền truy cập, ghi rõ tên phần thiếu.
+
+Ưu tiên mã, test và manifest hiện tại khi tài liệu cũ mô tả khác. Giữ nguyên mô hình `cd-ph-power-v3-20261026`, miền pH 4,445–7,565 và các mốc 25/50/75. Lượng vôi dự kiến và biến `L` của đợt đã bón phải được phân biệt. CRS là kết quả sàng lọc. Đánh giá kiểm thử phần mềm, mức khớp bộ hiệu chỉnh và hiệu quả ngoài vườn riêng biệt. Chỉ dùng dữ liệu giả lập hoặc Firebase Emulator khi chạy test. Chờ yêu cầu của tôi trước khi sửa mã, ghi Firebase thật, xuất bản web hoặc build APK.

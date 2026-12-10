@@ -1,0 +1,7 @@
+Chatbot · Tệp kết quả sau sửa chứa 100 mục. Xem báo cáo nâng cấp để đối chiếu bộ 469 test và 20 probe của đợt báo cáo.
+
+Firebase · Dấu vết kiểm thử trên trình duyệt và màn hình web: Bài kiểm thử xác nhận gói đúng thiết bị xuất hiện tại Phi Yến và chưa tự gán cây.
+
+Mô phỏng thuật toán · 19 luồng qua từng bước ở khung 390 × 844. Kiểm nút chạy và tạm dừng trên desktop.
+
+Phụ lục offline · 63 tệp minh chứng ở bản đầu, kiểm 31 phiên, 10 báo cáo, 3 ảnh và video 60 s / 115 s.

@@ -1,0 +1,782 @@
+{
+  "modelVersion": "mekong-leaf-mnv3-2.1",
+  "seed": 42,
+  "trainedAt": "2026-10-03T18:27:13.326638+00:00",
+  "architecture": "Shared frozen MobileNetV3 Small; independent crop-specific weighted linear heads",
+  "dataAudit": {
+    "imagesFound": 12211,
+    "excluded": {
+      "rice:pre_augmented": 601,
+      "rice:unsupported_class_or_organ": 585,
+      "mango:too_small": 1,
+      "citrus:non_leaf": 150,
+      "citrus:unsupported_class_or_organ": 13,
+      "coconut:unsupported_class_or_organ": 1990
+    },
+    "nearDuplicateGroups": 10609,
+    "conflictingImagesExcluded": 238,
+    "phashMaxHammingDistance": 4,
+    "splitCounts": {
+      "train": 8399,
+      "validation": 1794,
+      "test": 1780
+    }
+  },
+  "crops": {
+    "durian": {
+      "classes": [
+        "Leaf_Algal",
+        "Leaf_Blight",
+        "Leaf_Colletotrichum",
+        "Leaf_Healthy",
+        "Leaf_Phomopsis",
+        "Leaf_Rhizoctonia"
+      ],
+      "epochsRun": 16,
+      "validationMacroF1": 0.917929900137951,
+      "splitCounts": {
+        "train": 1809,
+        "validation": 389,
+        "test": 397
+      },
+      "test": {
+        "accuracy": 0.8992443324937027,
+        "macroF1": 0.8947982906687176,
+        "acceptedCoverage": 0.9345088161209067,
+        "acceptedAccuracy": 0.9353099730458221,
+        "abstainedImages": 26,
+        "perClass": {
+          "Leaf_Algal": {
+            "precision": 0.9466666666666667,
+            "recall": 0.9726027397260274,
+            "f1-score": 0.9594594594594594,
+            "support": 73.0
+          },
+          "Leaf_Blight": {
+            "precision": 0.8360655737704918,
+            "recall": 0.7611940298507462,
+            "f1-score": 0.796875,
+            "support": 67.0
+          },
+          "Leaf_Colletotrichum": {
+            "precision": 0.8307692307692308,
+            "recall": 0.9,
+            "f1-score": 0.864,
+            "support": 60.0
+          },
+          "Leaf_Healthy": {
+            "precision": 0.9736842105263158,
+            "recall": 1.0,
+            "f1-score": 0.9866666666666667,
+            "support": 74.0
+          },
+          "Leaf_Phomopsis": {
+            "precision": 0.8688524590163934,
+            "recall": 0.8548387096774194,
+            "f1-score": 0.8617886178861789,
+            "support": 62.0
+          },
+          "Leaf_Rhizoctonia": {
+            "precision": 0.9152542372881356,
+            "recall": 0.8852459016393442,
+            "f1-score": 0.9,
+            "support": 61.0
+          },
+          "accuracy": 0.8992443324937027,
+          "macro avg": {
+            "precision": 0.8952153963395392,
+            "recall": 0.8956468968155895,
+            "f1-score": 0.8947982906687176,
+            "support": 397.0
+          },
+          "weighted avg": {
+            "precision": 0.8985420817833337,
+            "recall": 0.8992443324937027,
+            "f1-score": 0.898275549578884,
+            "support": 397.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            71,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            51,
+            10,
+            0,
+            2,
+            4
+          ],
+          [
+            1,
+            1,
+            54,
+            0,
+            3,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            74,
+            0,
+            0
+          ],
+          [
+            3,
+            4,
+            0,
+            2,
+            53,
+            0
+          ],
+          [
+            0,
+            5,
+            1,
+            0,
+            1,
+            54
+          ]
+        ]
+      }
+    },
+    "rice": {
+      "classes": [
+        "rice_bacterial_blight",
+        "rice_blast",
+        "rice_healthy",
+        "rice_tungro"
+      ],
+      "epochsRun": 33,
+      "validationMacroF1": 0.8519707001515568,
+      "splitCounts": {
+        "train": 1267,
+        "validation": 266,
+        "test": 259
+      },
+      "test": {
+        "accuracy": 0.8301158301158301,
+        "macroF1": 0.7717408338261383,
+        "acceptedCoverage": 0.9266409266409267,
+        "acceptedAccuracy": 0.8708333333333333,
+        "abstainedImages": 19,
+        "perClass": {
+          "rice_bacterial_blight": {
+            "precision": 0.7142857142857143,
+            "recall": 0.5555555555555556,
+            "f1-score": 0.625,
+            "support": 36.0
+          },
+          "rice_blast": {
+            "precision": 0.797752808988764,
+            "recall": 0.797752808988764,
+            "f1-score": 0.797752808988764,
+            "support": 89.0
+          },
+          "rice_healthy": {
+            "precision": 0.9607843137254902,
+            "recall": 1.0,
+            "f1-score": 0.98,
+            "support": 98.0
+          },
+          "rice_tungro": {
+            "precision": 0.65,
+            "recall": 0.7222222222222222,
+            "f1-score": 0.6842105263157895,
+            "support": 36.0
+          },
+          "accuracy": 0.8301158301158301,
+          "macro avg": {
+            "precision": 0.7807057092499922,
+            "recall": 0.7688826466916354,
+            "f1-score": 0.7717408338261383,
+            "support": 259.0
+          },
+          "weighted avg": {
+            "precision": 0.8273017315034122,
+            "recall": 0.8301158301158301,
+            "f1-score": 0.8269172932330826,
+            "support": 259.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            20,
+            11,
+            2,
+            3
+          ],
+          [
+            7,
+            71,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            98,
+            0
+          ],
+          [
+            1,
+            7,
+            2,
+            26
+          ]
+        ]
+      }
+    },
+    "mango": {
+      "classes": [
+        "mango_anthracnose",
+        "mango_bacterial_canker",
+        "mango_cutting_weevil",
+        "mango_die_back",
+        "mango_gall_midge",
+        "mango_healthy",
+        "mango_powdery_mildew",
+        "mango_sooty_mould"
+      ],
+      "epochsRun": 67,
+      "validationMacroF1": 0.9920788735513397,
+      "splitCounts": {
+        "train": 1606,
+        "validation": 348,
+        "test": 351
+      },
+      "test": {
+        "accuracy": 0.9772079772079773,
+        "macroF1": 0.9779104666794136,
+        "acceptedCoverage": 0.9914529914529915,
+        "acceptedAccuracy": 0.9798850574712644,
+        "abstainedImages": 3,
+        "perClass": {
+          "mango_anthracnose": {
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.9565217391304348,
+            "support": 48.0
+          },
+          "mango_bacterial_canker": {
+            "precision": 0.9285714285714286,
+            "recall": 0.9811320754716981,
+            "f1-score": 0.9541284403669725,
+            "support": 53.0
+          },
+          "mango_cutting_weevil": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 44.0
+          },
+          "mango_die_back": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 48.0
+          },
+          "mango_gall_midge": {
+            "precision": 0.9782608695652174,
+            "recall": 0.9782608695652174,
+            "f1-score": 0.9782608695652174,
+            "support": 46.0
+          },
+          "mango_healthy": {
+            "precision": 0.972972972972973,
+            "recall": 0.972972972972973,
+            "f1-score": 0.972972972972973,
+            "support": 37.0
+          },
+          "mango_powdery_mildew": {
+            "precision": 0.96875,
+            "recall": 1.0,
+            "f1-score": 0.9841269841269841,
+            "support": 31.0
+          },
+          "mango_sooty_mould": {
+            "precision": 0.9772727272727273,
+            "recall": 0.9772727272727273,
+            "f1-score": 0.9772727272727273,
+            "support": 44.0
+          },
+          "accuracy": 0.9772079772079773,
+          "macro avg": {
+            "precision": 0.9782284997977934,
+            "recall": 0.9782881639936604,
+            "f1-score": 0.9779104666794136,
+            "support": 351.0
+          },
+          "weighted avg": {
+            "precision": 0.9779075091575092,
+            "recall": 0.9772079772079773,
+            "f1-score": 0.9771788812696494,
+            "support": 351.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            44,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            52,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            44,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            48,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            45,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            36,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            31,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            43
+          ]
+        ]
+      }
+    },
+    "citrus": {
+      "classes": [
+        "citrus_black_spot",
+        "citrus_canker",
+        "citrus_greening",
+        "citrus_healthy"
+      ],
+      "epochsRun": 18,
+      "validationMacroF1": 0.9268670309653916,
+      "splitCounts": {
+        "train": 414,
+        "validation": 89,
+        "test": 93
+      },
+      "test": {
+        "accuracy": 0.8817204301075269,
+        "macroF1": 0.8887576083064804,
+        "acceptedCoverage": 0.946236559139785,
+        "acceptedAccuracy": 0.9090909090909091,
+        "abstainedImages": 5,
+        "perClass": {
+          "citrus_black_spot": {
+            "precision": 0.8,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.8421052631578947,
+            "support": 27.0
+          },
+          "citrus_canker": {
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1-score": 0.9795918367346939,
+            "support": 25.0
+          },
+          "citrus_greening": {
+            "precision": 0.8928571428571429,
+            "recall": 0.78125,
+            "f1-score": 0.8333333333333334,
+            "support": 32.0
+          },
+          "citrus_healthy": {
+            "precision": 0.8181818181818182,
+            "recall": 1.0,
+            "f1-score": 0.9,
+            "support": 9.0
+          },
+          "accuracy": 0.8817204301075269,
+          "macro avg": {
+            "precision": 0.8777597402597404,
+            "recall": 0.9075347222222222,
+            "f1-score": 0.8887576083064804,
+            "support": 93.0
+          },
+          "weighted avg": {
+            "precision": 0.8874738165060746,
+            "recall": 0.8817204301075269,
+            "f1-score": 0.881648437530077,
+            "support": 93.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            24,
+            0,
+            3,
+            0
+          ],
+          [
+            1,
+            24,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            25,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            9
+          ]
+        ]
+      }
+    },
+    "banana": {
+      "classes": [
+        "banana_cordana",
+        "banana_healthy",
+        "banana_pestalotiopsis",
+        "banana_sigatoka"
+      ],
+      "epochsRun": 19,
+      "validationMacroF1": 0.9285463968306438,
+      "splitCounts": {
+        "train": 651,
+        "validation": 140,
+        "test": 144
+      },
+      "test": {
+        "accuracy": 0.9652777777777778,
+        "macroF1": 0.9468524251805985,
+        "acceptedCoverage": 0.9791666666666666,
+        "acceptedAccuracy": 0.9787234042553191,
+        "abstainedImages": 3,
+        "perClass": {
+          "banana_cordana": {
+            "precision": 1.0,
+            "recall": 0.9615384615384616,
+            "f1-score": 0.9803921568627451,
+            "support": 26.0
+          },
+          "banana_healthy": {
+            "precision": 1.0,
+            "recall": 0.8095238095238095,
+            "f1-score": 0.8947368421052632,
+            "support": 21.0
+          },
+          "banana_pestalotiopsis": {
+            "precision": 0.8387096774193549,
+            "recall": 1.0,
+            "f1-score": 0.9122807017543859,
+            "support": 26.0
+          },
+          "banana_sigatoka": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 71.0
+          },
+          "accuracy": 0.9652777777777778,
+          "macro avg": {
+            "precision": 0.9596774193548387,
+            "recall": 0.9427655677655677,
+            "f1-score": 0.9468524251805985,
+            "support": 144.0
+          },
+          "weighted avg": {
+            "precision": 0.9708781362007168,
+            "recall": 0.9652777777777778,
+            "f1-score": 0.9652706111684439,
+            "support": 144.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            25,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            17,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            71
+          ]
+        ]
+      }
+    },
+    "coconut": {
+      "classes": [
+        "coconut_gray_leaf_spot",
+        "coconut_leaf_rot"
+      ],
+      "epochsRun": 15,
+      "validationMacroF1": 1.0,
+      "splitCounts": {
+        "train": 2652,
+        "validation": 562,
+        "test": 536
+      },
+      "test": {
+        "accuracy": 0.9944029850746269,
+        "macroF1": 0.9942972049920735,
+        "acceptedCoverage": 0.9888059701492538,
+        "acceptedAccuracy": 0.9962264150943396,
+        "abstainedImages": 6,
+        "perClass": {
+          "coconut_gray_leaf_spot": {
+            "precision": 0.9967105263157895,
+            "recall": 0.9934426229508196,
+            "f1-score": 0.9950738916256158,
+            "support": 305.0
+          },
+          "coconut_leaf_rot": {
+            "precision": 0.9913793103448276,
+            "recall": 0.9956709956709957,
+            "f1-score": 0.9935205183585313,
+            "support": 231.0
+          },
+          "accuracy": 0.9944029850746269,
+          "macro avg": {
+            "precision": 0.9940449183303086,
+            "recall": 0.9945568093109076,
+            "f1-score": 0.9942972049920735,
+            "support": 536.0
+          },
+          "weighted avg": {
+            "precision": 0.9944129313730802,
+            "recall": 0.9944029850746269,
+            "f1-score": 0.9944044341168536,
+            "support": 536.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            303,
+            2
+          ],
+          [
+            1,
+            230
+          ]
+        ]
+      }
+    }
+  },
+  "exportMaximumAbsoluteError": 2.574920654296875e-05,
+  "limitations": [
+    "Random perceptual-hash group split, not independent farms/seasons.",
+    "No non-leaf or other-crop negative class; selected crop must match photograph.",
+    "Coconut has no healthy class; only leaf rot versus gray leaf spot.",
+    "International datasets are not evidence of Mekong Delta field accuracy."
+  ],
+  "cropRecognition": {
+    "classes": [
+      "durian",
+      "rice",
+      "mango",
+      "citrus",
+      "banana",
+      "coconut"
+    ],
+    "source": "Same-source held-out leaf images from the six disease datasets",
+    "validationMacroF1": 0.9988192603760534,
+    "testAccuracy": 1.0,
+    "testMacroF1": 1.0,
+    "acceptedCoverage": 0.999438202247191,
+    "acceptedAccuracy": 1.0,
+    "perCrop": {
+      "durian": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 397.0
+      },
+      "rice": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 259.0
+      },
+      "mango": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 351.0
+      },
+      "citrus": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 93.0
+      },
+      "banana": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 144.0
+      },
+      "coconut": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 536.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1780.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1780.0
+      }
+    },
+    "confusionMatrix": [
+      [
+        397,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        259,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        351,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        93,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        144,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        536
+      ]
+    ],
+    "limitation": "Closed-set: no other-crop or non-leaf class. User confirmation is required; figures do not prove field accuracy."
+  },
+  "exportRepair": {
+    "reason": "CropRecognitionHead Gemm requires transB=1 for nn.Linear weights",
+    "weightsChanged": false,
+    "retrained": false,
+    "runtimeOutputs": {
+      "logits": [
+        1,
+        28
+      ],
+      "crop_logits": [
+        1,
+        6
+      ]
+    },
+    "cropHeadMaxAbsoluteError": 2.384185791015625e-07
+  }
+}

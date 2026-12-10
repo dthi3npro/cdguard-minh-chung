@@ -1,0 +1,160 @@
+# BÁO CÁO KHOA HỌC: CƠ CHẾ HÓA HỌC, ĐỘNG HỌC ION CADIMI TRONG ĐẤT VÀ MÔ HÌNH DỰ BÁO NGUY CƠ CDGUARD
+
+**Đơn vị thực hiện:** Dự án CDGuard — Giám sát & Khóa độc Cadimi thông minh  
+**Ngày lập báo cáo:** 26/10/2026  
+**Mã tài liệu:** `CDG-SCI-CHEM-20261026`  
+**Phiên bản mô hình đối chiếu:** `cd-cacl2-measured-v2-20261025`
+
+---
+
+## MỤC LỤC
+1. [Bối cảnh thực tiễn & Vấn đề Cadimi trong canh tác sầu riêng xuất khẩu](#1-bối-cảnh-thực-tiễn--vấn-đề-cadimi-trong-canh-tác-sầu-riêng-xuất-khẩu)
+2. [Bản chất hóa học: Cadimi tổng số vs. Cadimi linh động ($Cd-CaCl_2$)](#2-bản-chất-hóa-học-cadimi-tổng-số-vs-cadimi-linh-động-cd-cacl_2)
+3. [Nhiệt động học & Cân bằng hòa tan - kết tủa của ion $Cd^{2+}$ trong dung dịch đất](#3-nhiệt-động-học--cân-bằng-hòa-tan---kết-tủa-của-ion-cd2-trong-dung-dịch-đất)
+4. [Cơ chế hấp phụ keo đất và Cạnh tranh hấp thu qua màng tế bào rễ](#4-cơ-chế-hấp-phụ-keo-đất-và-cạnh-tranh-hấp-thu-qua-màng-tế-bào-rễ)
+5. [Cơ chế hóa học của biện pháp bón vôi hạ chua (Liming Remediation)](#5-cơ-chế-hóa-học-của-biện-pháp-bón-vôi-hạ-chua-liming-remediation)
+6. [Mô hình thực nghiệm FPT và Thuật toán CRS](#6-mô-hình-thực-nghiệm-fpt-và-thuật-toán-crs)
+7. [Bộ câu hỏi - đáp vấn đáp chuyên sâu (Defense Q&A Guide)](#7-bộ-câu-hỏi---đáp-vấn-đáp-chuyên-sâu-defense-qa-guide)
+
+---
+
+## 1. Bối cảnh thực tiễn & Vấn đề Cadimi trong canh tác sầu riêng xuất khẩu
+
+### 1.1. Khủng hoảng Cadimi và Nguy cơ rào cản kỹ thuật xuất khẩu
+Cadimi ($Cd$, số nguyên tử 48) là kim loại nặng độc hại nhóm 1. Trong những năm gần đây, nhiều lô sầu riêng xuất khẩu của Việt Nam sang thị trường Trung Quốc và quốc tế đã bị cảnh báo hoặc tiêu hủy do hàm lượng Cadimi vượt ngưỡng dư lượng tối đa (MRL - Maximum Residue Limit).
+- **Quy chuẩn quốc tế (Codex Alimentarius & GACC Trung Quốc):** MRL đối với sầu riêng là **$0.05 \text{ mg/kg}$** tươi.
+- **Tính tích lũy sinh học:** Cadimi có chu kỳ bán rã sinh học trong cơ thể người từ 10 đến 30 năm, gây tổn thương ống thận, loãng xương (bệnh Itai-Itai) và nguy cơ ung thư.
+
+### 1.2. Nguồn gốc tích tụ Cadimi trong đất canh tác
+- **Phân bón vô cơ (đặc biệt là phân Lân DAP, Super Lân):** Quặng Apatit tự nhiên dùng để sản xuất phân lân thường chứa tạp chất Cadimi ($10 - 100 \text{ mg Cd/kg P}_2\text{O}_5$). Việc thâm canh bón thừa phân lân qua nhiều năm khiến hàm lượng Cadimi tích tụ dần trong tầng đất mặt.
+- **Nguồn nước tưới và thuốc BVTV:** Nước mương ô nhiễm trầm tích hoặc tồn dư hóa chất nông nghiệp.
+
+---
+
+## 2. Bản chất hóa học: Cadimi tổng số vs. Cadimi linh động ($Cd-CaCl_2$)
+
+Đây là cơ sở lý luận quan trọng nhất để bảo vệ đồ án trước các nhà khoa học đất và giám khảo kỹ thuật:
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│                   HÀM LƯỢNG CADIMI TRONG ĐẤT                           │
+├──────────────────────────────────┬─────────────────────────────────────┤
+│ 1. CADIMI TỔNG SỐ (Cd_total)     │ 2. CADIMI LINH ĐỘNG (Cd-CaCl2)      │
+├──────────────────────────────────┼─────────────────────────────────────┤
+│ • Nằm cố định trong khoáng silicat│ • Ion Cd²⁺ tự do trong dung dịch đất│
+│   và kết cấu đá mẹ.              │   hoặc liên kết trao đổi yếu.       │
+│ • Cây KHÔNG THỂ hấp thu.         │ • Cây HẤP THU TRỰC TIẾP qua rễ.     │
+│ • Cần phá mẫu acid mạnh HNO₃+HClO₄│ • Chiết tách bằng CaCl₂ 0.01M loãng  │
+│   đo bằng máy ICP-MS / AAS trong  │   (mô phỏng đúng dịch rễ).          │
+│   phòng thí nghiệm.              │ • Thay đổi theo pH và độ chua đất!  │
+└──────────────────────────────────┴─────────────────────────────────────┘
+```
+
+> [!IMPORTANT]
+> **Kết luận cốt lõi:** Một thiết bị IoT tại đồng ruộng **không thể và không cần** đo Cadimi tổng số. Mục tiêu sống còn của nhà nông là kiểm soát **Cadimi linh động** — phần độc tố thực tế tan trong nước mà rễ sầu riêng hút lên múi! Độ chua (pH) chính là "công tắc" đóng/mở sự linh động này.
+
+---
+
+## 3. Nhiệt động học & Cân bằng hòa tan - kết tủa của ion $Cd^{2+}$ trong dung dịch đất
+
+Trong dung dịch đất, ion Cadimi tồn tại chủ yếu dưới dạng cation hóa trị 2 tự do: $Cd^{2+}$, hoặc các phức chất hòa tan như $[CdCl]^+$, $[CdSO_4]^0$, $[Cd(HCO_3)]^+$.
+
+### 3.1. Phản ứng kết tủa Hydroxide
+Khi nồng độ ion $OH^-$ tăng (nâng pH đất), Cadimi kết tủa thành $Cd(OH)_2$ không tan:
+$$Cd^{2+} + 2OH^- \rightleftharpoons Cd(OH)_2 \downarrow \quad (K_{sp} \approx 2.5 \times 10^{-14})$$
+Từ tích số tan $K_{sp}$, ta có mối quan hệ giữa hoạt độ ion $Cd^{2+}$ và pH:
+$$\log [Cd^{2+}] = \log K_{sp} + 28 - 2\text{pH} = 14.4 - 2\text{pH}$$
+**Ý nghĩa:** Khi **pH tăng 1 đơn vị**, nồng độ ion $Cd^{2+}$ tự do trong dung dịch giảm đi **100 lần** ($10^{-2}$)!
+
+### 3.2. Phản ứng tạo khoáng Carbonate (Otavite)
+Khi bón vôi nông nghiệp ($CaCO_3$), ion carbonate phản ứng tạo kết tủa Otavite:
+$$Cd^{2+} + CO_3^{2-} \rightleftharpoons CdCO_3 \downarrow \quad (K_{sp} \approx 1.8 \times 10^{-14})$$
+Khoáng Otavite rất bền vững trong môi trường đất trung tính và kiềm yếu, khóa chặt ion $Cd^{2+}$ không cho thoát vào dung dịch nước đất.
+
+---
+
+## 4. Cơ chế hấp phụ keo đất và Cạnh tranh hấp thu qua màng tế bào rễ
+
+### 4.1. Cơ chế hấp phụ tĩnh điện và điện tích biến đổi theo pH (pH-Dependent Charge)
+Bề mặt hạt keo đất (khoáng sét kaolinite, smectite, oxit sắt/nhôm $Fe/Al\text{-oxides}$ và mùn hữu cơ) mang điện tích phụ thuộc vào pH:
+- **Ở môi trường chua ($pH < 5.0$):**
+  $$\equiv S\text{-OH} + H^+ \rightleftharpoons \equiv S\text{-OH}_2^+$$
+  Mật độ ion $H^+$ áp đảo đẩy bật các ion kim loại ra khỏi vị trí trao đổi:
+  $$\text{Keo Đất-}[Cd] + 2H^+ \rightleftharpoons \text{Keo Đất-}[2H] + Cd^{2+} \text{ (tan tự do vào nước đất)}$$
+- **Ở môi trường trung tính ($pH \ge 6.0$):**
+  $$\equiv S\text{-COOH} + OH^- \rightarrow \equiv S\text{-COO}^- + H_2O$$
+  $$\equiv S\text{-OH} + OH^- \rightarrow \equiv S\text{-O}^- + H_2O$$
+  Bề mặt keo giải phóng hàng loạt điện tích âm cực mạnh, hấp phụ đẳng nhiệt chặt chẽ cation $Cd^{2+}$ vào lớp điện kép.
+
+### 4.2. Cạnh tranh sinh học tại kênh vận chuyển ion ở lông hút rễ cây
+Cây trồng không có kênh vận chuyển riêng biệt cho Cadimi. $Cd^{2+}$ "đi ké" vào rễ sầu riêng thông qua các kênh vận chuyển kim loại thiết yếu hóa trị 2 (họ protein ZIP, IRT1, Nramp5, LCT1):
+$$Ca^{2+} \text{ (từ vôi)} \quad \text{vs} \quad Cd^{2+} \text{ (độc chất)}$$
+Khi bón vôi, mật độ ion $Ca^{2+}$ tăng gấp hàng nghìn lần so với $Cd^{2+}$, tạo ra **sự cạnh tranh áp đảo** tại thụ thể màng tế bào rễ, chèn ép không cho $Cd^{2+}$ xâm nhập vào mạch gỗ (xylem).
+
+---
+
+## 5. Cơ chế hóa học của biện pháp bón vôi hạ chua (Liming Remediation)
+
+### 5.1. Các dạng vôi và phản ứng trung hòa đất
+| Dạng vôi | Thành phần hóa học | Cơ chế phản ứng trong đất | Đặc tính |
+| :--- | :--- | :--- | :--- |
+| **Vôi nông nghiệp** | $CaCO_3$ (Canxi Cacbonat) | $CaCO_3 + 2H^+ \rightarrow Ca^{2+} + CO_2 \uparrow + H_2O$ | Tác dụng êm dịu, bền vững, an toàn cho vi sinh vật đất. |
+| **Vôi nung / Vôi sống** | $CaO$ (Canxi Oxit) | $CaO + H_2O \rightarrow Ca(OH)_2$<br>$Ca(OH)_2 + 2H^+ \rightarrow Ca^{2+} + 2H_2O$ | Phản ứng nhanh, tỏa nhiệt mạnh, cần thận trọng quanh cổ rễ. |
+| **Vôi Dolomite** | $CaMg(CO_3)_2$ | $CaMg(CO_3)_2 + 4H^+ \rightarrow Ca^{2+} + Mg^{2+} + 2CO_2 \uparrow + 2H_2O$ | Vừa hạ chua vừa cung cấp Magie giúp xanh lá sầu riêng. |
+
+### 5.2. Ngưỡng tối ưu và Cảnh báo bón quá liều
+- **Vùng mục tiêu sầu riêng:** $pH \in [5.5, 6.5]$. Tại vùng này, $Cd$ linh động bị ức chế tới **90–95%**, đồng thời rễ hấp thu N-P-K tốt nhất.
+- **Cảnh báo khi $pH > 6.5 - 7.0$ (Đất dư vôi):**
+  $$Fe^{3+} + 3OH^- \rightarrow Fe(OH)_3 \downarrow$$
+  $$Zn^{2+} + 2OH^- \rightarrow Zn(OH)_2 \downarrow$$
+  $$Mn^{2+} + 2OH^- \rightarrow Mn(OH)_2 \downarrow$$
+  Cây sầu riêng sẽ bị vàng lá do thiếu vi lượng (Sắt, Kẽm, Mangan). Do đó, CDGuard tự động đưa ra khuyến cáo: **"Đất ngọt đẹp · Tuyệt đối ngưng bón vôi!"**.
+
+---
+
+## 6. Mô hình thực nghiệm FPT và Thuật toán CRS
+
+### 6.1. Dữ liệu thực nghiệm 8 nhóm chuẩn ($Cd-CaCl_2$)
+Thực nghiệm trong phòng thí nghiệm trên mẫu đất trồng với 8 mức bón vôi $L$ (từ đối chứng $0$ đến $0.96 \text{ g/20g}$ đất):
+
+| Nhóm | Liều vôi $L$ (g/20g) | $pH$ thực nghiệm | $Cd$ chiết $CaCl_2$ ($\mu g/kg$) | Quy đổi (mg/kg) | Điểm CRS mô hình | Tỷ lệ giảm độc |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **G1** | 0.000 | 4.445 | 4.15625 | 0.00416 | **75.46** (Báo động) | 0% (Gốc) |
+| **G2** | 0.015 | 4.865 | 1.81676 | 0.00182 | **67.94** | -56.3% |
+| **G3** | 0.030 | 5.190 | 1.46875 | 0.00147 | **62.13** | -64.7% |
+| **G4** | 0.060 | 5.910 | 0.88210 | 0.00088 | **49.23** | -78.8% |
+| **G5** | 0.120 | 6.240 | 0.77983 | 0.00078 | **43.32** | -81.2% |
+| **G6** | 0.240 | 6.730 | 0.68679 | 0.00069 | **34.55** | -83.5% |
+| **G7** | 0.480 | 7.270 | 0.35795 | 0.00036 | **24.88** (Vùng xanh) | -91.4% |
+| **G8** | 0.960 | 7.565 | 0.18608 | 0.00019 | **19.60** (Vùng xanh) | **-95.5%** |
+
+### 6.2. Phương trình toán học được phê duyệt (`cd-cacl2-measured-v2-20261025`)
+1. **Quan hệ hồi quy tuyến tính giữa pH và CRS:**
+   $$CRS_{\text{raw}} = 155.051352 - 17.904594 \times pH$$
+2. **Quan hệ hàm mũ cơ số 10 dự báo Cadimi linh động tương đối ($C_{\text{pred}}$):**
+   $$C_{\text{pred}} = C_{\text{ref}} \times 10^{\frac{CRS_{\text{raw}} - 50}{50}} \quad (C_{\text{ref}} = 1.0)$$
+3. **Chỉ số kiểm định thống kê:**
+   - Số lượng nhóm hiệu chuẩn: $N = 8$ ($16$ mẫu đối chứng lặp A/B).
+   - Sai số chuẩn Root Mean Square Error: **$\text{RMSE} = 0.356287$**.
+   - Sai số phần trăm tuyệt đối trung bình: **$\text{MAPE} = 15.07\%$**.
+
+---
+
+## 7. Bộ câu hỏi - đáp vấn đáp chuyên sâu (Defense Q&A Guide)
+
+Dành cho đội ngũ phát triển khi thuyết trình, bảo vệ đồ án trước Hội đồng Giám khảo, Nhà khoa học và Cán bộ Khuyến nông:
+
+### ❓ Câu 1: Làm sao một que đo pH đơn giản lại có thể đo được kim loại nặng Cadimi?
+> **Trả lời:** Hệ thống **không tuyên bố que đo pH đo được Cadimi tổng số**. Que đo pH đo nồng độ ion $H^+$ tự do trong dung dịch đất. Theo nhiệt động học đất, $H^+$ là biến số độc lập quyết định hệ số phân bố $K_d$ và độ hòa tan của $Cd^{2+}$ (dạng $Cd\text{-}CaCl_2$ linh động). Mô hình thực nghiệm FPT đã chứng minh hệ số tương quan rất cao giữa pH và nồng độ $Cd$ chiết tách ($R^2 > 0.90$). Vì vậy, pH đóng vai trò là chỉ số đại diện (proxy indicator) theo thời gian thực để sàng lọc nguy cơ độc chất tan vào rễ.
+
+### ❓ Câu 2: Nếu mảnh đất đó vốn dĩ không có Cadimi thì đo pH có ý nghĩa gì?
+> **Trả lời:** Đất trồng trọt sau nhiều năm sử dụng phân lân vô cơ hầu như đều có dư lượng vết Cadimi. Điều quan trọng là: **Có Cadimi trong đất chưa chắc trái sầu riêng đã bị nhiễm độc**, nếu đất được duy trì ở độ pH ngọt ($6.0 - 6.5$), Cadimi sẽ bị khóa chặt dưới dạng kết tủa Otavite ($CdCO_3$) và phức chelate keo đất. Ngược lại, dù đất chỉ có một lượng vết Cadimi rất nhỏ, nhưng nếu để đất chua gắt ($pH < 4.5$), toàn bộ lượng Cadimi đó sẽ tan ồ ạt ra nước và ngấm thẳng vào quả. Do đó, kiểm soát độ linh động thông qua pH là biện pháp chủ động và thực tế nhất.
+
+### ❓ Câu 3: Bón vôi nông nghiệp bao lâu thì có hiệu quả khóa Cadimi?
+> **Trả lời:** Phản ứng hòa tan của hạt vôi nông nghiệp ($CaCO_3$) và phản ứng trung hòa acid diễn ra từ từ. Trong điều kiện tưới ẩm đủ ($65 - 75\%$), vôi bắt đầu nâng pH sau 48–72 giờ, và đạt trạng thái cân bằng hóa keo đất ổn định sau **7 đến 10 ngày**. Đó là lý do trong toa thuốc hành động, app yêu cầu: *“Tưới đẫm 3 ngày liền và cắm que đo kiểm tra lại sau 7 ngày”*.
+
+### ❓ Câu 4: Vì sao trên giao diện app lại dùng từ "Đất ngọt khóa độc · Đất chua nhả độc"?
+> **Trả lời:** Đây là chiến lược thiết kế "Bình dân hóa khoa học" (Farmer-First). Người nông dân không cần ghi nhớ phương trình hóa học hay hằng số tích số tan $K_{sp}$, nhưng họ thuộc lòng nguyên lý dân gian: *"Đất ngọt thì rễ ăn phân khỏe, độc tố bị giữ chặt; Đất chua thì cây nhả độc, rễ bị thối đầu non"*. Cách tiếp cận này giúp chuyển giao công nghệ IoT và AI vào đồng ruộng một cách tự nhiên và đạt hiệu quả cao nhất.
+
+---
+**Tài liệu phê duyệt lưu hành nội bộ — Dự án CDGuard 2026**

@@ -1,0 +1,50 @@
+# Đợt 4 — Việc 1: dữ liệu Phi Yến (27/10/2026)
+
+## Kết quả
+- Theo xác nhận của chủ dự án: 60 bản sau mưa là mô phỏng, không seed mới và không hiện ở dữ liệu ứng dụng. Tệp nguồn 120 dòng giữ nguyên toàn bộ số gốc. Các bản mô phỏng đã lưu trước đây vẫn nằm trong kho gốc/backup để tránh xóa lịch sử, nhưng bị loại khỏi đường đọc app.
+- 60 bản trước mưa: 8 pH đúng 9,0 gắn lý do “đầu dò chưa ổn định – bấm đo ngay sau khi cắm”; 2 điểm C14 góc 2/3, ẩm 100%, gắn “nghi ngờ — chưa rõ nguyên nhân”. Đây là lớp đánh dấu khi đọc, không sửa số hoặc điểm CRS cũ.
+- 50 điểm còn lại được dùng tính trung bình, biểu đồ và đầu vào CRS. Không mở rộng tự động việc loại mẫu theo các cờ chất lượng cũ.
+- getPhiYenAverage không còn dùng công thức CRS bốn biến; trả crs:null. Công thức/v3 và hệ số không đổi.
+- Thẻ tóm tắt cây Phi Yến đọc lần đo không bị loại gần nhất, thay vì dùng cache từ mô phỏng/điểm nghi ngờ. Không tính lại hoặc ghi đè điểm lịch sử.
+
+## Cách xem
+Mở vườn Phi Yến → CRS hoặc Chăm sóc → Tổng quan → mở “Số liệu gốc · 60 lần đo · 10 nghi ngờ”. Chọn cây để lọc số liệu gốc của cây đó. Hồ sơ cây cũng có mục số liệu gốc. Các điểm nghi ngờ hiện số gốc, lý do và nhãn không tính CRS; điểm lịch sử có ghi phiên bản, không trình bày là kết quả tính mới.
+
+## Đường dữ liệu
+- getMeasurements: chỉ dữ liệu được phép phục vụ tính toán.
+- getRawMeasurements: số liệu gốc xem trong app, gồm điểm nghi ngờ, loại mô phỏng đã gỡ.
+- getStoredMeasurements: đường đọc không mất dữ liệu cho các thao tác ghi/cập nhật. Backup giữ nguyên các bản cũ; import chỉ thêm importedFromBackup:true theo cơ chế có sẵn.
+- Các bộ lọc tổng quan/cây, biểu đồ chỉ số, kết quả và lịch sử CRS có chặn thêm khi nhận danh sách gốc trực tiếp. Đường phân tích Firebase loại các mã nguồn đã đánh dấu khi đọc, không ghi lên Firebase.
+
+## Tệp thay đổi
+- `src/components/CdResearchPanel.tsx`
+- `src/components/RealtimeReadingModal.tsx`
+- `src/components/TreeCRSPanel.tsx`
+- `src/components/TreeMetricCharts.tsx`
+- `src/data/phiYenReadings.ts`
+- `src/services/analysisMeasurements.ts`
+- `src/services/cdResearchHistory.ts`
+- `src/services/gardenLayout.ts`
+- `src/services/gardenOverview.ts`
+- `src/services/measurementOutboxService.ts`
+- `src/services/phIndex.ts`
+- `src/services/roomStorageService.ts`
+- `src/services/treeMeasurementService.ts`
+- `src/views/GardenWorkspaceView.tsx`
+- `src/views/TreeDetailView.tsx`
+- `src/components/PhiYenRawReadings.tsx` (mới).
+- `tests/phi-yen-review.test.ts` (mới, 7 test).
+- `MOBILE_HANDOFF.md` (bổ sung mục Đợt 4).
+
+## Kiểm tra
+- Red: tái hiện 120 thay vì 50 bản; điểm pH 9,0 vẫn cho CRS; lịch sử phân tích cũ của điểm nghi ngờ vẫn hiện.
+- Green: npm run test:unit đạt 293/293 (mốc cũ 286, thêm 7).
+- npm run lint: đạt (tsc --noEmit).
+- npm run build: đạt; có cảnh báo chunk lớn hơn 500 kB, chưa tối ưu bundle trong phạm vi này.
+- Đã đối chiếu byte của dòng literal 120 số liệu với bản chụp trước sửa: giống hệt; giữ kiểu xuống dòng của từng tệp hiện có.
+- Test dùng localStorage trong bộ nhớ, không thao tác vườn thật. Kiểm tra giao diện số liệu gốc bằng React renderToStaticMarkup; chưa bấm thử toàn app trên khung 390×844 (việc 2).
+- Không chạy test:rules vì không sửa Rules. Chưa kiểm tra thiết bị thật, Firebase thật hoặc AI online; không deploy/push/build APK.
+- Log: ../outputs/phase4-lint.log, phase4-unit.log, phase4-build.log. Bản chụp trước sửa: ../outputs/backup/phase4-before/.
+
+## Còn lại
+Chờ chủ dự án xác nhận trước khi làm việc 2. Không thay đổi bài toán mô hình, nhãn mức, firmware, NPK hoặc nhánh vôi.

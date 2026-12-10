@@ -1,0 +1,68 @@
+# CDGuard — Bàn giao Đợt 2, 26/10/2026
+
+Đã hoàn thành ba việc A04/A05/A03 trên nhánh `feature/theo-doi-vuon`, HEAD `35a406a0c666a8f81d3d189617da49b6995d8998`. Giữ thay đổi cũ chưa commit. Diff chỉ so với bản chụp trước Đợt 2, không lấy Git HEAD làm mốc vì repo đã có nhiều thay đổi trước đó.
+
+## 1. pH: ba dải độc lập
+
+- `src/config/phRanges.ts`: cảm biến 0–14; miền hiệu chuẩn 4,445–7,565; biểu đồ 3–9.
+- `calculateCdResearch()` nhận pH 2/10, giữ pH_used và tính raw CRS lần lượt 119,242164 / −23,994588. Gắn `outside`, `phExtrapolated=true`, lý do ngoài miền hiệu chuẩn; không coi là lỗi cảm biến. Null/undefined/NaN hoặc ngoài 0–14 không biến thành 0.
+- Biểu đồ cố định 3–9, có thông báo ngoài thang; số gốc giữ trong CSV. Thanh pH chăm sóc chỉ chặn vị trí con trỏ vào khung, luôn công bố số đo gốc và ghi ngoài thang khi cần. Không dùng dải đồ thị để loại bỏ pH hợp lệ.
+
+Mô hình giữ nguyên `cd-cacl2-measured-v2-20261025`:
+```
+pH_used = pH_measured
+CRS_raw = 155.051352 - 17.904594 * pH_used
+C_pred = 1 * 10 ** ((CRS_raw - 50) / 50)
+```
+Không đổi công thức, hệ số, C_ref hoặc điểm lịch sử. File tính toán có đổi hash vì sửa kiểm tra dải. Cd vẫn là dự đoán theo thang số báo cáo, chưa xác nhận đơn vị; kết quả ngoại suy không phải mô hình đã kiểm định. Sa cấu/vôi/EC/ẩm/nhiệt không được đưa vào công thức.
+
+## 2. Backup V2
+
+- Xuất version 2, đọc version 1 và 2; thêm `researchAnalyses?`, `moduleChats?`. Thiếu hai trường trong V1 tương đương danh sách rỗng, không chạm các kho phân tích/chat hiện có.
+- Xuất phân tích và lịch sử chat của vườn đang chọn, thuộc tài khoản hiện tại; chat CRS/chăm sóc, toàn vườn/từng cây, phiên hiện tại/đã lưu trữ giữ riêng. Không xuất dữ liệu tài khoản khác trên cùng thiết bị.
+- Import giữ khóa gốc và ownerScope; không tự chuyển sang tài khoản đăng nhập khác. Khôi phục bằng tài khoản khác có thể chưa thấy lịch sử cho đến khi dùng đúng tài khoản gốc. Đây là liên kết dữ liệu cục bộ, không phải cơ chế xác thực server.
+- Không tính lại phân tích đã lưu, giữ các trường raw/provenance lạ. Trùng ID giữ bản hiện có, báo số xung đột; ID phân tích có thêm ownerScope để tránh nhầm tài khoản. Chat sắp theo thời điểm khi ghép với lịch sử có sẵn.
+- Kiểm tra key, phạm vi, cấu trúc và ID trùng trước khi ghi; lỗi dung lượng ở cuối import phục hồi nguyên các kho trước import. Cây có ID `sessions`, `t:1`, `@garden` không bị nhầm hậu tố lưu trữ/phạm vi toàn vườn.
+- Round-trip trong Map riêng đối chiếu đầy đủ giá trị JSON cho phân tích/chat. Định dạng JSON có thể khác khoảng trắng; bản đo phục hồi vẫn được gắn `importedFromBackup=true`, `syncedToCloud=false` theo cơ chế an toàn có sẵn. Không tuyên bố khớp từng byte cho toàn bộ backup.
+
+## 3. Demo và thiết bị thật
+
+- `VITE_APP_PROFILE=demo|hardware`; không cấu hình mặc định hardware. Giá trị sai hoặc mâu thuẫn cờ legacy chuyển về hardware kèm lời giải thích ở tooltip. Legacy true/false vẫn đọc nếu rõ ràng.
+- Nhãn DEMO / THIẾT BỊ THẬT luôn có trên Header, kể cả thu gọn. Nhãn chế độ không thay trạng thái kết nối máy.
+- Chặn seed timeline/generator và lưu survey/tree có `simulated=true` trong hardware. Trong demo, dữ liệu tạo ra được đánh dấu simulated và chưa đồng bộ cloud.
+- Kiểm thử bằng hai tiến trình chạy profile thật: hardware không tạo bản ghi; demo tạo 5 bản ghi cục bộ đã đánh dấu. Không ghi vào localStorage của người dùng hoặc Firebase thật.
+- Dữ liệu lịch sử đã có/FPT không bị xóa. Chặn bộ sinh giả lập tích hợp không chứng minh mọi gói tự khai là hardware đều có nguồn gốc thiết bị; xác thực thiết bị nằm ngoài phạm vi.
+
+## 4. Kiểm tra cuối
+
+| Lệnh | Kết quả | Exit |
+|---|---|---|
+| npm run lint (TypeScript) | Đạt | 0 |
+| npm run test:unit | 278/278, 0 fail | 0 |
+| npm run test:rules | 28/28, emulator local | 0 |
+| npm run build | Web + server thành công | 0 |
+
+Mốc Đợt 1: 263 unit tests; sau Đợt 2: 278 (+15). Log red/green ghi lại lỗi ban đầu và sau sửa. Một checkpoint còn test cũ từ chối version 2: đã đổi hợp đồng test sang chấp nhận 2 và từ chối 3, không bỏ kiểm tra dữ liệu hỏng. Test demo cũ chạy trong profile demo rõ ràng thay vì dựa vào mặc định. Test pH cũ được đổi từ dải biểu đồ sang giới hạn vật lý. Review phát hiện lỗi ID `sessions` và chỗ chăm sóc còn chặn 3–9; cả hai đã có red→green.
+
+Build còn cảnh báo chunk >500 kB; không phải lỗi mới do thay đổi chia bundle. Chưa kiểm tra trực tiếp trình duyệt, điện thoại, cảm biến, camera hay AI online; không gọi các kiểm thử render tĩnh là kiểm thử thao tác UI. Rules không đổi, chỉ chạy emulator. REA không cần dùng vì đã xác định được hợp đồng dữ liệu qua source, không có xung đột bundle cần đảo ngược.
+
+## 5. Cách xem và thử an toàn
+
+Tại `CDGuard-source`, dùng bản chạy với kho trình duyệt riêng, không nhập fixture vào vườn thật:
+```powershell
+$env:VITE_APP_PROFILE='hardware'
+$env:VITE_DEMO_MODE=''
+npm run dev
+```
+Mở URL/cổng server thông báo; không giả định cổng 4198. Header phải hiện THIẾT BỊ THẬT. Muốn demo, đổi profile thành `demo`, khởi động lại; build phải build lại để áp dụng cấu hình. `.env.example` chỉ là mẫu, không ghi đè file env thực tế.
+
+Vào quản lý vườn → Sao lưu: xem mô tả V2 và số mục phân tích/chat trước khi nhập. Test tự động an toàn:
+```powershell
+node --import tsx --test tests/phase2-ph.test.ts tests/phase2-backup.test.ts tests/phase2-mode.test.tsx
+```
+
+## 6. Phạm vi và bàn giao
+
+Giữ phân cấp vườn→cây→lần đo, sa cấu/vôi chung vườn, 16 cây FPT là 8 nhóm×A/B. Không tự thêm dữ liệu thiếu, hệ số hay đơn vị. Chưa migrate snapshot persistence legacy sang v2; chỉ bổ sung sao lưu các phân tích đã lưu và chat, không sửa lịch sử/cloud/QR. Không deploy, xuất bản Site, push Git hoặc build APK.
+
+`CHI_TIET_BEFORE_AFTER.md` và `phase2-only.diff` liệt kê từng dòng đổi, gồm cả tệp mới. `ket-qua.json` chứa hash trước/sau và exit codes. ZIP chỉ chứa artifact Đợt 2, không kèm toàn bộ snapshot before, node_modules, env thật hoặc khóa. Snapshot before được giữ tại máy để đối chiếu, không đưa vào ZIP. ZIP là gói thay đổi/tài liệu, không phải bản source đầy đủ để cài riêng.

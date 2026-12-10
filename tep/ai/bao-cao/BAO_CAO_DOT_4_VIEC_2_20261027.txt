@@ -1,0 +1,77 @@
+# CDGuard — Đợt 4, việc 2 (27/10/2026)
+
+## Phạm vi và môi trường
+- Repo CDGuard-source, nhánh feature/theo-doi-vuon, HEAD 35a406a0c666a8f81d3d189617da49b6995d8998. Giữ nguyên các thay đổi Đợt 1–4 chưa commit; không reset/stash/checkout/commit.
+- Chrome headless thật, viewport 390×844, mobile/touch; hai browser context/storageState riêng cho hardware và demo. Chụp trực tiếp app đã build, không tạo ảnh giao diện giả.
+- Tên hồ sơ kiểm thử: “Vườn kiểm thử UI — dữ liệu minh họa”. Số đo mock chỉ là kiểm thử phần mềm, không phải thiết bị hoặc mẫu thực địa. Phi Yến mặc định chỉ được đọc/seed trong hồ sơ trình duyệt kiểm thử riêng.
+- Chặn mọi mạng ngoài; Firebase Auth và RTDB được trả lời bởi route mock trong Playwright. Token là token giả của harness; không dùng tài khoản Google cá nhân. API chat online bị chặn; chỉ kiểm tra trả lời tại chỗ. Các PUT/GET Firebase trong lượt mock không đi tới Firebase thật.
+- Gói mock mới nhất: device_id esp32-01, ts thời gian test, values {ph:5.86,ec:200,moisture:45,temp:28}. Parser hiện đọc EC gói không ghi đơn vị theo µS/cm và hiển thị 0,2 dS/m. Một lượt dò trước đó dùng ec:0.2, nên lưu 0,0002 dS/m trong kho test; đây là khác biệt đơn vị của fixture, không phải bằng chứng thiết bị đọc sai. Không xóa/sửa các giá trị đó để làm đẹp ảnh.
+
+## Kết quả bấm giao diện
+| Luồng | Hardware | Demo | Bằng chứng/giới hạn |
+|---|---|---|---|
+| Đăng nhập khách → tutorial → chọn vườn | Đã bấm | Đã bấm | Tutorial dùng “Để sau”; chưa đi hết từng bài hoặc đăng nhập Google thật. |
+| Tạo vườn | Đã nhập form và lưu | Hồ sơ được nhập từ backup qua UI | Tỉnh Cần Thơ, diện tích 1.000 m², 2 cây khai báo, sa cấu silty_clay, vôi never; không tạo số đo khi tạo vườn. |
+| Thêm cây/hồ sơ | Đã thêm H1C1 | Hồ sơ qua backup | Trường tuổi/cao/tán để trống vẫn trống. Không có form sa cấu/vôi riêng cây. |
+| Sơ đồ/danh sách | Đã bấm, đối chiếu trước/sau | Đã bấm | Màu xanh dẫn xuất từ pH 5,86; không ghi CRS vào bản đo. |
+| Nhận/lưu số đo | Góc 1/2, mock | Góc 3, mock | Không chọn bối cảnh vẫn nhận/lưu được. Góc 2 hardware và góc 3 demo chờ đúng thông báo “Đã lưu…Giờ đo gốc” sau ACK mock. Chưa kiểm tra cảm biến/Firebase thật. |
+| CRS | Đã chọn toàn vườn/cây, kết quả/lịch sử | Đã chọn cây và xem kết quả/lịch sử | pH 5,86 → CRS khoảng 20,26; Cd dự đoán khoảng 0,8423 µg/kg. Không tự tạo kết quả xét nghiệm. |
+| Chăm sóc/biểu đồ | Đã mở tổng quan và tab Theo dõi | Đã mở tổng quan và Theo dõi | Chờ nội dung tab tải xong mới chụp; ảnh có đủ N/P/K trống, không biến thành 0. |
+| Hai trợ lý | Đã gửi câu hỏi chăm sóc toàn vườn, xem trả lời tại chỗ; chuyển CRS/toàn vườn/cây | Đã mở CRS cây và chăm sóc toàn vườn | Câu hỏi chăm sóc không xuất hiện trong chat CRS. Chưa kiểm tra AI online, micro/giọng nói thật hoặc mọi tổ hợp lịch sử. |
+| Sao lưu V2 | Tải file → chọn nhập → xác nhận gộp | Nhập fixture, sau đó tải backup | Hardware: nhập lại thêm 0 mục, giữ bản đang có khi xung đột. Không coi nút “Tải bản sao” nhật ký ở tab Vườn là backup V2 đầy đủ; V2 ở Tiện ích → Cài đặt & sao lưu. |
+
+Không phát hiện pageerror JavaScript trong các lượt UI thành công đã ghi. Đây không phải kết luận tất cả chức năng/tổ hợp của app đều không lỗi.
+
+## Lỗi đã sửa: bản đồ xám cho số đo mới
+- Tái hiện: thêm cây → nhận/lưu packet mock → Vườn → Sơ đồ hoặc Danh sách. Record có crs:null và crsVersion=PH_INDEX_VERSION; pH 5,86 có nguồn thiết bị. Trước sửa: xám, “Chưa có CRS cùng phiên bản”.
+- Nguyên nhân: gardenTreeStatus chỉ dùng mô hình mới khi đã có điểm nghiên cứu lưu sẵn. Bản đo mới chỉ có snapshot chờ nên rơi vào nhánh legacy không có CRS.
+- Sửa: riêng snapshot PH_INDEX_VERSION còn crs:null, gọi đường đọc readingPhIndex có kiểm tra nguồn và cờ loại mẫu, lấy kết quả mô hình hiện tại để chọn màu. Không thay số gốc, snapshot, điểm/version đã lưu hay công thức.
+- Giữ cảnh báo chất lượng hiện có. Ngoài miền/ngoài thang giữ xám và nhãn rõ; dữ liệu mô phỏng hoặc thiếu nguồn không được thêm màu CRS hiện tại từ nhánh này.
+- Red→green: test ban đầu đòi xanh nhưng nhận #64748b. Test bổ sung cờ pH 8,9 phát hiện nhánh màu mới che cảnh báo; đã sửa để giữ màu cam “Kiểm tra mẫu”.
+- Chỉ sửa mã app ở src/config/gardenTreeVisuals.ts; thêm tests/garden-map-current-crs.test.ts (5 test).
+
+## Lỗi còn lại có ảnh và bước tái hiện — chưa sửa lan phạm vi
+| ID | Mức ưu tiên | Bước tái hiện | Thực tế | Cần xử lý |
+|---|---|---|---|---|
+| UI-01 | P1, nội dung khoa học | Mở Hôm nay khi chưa đo; sau đó lưu pH 5,86 rồi mở lại | HeroCRSGauge dùng “Nguy cơ Cadimi ngấm vào trái”, “kiểm tra cây có bị ngấm độc”; mã có “Trái sạch an toàn”. ActionPrescriptionCard khẳng định giữ độc, khuyên NPK/vôi hoặc độ ẩm không dựa đủ dữ liệu. Ngay khi chưa đo vẫn khuyên tưới 65–75%. | Rà lại hai component này theo giới hạn nghiên cứu đã chốt. Không được trình bày mô hình pH là xét nghiệm/cam kết an toàn quả. Đây là nội dung đã có trước bản sửa màu. |
+| UI-02 | P2, sử dụng điện thoại | Hôm nay, 390×844, cuộn về đầu main | Hai ô CRS/Chăm sóc ở y≈1307 px, dưới đáy màn hình; khối demo/gauge/đơn chăm sóc đẩy chức năng chính xuống xa. | Thu gọn/đưa nội dung chi tiết ra sau thao tác mở; cần duyệt phạm vi giao diện trước đợt sửa tiếp. |
+| UI-03 | P2, nhất quán kết quả | Lưu packet pH 5,86 → Theo dõi vườn và Vườn/Danh sách; đối chiếu CRS chi tiết | CRS chi tiết tính được 20,26 nhưng thẻ/nhãn legacy vẫn “CRS theo pH chờ công thức”, “CRS nghiên cứu · Chưa có số liệu”. Trường crs:null được giữ đúng lịch sử, còn câu chữ hiển thị gây hiểu nhầm. | Phân biệt rõ điểm lịch sử đã lưu và kết quả dẫn xuất hiện tại ở PhIndexPanel/TrendsTab; không ghi ngược điểm mới. |
+| UI-04 | P3, chú giải | Vườn → Sơ đồ/Danh sách sau sửa | Chú giải vẫn “CRS cũ thấp/Theo dõi/Cần rà soát/Kiểm tra sớm” và “CRS đã lưu” trong khi cây mới mang “Chỉ số thấp · minh họa”. | Đồng bộ chú giải theo kiểu dữ liệu đang hiển thị, không tự đổi ngưỡng hay nhãn theo slide. |
+| UI-05 | P3, câu chữ | Theo dõi vườn → thẻ EC/nhiệt | Có dòng “Đã đo: Đã đo: …”. | Bỏ tiền tố lặp ở lớp hiển thị, không đổi số. |
+
+Vị trí liên quan: src/components/HeroCRSGauge.tsx, ActionPrescriptionCard.tsx, PhIndexPanel.tsx; src/views/TodayTab.tsx, TrendsTab.tsx, FieldGardenTab.tsx. Các tệp này không bị sửa trong việc 2.
+
+## Bằng chứng ảnh
+Các tệp dưới ../outputs/phase4-ui/ đều là PNG chụp app thật với dữ liệu minh họa/mock trong kho riêng:
+- hardware-04-today-empty.png: trang chủ chưa có dữ liệu, nội dung/chiều dài cần sửa.
+- hardware-05-tree-profile.png: hồ sơ cây, thông tin chưa nhập giữ trống.
+- hardware-14-map-before.png, hardware-15-list-before.png: lỗi màu trước sửa.
+- hardware-final-map-green.png, hardware-final-list-green.png: bản đồ/danh sách sau sửa.
+- hardware-26-measure-ec-normalized.png, hardware-27-measure-mock-ack.png: packet mock EC 200 µS/cm → 0,2 dS/m và xác nhận lưu góc 2.
+- hardware-final-crs-result.png, hardware-final-crs-history.png: kết quả và lịch sử.
+- hardware-11-care-chat-answer.png, hardware-12-crs-chat-separate.png, hardware-13-crs-chat-tree.png: trả lời chăm sóc tại chỗ và chat tách riêng.
+- hardware-21-history-chart-loaded.png: chỉ số/lịch sử/biểu đồ đã tải xong.
+- hardware-24-backup-import-review.png, hardware-25-backup-import-done.png: duyệt nhập và kết quả gộp backup.
+- demo-06-demo-measure-ack.png, demo-07-demo-care.png, demo-09-demo-history.png, demo-10-demo-backup.png: luồng DEMO.
+- demo-final-map-green.png, demo-final-crs-result.png: xác minh lại trên build DEMO cuối.
+- Các ảnh có tên failure hoặc start/loading chỉ phục vụ chẩn đoán, không dùng làm bằng chứng màn hình đã tải hoàn chỉnh.
+
+## Cách chạy/giới hạn kiểm thử
+1. Đã thử npm run dev với hardware (các cổng task 4211/4212 và harness 4214). Sandbox chặn loopback; sau chuyển môi trường chạy, health/root tải được nhưng tải module Vite ban đầu vẫn timeout. Không nhận là dev UI đã đạt, cũng chưa kết luận đó là lỗi app trên máy người dùng.
+2. UI chạy thành công qua built web và HTTP server 127.0.0.1 trong cùng harness Chrome. Hardware dùng dist/; DEMO được build riêng ra ../outputs/phase4-ui/demo-final-dist/. Không ghi đè .env của dự án.
+3. Harness: ../outputs/phase4-ui/run.cjs; actions.js là kịch bản kiểm tra cuối; các thao tác trước được ghi trong bảng và ảnh. UI_PROFILE/UI_DIST chọn kho/build; UI_MOCK_FIREBASE=1 bật mock. Chạy từ repo. Harness dùng Playwright bundle có sẵn, không thêm dependency vào dự án. Token/profile/backup trong thư mục này chỉ là fixture kiểm thử, không dùng làm tài khoản thật.
+4. Đã dừng hai dev server thử cổng 4211/4212 do lượt này tạo; không dừng localhost hiện có của người dùng. HTTP server và Chrome của các lượt UI thành công được đóng trong finally.
+5. Chưa kiểm tra Android/camera thật, ESP32, độ chính xác cảm biến, Google login thật, quyền Firebase thật, AI online, mạng ngoài hoặc firmware WiFi. Chưa làm việc 3–5.
+
+## Kiểm tra mã cuối
+| Lệnh | Kết quả |
+|---|---|
+| npm run lint | Đạt, exit 0 |
+| npm run test:unit | 298/298, exit 0; mốc việc 1 là 293, thêm 5 |
+| npm run build | Đạt, exit 0, web + server |
+| VITE_APP_PROFILE=demo VITE_DEMO_MODE=true npx vite build --outDir ../outputs/phase4-ui/demo-final-dist | Đạt, exit 0 |
+| Rules | Không sửa, không chạy lại |
+
+Cả hai build có cảnh báo chunk >500 kB. Không có lỗi TypeScript/unit/build tồn đọng trong các lệnh đã chạy; những lỗi UI nêu trên là phát hiện thật chưa xử lý, không gọi toàn app đã đạt.
+
+Log: ../outputs/phase4-step2-lint.log, phase4-step2-unit.log, phase4-step2-build-hardware.log, phase4-step2-build-demo-final.log. Snapshot trước sửa ở ../outputs/backup/phase4-step2-before/. Công thức/phiên bản/đơn vị/ngưỡng và lịch sử không đổi. Không deploy Site/Rules, push hoặc build APK. Chờ xác nhận trước việc kế tiếp.

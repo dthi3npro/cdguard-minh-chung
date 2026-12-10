@@ -1,0 +1,510 @@
+# BÁO CÁO THUYẾT MINH KỸ THUẬT CDGUARD
+
+**Hệ thống AI-IoT theo dõi đất theo từng cây sầu riêng, ước tính nguy cơ Cadimi (Cd) linh động từ pH, phân lớp ảnh lá trên thiết bị và trợ lý nông học có kiểm soát**
+
+Lĩnh vực: 8. Công nghệ thông tin · Loại dự án: Dự án kỹ thuật · Mốc đối chiếu mã nguồn: 11/11/2026
+
+> **Phạm vi và nguyên tắc của tài liệu.** Đây là bản thuyết minh kỹ thuật chi tiết (tài liệu hỗ trợ cho hồ sơ và phần trả lời hội đồng). Đây **không phải** Báo cáo IIIa nộp chính thức, vì bản IIIa bị giới hạn 15 trang. Mọi số liệu trích từ bốn tài liệu gốc trong `docs/` và `outputs/` cùng mã nguồn:
+>
+> - `DANH_GIA_65_DIEM_VA_ROADMAP.md`
+> - `BAO_CAO_THUC_NGHIEM_50_DIEM.md`
+> - `BAO_CAO_NANG_CAP_CHATBOT.md`
+> - `DAC_TA_KY_THUAT_CAM_AI_CRS_CDGUARD.md` và `PHU_LUC_SO_LIEU_CAM_AI_CRS.md`
+>
+> Tài liệu không tạo số liệu mới, trừ kết quả chạy test ngày 11/11/2026 (mục 3.6). Mỗi bảng ghi rõ loại số liệu: **thật** (đo, phòng thí nghiệm, dữ liệu vườn), **tổng hợp/mô phỏng** (fixture, oracle do kỹ sư soạn) hoặc **mô hình ước tính** (KLM). Chỗ nào chưa có chứng cứ thì ghi “—” hoặc “chưa đo”.
+>
+> Thang 65 điểm dùng để tổ chức nội dung gồm: Vấn đề 10, Thiết kế/phương pháp 15, Chế tạo/kiểm tra 20, Sáng tạo 20. Thang này theo Phụ lục 2 TT06/2024. TT84/2026 (30/9/2026) đã thay TT06, nên hồ sơ nộp cần đối chiếu phiếu chấm thực tế của Sở GD&ĐT Cần Thơ.
+
+---
+
+## CHƯƠNG 1. VẤN ĐỀ NGHIÊN CỨU, TÍNH CẤP THIẾT VÀ MỤC TIÊU KỸ THUẬT
+
+### 1.1. Bối cảnh thực tiễn tại ĐBSCL và Cần Thơ
+
+**(a) Quản lý dữ liệu vùng rễ theo từng cây.** Vườn sầu riêng ở ĐBSCL có hàng chục đến hàng trăm gốc. Mỗi gốc khác nhau về tuổi, vị trí, mức bón vôi và lịch sử chăm sóc. Số đo đất (pH, EC, độ ẩm, nhiệt độ) thường ghi tay hoặc nằm rải rác trên nhiều máy. Vì vậy rất khó truy lại một số đo thuộc cây nào, góc nào, máy nào, lúc nào. Hồ sơ chăm sóc phân tán và đổi theo mùa, theo nguồn nước. Đây là phạm vi thiết kế mà dự án hướng đến. Dự án **không** khẳng định mọi vườn địa phương đều có cùng vấn đề, và không đưa ra tỷ lệ nhiễm Cd nào chưa có khảo sát.
+
+**(b) Rủi ro Cd linh động khi đất chua.** Thị trường nhập khẩu lớn nhất áp giới hạn Cd trong trái cây tươi là 0,05 mg/kg (GB 2762-2022). Trong đất, Cd linh động hơn khi pH thấp (Kubier và cs., 2019). Nhiều vườn ĐBSCL nằm trên đất phèn có pH thấp (Vo Quang Minh và cs., 2024). Bón vôi làm tăng pH và giảm Cd trong cây trồng (He và cs., 2021, phân tích tổng hợp). Cơ quan chuyên ngành cũng đã nêu hướng lấy mẫu đất, nước, phân để lập bản đồ Cd phục vụ kiểm soát từ gốc. Thông tin bối cảnh này **không** kiểm định công thức của CDGuard.
+
+**(c) Sàng lọc triệu chứng lá tại chỗ khi mạng yếu.** Nông hộ cần một cách ghi lại và sàng lọc sơ bộ dấu hiệu trên lá ngay tại vườn, nơi mạng không ổn định. Muốn vậy, việc phân lớp ảnh phải chạy trên máy, không phụ thuộc máy chủ.
+
+### 1.2. Phát biểu bài toán chuẩn hóa
+
+> Xây dựng và đánh giá một hệ thống phần mềm tích hợp bốn mô-đun:
+> 1. **Theo dõi đất theo cây/góc**: nhận, kiểm tra, gắn đúng và lưu bền vững số đo cảm biến hoặc nhập tay khi mạng không ổn định.
+> 2. **Ước tính CRS/Cd từ pH**: hàm toán học có phiên bản, miền áp dụng, cờ ngoại suy và phân tích độ nhạy.
+> 3. **Phân lớp ảnh lá bằng Edge AI (ONNX)**: chạy trên thiết bị, có cơ chế từ chối khi ảnh không đủ rõ.
+> 4. **Trợ lý nông học cá nhân hóa có kiểm soát**: đọc đúng ngữ cảnh vườn, cây, lần đo và ảnh lá; chặn yêu cầu liều lượng hoặc ngoài phạm vi; không tự tạo số.
+
+Dự án **không** đặt mục tiêu đo trực tiếp Cd tại vườn, xác nhận trái an toàn, xác định lượng Cd cây hấp thu, hay chứng minh cải tạo giảm Cd ngoài vườn.
+
+### 1.3. Đối sánh giải pháp hiện có và điểm mới kỹ thuật
+
+| Tiêu chí | Ghi sổ / bảng tính | Máy đo pH cầm tay | Xét nghiệm Cd tại phòng thí nghiệm | App ghi chép thông thường (lưu trên mây) | **CDGuard** |
+|---|---|---|---|---|---|
+| Gắn số đo với cây/góc | Thủ công | Không | Theo mẫu gộp | Có, nhưng không kiểm nguồn | **Inbox xác nhận cây/góc, giữ thời điểm gốc** |
+| Chống nhận nhầm máy/phiên/số cũ | Không | Không | — | Ít | **Khớp mã máy, vườn, cây, phiên, thời điểm** |
+| Bền dữ liệu khi mất mạng | Có (giấy) | Không lưu | — | Phụ thuộc mạng | **Lưu cục bộ trước + outbox lũy đẳng** |
+| Ước tính nguy cơ Cd | Không | Không | Đo trực tiếp | Không | **CRS v3 có miền, cờ ngoại suy, độ nhạy** |
+| Sàng lọc ảnh lá | Không | Không | Không | Thường gọi API trên mây | **ONNX trên máy, từ chối khi không chắc** |
+| Trợ lý hỏi đáp | Không | Không | Phiếu kết quả | Chatbot chung | **Ngữ cảnh 3 tầng + cổng an toàn + kiểm số** |
+
+**Điểm mới kỹ thuật.** Từng thành phần (MobileNetV3, TF-IDF, Naive Bayes, hồi quy lũy thừa) đều là kỹ thuật đã có. Đóng góp của dự án nằm ở **cách ghép và kiểm soát** các thành phần đó trong một hồ sơ cây thống nhất:
+
+- **N1:** quy trình số đo có kiểm nguồn, kết hợp phân tích độ nhạy giải tích của CRS khi gần tiệm cận.
+- **N2:** bộ chọn việc theo điều kiện áp dụng, mỗi gợi ý có ID nguồn.
+- **N3:** trợ lý có ngữ cảnh ba tầng, cô lập phạm vi hội thoại, cổng an toàn đặt trước mọi truy xuất hoặc gọi mạng, và bộ kiểm số sau mô hình ngôn ngữ.
+- **Cam AI – CRS:** hai bằng chứng độc lập của cùng một cây được đặt cạnh nhau, không hợp nhất thành một mô hình.
+
+Bản rà soát 10/11 nhận xét đúng rằng “công thức pH đơn biến, API LLM và UI chưa tự chứng minh đóng góp mới”. Vì vậy Chương 3 trình bày các phép đối chứng (ablation) để chứng minh phần đóng góp.
+
+### 1.4. Tiêu chí thiết kế và ràng buộc kỹ thuật
+
+| Mã | Tiêu chí / ràng buộc | Giá trị định lượng trong mã | Cách nghiệm thu | Ghi chú |
+|---|---|---|---|---|
+| C1 | Dải chấp nhận số đo | pH 0–14; EC 0–10.000 µS/cm (chuẩn hóa dS/m ở inbox); ẩm 0–100 %; nhiệt −50–100 °C | Fault injection out-of-range | Là ngưỡng chấp nhận dữ liệu, **không** phải sai số thiết bị |
+| C2 | Miền của CRS | Xác định khi pH > 4,04972; miền hiệu chỉnh 4,445–7,565; trục vẽ 3–9 | Unit test; cờ `outside` | Ba dải khác nhau, không trộn |
+| C3 | Độ mới bản đo | `isReadingFresh` 5 phút; lấy 20 bản ghi mới nhất, chờ 10 s | Test luồng nhận | Số mới không phải tín hiệu thiết bị đang online |
+| C4 | Bảo toàn dữ liệu | Local trước; outbox gửi lại cùng mã lần đo | 0 bản hợp lệ bị mất trong fault injection | Chỉ với các lỗi đã tiêm |
+| C5 | Giới hạn API chat | 10 request/phút/IP; tối đa 2 request đồng thời/IP; prompt ≤ 24.000 ký tự; body ≤ 64 KiB | Kiểm thử P0 | Rate-limit **không** thay xác thực |
+| C6 | Thời gian chat | Request 12 s; health 1,8 s; Groq tổng 10 s, mỗi model ≤ 6 s, cooldown 429 là 60 s | — | Chưa đo đầu-cuối trên Android |
+| C7 | Cam AI | Ảnh `image/*` 0–10 MiB, cạnh ngắn ≥ 128 px; tensor 1×3×224×224; ngưỡng nhận top-1 ≥ 0,55 và cách biệt ≥ 0,15 (đầu sầu riêng) | Đánh giá test giữ riêng | Ngưỡng kỹ thuật, không phải ngưỡng chẩn đoán |
+| C8 | An toàn trợ lý | Ngưỡng cosine miền 0,04; chặn liều viết bằng số **và** bằng chữ | Bộ bẫy âm | Ngưỡng truy xuất, không phải xác suất |
+
+---
+
+## CHƯƠNG 2. THIẾT KẾ HỆ THỐNG VÀ PHƯƠNG PHÁP NGHIÊN CỨU
+
+### 2.1. Kiến trúc tổng thể
+
+```mermaid
+flowchart LR
+  subgraph Field["Tại vườn"]
+    S["Đầu dò đất 7in1<br/>RS-485 Modbus"] --> E["ESP32<br/>CRC, mã lần đo"]
+    H["Nhập tay pH<br/>(máy đo khác)"]
+    CAM["Ảnh lá<br/>camera/thư viện"]
+  end
+  E -->|Wi-Fi REST| FB[("Firebase RTDB<br/>gói thiết bị")]
+  FB --> IN["Inbox: nguồn, thiết bị,<br/>thời điểm, cờ chất lượng"]
+  IN -->|người dùng xác nhận cây/góc| LS[("Local-first store<br/>vườn → cây → góc → lần đo")]
+  H --> LS
+  LS --> OB["Outbox lũy đẳng<br/>(cùng measurementId)"] -->|đồng bộ| FB
+  LS --> CRS["CRS Engine v3<br/>pH → CRS, Cd, cờ, độ nhạy N1"]
+  CAM --> ONNX["ONNX Vision Engine<br/>MobileNetV3-S, WASM"]
+  ONNX --> PN[("FieldNote kind:photo<br/>leafAnalysis / leafComparison")]
+  LS --> N2["N2: bộ chọn việc<br/>suitableChecks / needsData"]
+  CRS --> CTX["chatContextBuilder<br/>Tầng 1 Vườn · Tầng 2 Cây/Thời gian + Vision · Tầng 3 App"]
+  PN --> CTX
+  N2 --> CTX
+  CTX --> GATE["chatSafetyGate<br/>liều / ngoài miền / jailbreak"]
+  GATE --> RET["NB ý định + TF-IDF<br/>truy xuất tài liệu"]
+  RET --> LLM["/api/chat → Groq<br/>(failover)"]
+  LLM --> OUT["groundedAnswerAllowed<br/>kiểm số, đơn vị, liều"]
+  RET -->|offline / lỗi| LOCAL["Trả lời tại chỗ"]
+```
+
+*Hình 2.1. Sơ đồ khối. Học sinh vẽ bằng Mermaid, dựa trên mã nguồn `src/services`, với hỗ trợ của Claude (Anthropic).*
+
+Hệ thống có ba nhánh xử lý độc lập là CRS, Vision và Chat, ghép với nhau bằng ID `gardenId`, `treeId`, `corner` và `measurementId`. Hai nhánh CRS và Vision không trộn số liệu của nhau. Chatbot chỉ đọc kết quả của hai nhánh, không tính lại hay sửa chúng.
+
+### 2.2. Ba ma trận quyết định thiết kế có trọng số
+
+Các ma trận được **lập hồi tố ngày 10/11/2026** từ mã nguồn và yêu cầu. Chúng không phải tài liệu đã có trước khi thiết kế. Thang điểm 1–5. Tổng = Σ(trọng số × điểm)/100. Trọng số là phán đoán kỹ thuật minh bạch, không phải số đo chi phí hay hiệu năng.
+
+**Ma trận A: Lưu trữ và vận hành**
+
+| Phương án | Bảo toàn 30 % | Truy vết 25 % | Ngoại tuyến 20 % | Dễ bảo trì 15 % | Chi phí 10 % | **Tổng /5** |
+|---|---:|---:|---:|---:|---:|---:|
+| Ghi chép/bảng tính độc lập | 3 | 2 | 5 | 4 | 5 | 3,5 |
+| Chỉ lưu trên mây (cloud-only) | 4 | 4 | 1 | 4 | 3 | 3,3 |
+| **Local + outbox + cloud (chọn)** | 4 | 5 | 5 | 3 | 4 | **4,3** |
+
+**Ma trận B: Tính CRS và chăm sóc**
+
+| Phương án | Kiểm toán 30 % | Phù hợp dữ liệu 25 % | Giới hạn khoa học rõ 20 % | Chạy local 15 % | Bảo trì 10 % | **Tổng /5** |
+|---|---:|---:|---:|---:|---:|---:|
+| LLM tự tính số và khuyến cáo | 1 | 3 | 1 | 1 | 3 | 1,7 |
+| Điểm trọng số 4 cảm biến (cũ) | 3 | 2 | 2 | 5 | 4 | 2,95 |
+| **Hàm pH cố định + chăm sóc tách riêng (chọn)** | 5 | 3 | 4 | 5 | 4 | **4,2** |
+
+**Ma trận C: Trợ lý và cơ sở tài liệu**
+
+| Phương án | Truy nguồn 30 % | Tiếng Việt 20 % | Kiểm soát đầu ra 25 % | Chi phí 15 % | Bảo trì 10 % | **Tổng /5** |
+|---|---:|---:|---:|---:|---:|---:|
+| Tra từ khóa đơn thuần | 3 | 2 | 1 | 5 | 5 | 2,8 |
+| LLM không cấp tài liệu | 2 | 5 | 1 | 2 | 3 | 2,45 |
+| **TF-IDF + ý định + guard + fallback (chọn)** | 4 | 4 | 3 | 4 | 3 | **3,65** |
+
+### 2.3. Mô hình toán học CRS và giải tích độ nhạy (N1)
+
+#### 2.3.1. Thực nghiệm hiệu chỉnh
+
+Thí nghiệm thực hiện ngày 22–24/10/2026 tại Phòng thí nghiệm Khoa Khoa học Đất, Trường Nông nghiệp, ĐH Cần Thơ, dùng đất phèn hoạt động, sa cấu sét pha thịt.
+
+- **Phần học sinh làm**, dưới hướng dẫn của cán bộ phòng thí nghiệm: lấy mẫu đất, cân 20 g đất, cân và bổ sung CaCO₃ theo 8 mức (0; 0,015; 0,030; 0,060; 0,120; 0,240; 0,480; 0,960 g/20 g), đo pH.
+- **Phần cán bộ phòng thí nghiệm làm:** chiết và đo Cd bằng AAS Shimadzu AA-7000.
+
+Mỗi mức có hai lần đọc A/B. Hai lần đọc này được gộp thành **8 nhóm**, không coi là 16 mẫu độc lập.
+
+Từ độ hấp thụ quy về nồng độ theo workbook:
+
+$$C_{A/B}=\frac{\mathrm{Abs}_{A/B}-0{,}0392}{0{,}088}\times1{,}25\times\frac{20}{20}$$
+
+Đường chuẩn quang 6 điểm khớp lại cho $\mathrm{Abs}\approx0{,}039238+0{,}088031\,C$, với $R^2\approx0{,}999637$. **Đây là R² của đường chuẩn quang, không phải R² của CRS.**
+
+#### 2.3.2. Quá trình đối chứng các họ hàm
+
+| Giai đoạn | Ứng viên | Kết quả chính | Quyết định |
+|---|---|---|---|
+| 24/10, `fit_models.py` | Hằng số; log-linear $10^{a+bp}$; log-quadratic; exp; exp-floor (NLS); LOO bỏ một nhóm vôi | RMSE LOO (µg/kg): log-linear 0,582; log-quadratic 0,884; exp-floor 0,697; exp 0,731; hằng số 1,364 | Không chọn chỉ vì lỗi in-sample nhỏ |
+| 24/10, lưới CRS tuyến tính | 16 cách mã hóa × 10 họ (128/160 hợp lệ); lưới mịn **10.004 cấu hình** (b 0,30–0,55, bước 0,0001) | LOO hai vòng: RMSE ngoài 0,667–0,680 µg/kg | Nhánh CRS tuyến tính **không triển khai** |
+| Workbook `Cd_FPT.xlsx` | NLS: pH theo vôi; Cd theo vôi; **Cd theo pH** | Cd–pH: $R^2=0{,}989$, RMSE 0,1226, **LOOCV RMSE 0,653**, AICc −21,58 | **Chọn hàm lũy thừa Cd–pH → CRS v3** |
+
+Lưới 10.004 cấu hình là phép thử của **nhánh CRS tuyến tính cũ**. Nó không phải phép chọn trực tiếp hàm lũy thừa v3. Hàm v3 lấy từ hồi quy phi tuyến Cd theo pH, rồi chuẩn hóa CRS = 100 tại nhóm 1.
+
+#### 2.3.3. Công thức CRS v3 (`cd-ph-power-v3-20261026`)
+
+$$R(p)=100\left(\frac{p-4{,}04972}{0{,}39528}\right)^{-1{,}04905},\qquad p>p_0=4{,}04972$$
+
+$$\widehat{Cd}(p)=R(p)\cdot\frac{C_{ref}}{100},\qquad C_{ref}=4{,}15625\ \mu g/kg$$
+
+Chỉ pH vào công thức. Vôi và sa cấu là dữ liệu cấp vườn, không phải biến của công thức. Có bốn mức minh họa: thấp [0;25), vừa [25;50), cao [50;75), rất cao [75;100]. Các mức này dùng để ưu tiên kiểm tra; **không phải** xác suất hay giới hạn an toàn.
+
+**Vì sao chọn chỉ pH, dù có biến thể sai số nhỏ hơn?** Trên 8 nhóm, hàm “chỉ vôi” có MAE 0,069 và hàm “pH + vôi” có MAE 0,050, đều nhỏ hơn hàm “chỉ pH” (0,106) (bảng 3.2). Tuy vậy, ngoài vườn lượng vôi thực tế tới vùng rễ không đo được tin cậy, và workbook dùng hệ số quy đổi 125 chưa xác minh. pH là biến đo được tại mỗi gốc. Vì vậy dự án chọn hàm pH để **triển khai**, và giữ các biến thể có vôi làm đối chứng nghiên cứu.
+
+#### 2.3.4. Giải tích độ nhạy N1
+
+$$R'(p)=-1{,}04905\,\frac{R(p)}{p-p_0},\qquad \left|\frac{R'}{R}\right|=\frac{1{,}04905}{p-p_0}$$
+
+Độ nhạy tương đối tăng không giới hạn khi $p\to p_0^{+}$, tức là có tiệm cận đứng tại $p_0=4{,}04972$. Với pH đo $p$ và sai số **giả định** $\pm u$, do $R$ giảm đơn điệu:
+
+$$R\in\big[R(p+u),\,R(p-u)\big]\ \text{nếu}\ p-u>p_0;\qquad \text{không có cận trên hữu hạn nếu}\ p-u\le p_0<p$$
+
+Module `src/utils/phSensitivity.ts` trả `unboundedHigh=true` thay vì gán cận bằng 100. **Lý do kỹ thuật cần đo lặp ở vùng pH thấp:** cùng một sai số ±0,1 pH thì khoảng CRS rộng khoảng 9 điểm ở pH 5,0 (35,9–44,8), nhưng rộng khoảng 708 điểm ở pH 4,2 (161,5–869,8). Đây là truyền khoảng của sai số giả định, **không phải** khoảng tin cậy 95 % hay sai số đầu dò đã kiểm định.
+
+#### 2.3.5. Cơ chế mở rộng RLS (chế độ nghiên cứu, chưa phát hành)
+
+RLS là phương pháp bình phương tối thiểu đệ quy, dùng để hiệu chỉnh phần dư log khi có mẫu phòng thí nghiệm mới (`incrementalCd.ts`):
+
+$$x=\Big[1,\tfrac{pH-6{,}005}{1{,}56}\Big],\quad y=\ln\frac{C_{lab}}{C_{base}},\quad q=Px,\ d=1+x^\top q,\ \theta\leftarrow\theta+\frac{q(y-\theta^\top x)}{d},\ P\leftarrow P-\frac{qq^\top}{d}$$
+
+$$C_{candidate}=C_{base}\,e^{\theta^\top x},\quad \theta_0=0,\ P_0=I,\ \lambda=1$$
+
+Điều kiện dùng: mẫu ghép cùng phiếu, cùng phương pháp chiết, có đồng ý nghiên cứu, cô lập theo vườn. **Chưa có checkpoint nào đã học trên mẫu thực địa được duyệt.** Vì vậy RLS **không** được dùng làm bằng chứng cho khả năng “tự học”.
+
+### 2.4. Nhánh thị giác máy tính (Cam AI trên thiết bị)
+
+**Dữ liệu.** Ảnh lấy từ các bộ dữ liệu công khai trên Mendeley Data (CC BY 4.0). Đây **không phải** ảnh nhóm tự chụp tại vườn A/B.
+
+- **Nhánh lá sầu riêng:** 2.595 ảnh, 6 lớp: `Leaf_Algal`, `Leaf_Blight`, `Leaf_Colletotrichum`, `Leaf_Healthy`, `Leaf_Phomopsis`, `Leaf_Rhizoctonia`.
+- **Nhánh đa cây ĐBSCL** (`mekong-leaf-mnv3-2.1`): 11.973 ảnh, gồm 6 loại cây và 28 lớp tình trạng lá. Đầu vào là 12.211 ảnh ứng viên, sau đó loại 238 ảnh thuộc nhóm xung đột nhãn.
+
+**Chống rò rỉ dữ liệu.** Ảnh gần trùng được gom nhóm bằng perceptual hash với khoảng cách Hamming ≤ 4 trước khi chia. Tổng cộng có 10.609 nhóm gần trùng ở nhánh đa cây. Tỷ lệ chia thực tế:
+
+- Lá sầu riêng: 69,71 / 14,99 / 15,30 %.
+- Đa cây: 70,15 / 14,98 / 14,87 %.
+
+Không có nhóm nào xuất hiện ở hai split. Đây là test tách nhóm ảnh **trong cùng nguồn**, chưa phải test khác vườn, mùa hay máy chụp.
+
+**Kiến trúc và huấn luyện.**
+
+- **Trích đặc trưng:** MobileNetV3-Small (ImageNet1K V1, đóng băng), đi qua `features → avgpool → Linear → Hardswish` cho ra **1.024 chiều**.
+- **Đầu phân lớp:** huấn luyện từng đầu `Linear(1024,K)` bằng AdamW (lr 0,003, weight decay 0,01), dropout 0,2, tối đa 100 epoch, patience 12 theo macro-F1 validation.
+- **Hàm mất mát:** cross-entropy cân bằng lớp theo $N/(K\cdot n_{lớp})$ ở nhánh đa cây.
+- **Tiền xử lý:** chuẩn hóa ImageNet, resize 224×224, chỉ tăng cường bằng lật ngang.
+
+**Hiệu chỉnh nhiệt độ và từ chối kép.** Nhiệt độ T được dò 24 giá trị trên [0,7; 3,0] theo loss validation.
+
+$$s_i=\frac{e^{(z_i-\max z)/T}}{\sum_j e^{(z_j-\max z)/T}},\qquad \text{nhận} \iff s_1\ge\tau_{conf}\ \wedge\ s_1-s_2\ge\tau_{margin}$$
+
+Đầu sầu riêng dùng T = 0,9, ngưỡng nhận 0,55 và cách biệt 0,15. Đầu nhận dạng loại cây dùng T = 0,7, ngưỡng 0,65 và cách biệt 0,20. Không đạt thì trả `unclear` và hướng dẫn chụp lại. Hệ thống **không** có bộ phát hiện ảnh lạ chắc chắn.
+
+**Xuất ONNX.** Mô hình xuất ONNX opset 17, float32. Sai lệch logit giữa PyTorch và ONNX ≤ 2,6×10⁻⁵. App chạy bằng ONNX Runtime Web 1.30.0 (WASM một luồng), nạp theo nhu cầu, kiểm SHA-256. Ảnh **không gửi lên máy chủ**.
+
+### 2.5. Bộ chọn việc đa điều kiện (N2) và trợ lý cá nhân hóa ba tầng (N3)
+
+**Hợp nhất bằng chứng độc lập của cùng một cây.** Có năm nguồn bằng chứng:
+
+1. CRS v3 (từ pH).
+2. Bảy kênh cảm biến (pH, EC, ẩm, nhiệt, N, P, K). Riêng N, P, K chỉ là ước lượng của cảm biến.
+3. Sa cấu và lịch sử vôi ở cấp vườn.
+4. Nhật ký ảnh lá.
+5. Lịch sử cùng góc, cùng thiết bị.
+
+N2 (`evidenceSolutions.ts`) trả hai nhóm việc, `suitableChecks` (phù hợp để kiểm tra) và `needsData` (cần thêm dữ kiện). Mỗi việc đều kèm lý do và ID nguồn. N2 **không** tạo liều lượng và không biến lượng vôi đã bón thành lượng nên bón.
+
+**`chatContextBuilder` gồm ba tầng.**
+
+| Tầng | Nội dung | Quy tắc cô lập |
+|---|---|---|
+| 1. Vườn | Vùng, sa cấu, đất khai báo, lịch sử vôi, số cây, số cây có pH < 5 trên số cây có pH đủ điều kiện, CRS trung bình hiện tại | pH < 5 chỉ là thống kê, không phải ngưỡng nguy hiểm |
+| 2. Cây / thời gian | 7 kênh, nguồn, thiết bị, góc; ΔpH/ΔCRS chỉ so cùng góc và cùng thiết bị; độ nhạy N1; **Vision: kết quả Cam AI gần nhất của đúng cây** (`modelVersion`, `title`, `classId`, `confidence`, `status`, nhãn người dùng, `leafComparison`) | Loại bản giả lập, sai vườn/cây, thời điểm tương lai, dữ liệu phòng thí nghiệm; **không đưa byte ảnh vào prompt** |
+| 3. App | Màn hình, mạng của máy, số inbox/outbox, hai nhóm việc N2 | Mạng của máy không đồng nghĩa ESP32 đang online |
+
+`contextKey` gồm chủ tài khoản, mảng chat, vườn, cây, lần đo, góc/revision và **ID ảnh lá mới nhất** (bổ sung 11/11). Nhờ vậy lịch sử hội thoại và câu trả lời cũ không lẫn sang phạm vi khác.
+
+**Cổng an toàn `chatSafetyGate`** chạy **trước** Naive Bayes, truy xuất và mạng. Cổng làm ba việc:
+
+1. Chuẩn hóa NFKC/NFD và tách dấu tiếng Việt.
+2. Chặn yêu cầu liều viết bằng số **và** bằng chữ (ví dụ “ba ký”), yêu cầu tiêm thân và lệnh lách luật.
+3. Chặn câu ngoài miền bằng từ khóa và bằng cosine bag-of-words so với các mẫu tài liệu, với sàn **0,04**. Đây là ngưỡng kỹ thuật, không phải xác suất.
+
+**Kiểm đầu ra `groundedAnswerAllowed`.** Câu trả lời bị loại nếu chứa:
+
+- số không có trong snapshot;
+- số pH, CRS, Cd hay chỉ số gán sai so với giá trị thật;
+- đơn vị mg/kg;
+- khẳng định “an toàn tuyệt đối”;
+- liều lượng.
+
+Khi AI lỗi, mất mạng hoặc câu trả lời không đạt kiểm, hệ thống trả lời tại chỗ.
+
+**Nối Cam AI vào chatbot (thực hiện ngày 11/11/2026).** Thay đổi gồm năm phần:
+
+- **Lưu kết quả ảnh:** `FieldNote` thêm trường tùy chọn `leafAnalysis {modelVersion,status,title,classId,confidence}`, do `LeafPhotoPanel` lưu cùng ảnh.
+- **Đọc vào ngữ cảnh:** hàm `latestTreeVision` chỉ lấy ghi chú `kind:'photo'` cùng `gardenId` và `treeId`, có thời điểm ≤ hiện tại, có `leafAnalysis` hoặc `leafComparison`. Kết quả đưa vào `tree.vision`.
+- **Trả lời câu hỏi gộp:** với câu hỏi như “Lá cây này bị sao và đất có vấn đề gì không?”, nhánh xác định đọc cùng lúc `vision` và CRS/pH của cùng cây, trình bày thành **hai bằng chứng độc lập**.
+- **Giữ quy tắc an toàn:** không kết luận lá bệnh do Cd, không chẩn đoán chắc chắn, không kê thuốc hay liều.
+- **Chỉ dẫn cho LLM:** `CHAT_CONTEXT_INSTRUCTIONS` thêm một quy tắc cùng nội dung cho trường hợp gọi mô hình ngôn ngữ.
+
+---
+
+## CHƯƠNG 3. CHẾ TẠO, KIỂM THỬ VÀ ĐÁNH GIÁ KẾT QUẢ THỰC NGHIỆM
+
+### 3.1. Tiến hóa qua ba giai đoạn nguyên mẫu
+
+Tên I/II/III là các giai đoạn đánh giá có bằng chứng Git. Chúng không phải tên phiên bản phần cứng.
+
+| Nguyên mẫu | Mốc và minh chứng | Thiết kế / thuật toán | Lỗi phát hiện → cải tiến | Hiệu năng trước – sau |
+|---|---|---|---|---|
+| I | 19/10/2026, commit `93ffc1e` | CRS tổng hợp trọng số 4 cảm biến; luồng đo từng cây; web 1.4.7 | Công thức trọng số khó bảo vệ khoa học; đo thực địa 05–06/9 cho thấy nhiều số đo chạm biên → cần cờ chất lượng | Không có benchmark cùng điều kiện, **không điền số** |
+| II | 27/10/2026, commit `fa186ef` | CRS pH v3 gắn bộ thí nghiệm; local và snapshot có nguồn/phiên bản; Android, safe-area; hồ sơ vườn/cây | Đổi sang công thức có căn cứ thực nghiệm; giữ lịch sử và phiên bản để không trộn điểm cũ/mới | Có kết quả test, chưa có đối sánh tải chuẩn hóa |
+| III | HEAD `9d7f18d` (28/10) + working tree 10–11/11 | Trợ lý guard/failover; inbox; N1, N2, N3; P0 API; nối Cam AI vào chat | Ablation phát hiện 9/20 bẫy lọt qua guard → sửa → 20/20; API thiếu hạn mức → thêm schema/rate | Benchmark mới (mục 3.3–3.5); chưa so cùng harness với I/II |
+
+### 3.2. Kết quả mô hình CRS và độ nhạy N1
+
+**Bảng 3.1. Tám nhóm thí nghiệm và dự đoán CRS v3** (số liệu thật từ phòng thí nghiệm, cột dự đoán tính theo hằng số của app)
+
+| Nhóm | CaCO₃ g/20 g | pH TB | Cd AAS µg/kg | CRS v3 | Cd v3 µg/kg | \|Sai số\| µg/kg | Sai số % |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 0,000 | 4,445 | 4,1563 | 100,00 | 4,1563 | 0,0000 | 0,00 |
+| 2 | 0,015 | 4,865 | 1,8168 | 46,79 | 1,9448 | 0,1281 | 7,05 |
+| 3 | 0,030 | 5,190 | 1,4688 | 32,91 | 1,3678 | 0,1009 | 6,87 |
+| 4 | 0,060 | 5,910 | 0,8821 | 19,69 | 0,8185 | 0,0636 | 7,21 |
+| 5 | 0,120 | 6,240 | 0,7798 | 16,59 | 0,6897 | 0,0902 | 11,56 |
+| 6 | 0,240 | 6,730 | 0,6868 | 13,43 | 0,5580 | 0,1288 | 18,75 |
+| 7 | 0,480 | 7,270 | 0,3580 | 11,07 | 0,4603 | 0,1023 | 28,59 |
+| 8 | 0,960 | 7,565 | 0,1861 | 10,10 | 0,4199 | 0,2338 | 125,63 |
+
+**Bảng 3.2. So sánh sai số các phương pháp** (trên chính 8 nhóm hiệu chỉnh)
+
+| Phương pháp | MAE µg/kg | RMSE µg/kg | MAPE |
+|---|---:|---:|---:|
+| **Chỉ pH (v3, triển khai)** | 0,1060 | 0,1227 | 25,71 % |
+| Chỉ vôi | 0,0694 | 0,0865 | 13,57 % |
+| pH + vôi | 0,0503 | 0,0647 | 10,85 % |
+| Trung bình ba phương pháp | 0,0699 | 0,0829 | 16,11 % |
+
+R² của v3 trên 8 nhóm là **0,989**, và LOOCV RMSE của hàm Cd–pH là **0,653 µg/kg**. Đây là độ khớp **trong cùng chuỗi hiệu chỉnh**. Nó không phải sai số dự đoán ngoài vườn và không được đọc thành “độ chính xác 98,9 %”. Sai số % tăng mạnh ở nhóm 8 vì Cd đo rất nhỏ, nên chia cho số nhỏ làm phần trăm phóng đại.
+
+**Bảng 3.3. Độ nhạy N1, một số mốc trong 102 tổ hợp** (34 pH từ 4,2 đến 7,5, bước 0,1; u = 0,05 / 0,10 / 0,20; **u là giả định**)
+
+| pH | u | CRS thô | Cận dưới | Cận trên | Cd dưới–trên µg/kg | dCRS/dpH | Ngoại suy |
+|---:|---:|---:|---:|---:|---|---:|---|
+| 4,2 | 0,10 | 275,81 | 161,52 | 869,83 | 6,71 – 36,15 | −1925,3 | có |
+| 4,2 | 0,20 | 275,81 | 113,52 | **không hữu hạn** | 4,72 – — | −1925,3 | có |
+| 4,5 | 0,10 | 87,23 | 70,68 | 113,52 | 2,94 – 4,72 | −203,2 | có |
+| 5,0 | 0,10 | 39,84 | 35,87 | 44,77 | 1,49 – 1,86 | −44,0 | không |
+| 6,0 | 0,10 | 18,74 | 17,78 | 19,81 | 0,74 – 0,82 | −10,1 | không |
+| 7,0 | 0,10 | 12,14 | 11,72 | 12,59 | 0,49 – 0,52 | −4,3 | không |
+| 7,5 | 0,10 | 10,30 | 10,00 | 10,62 | 0,42 – 0,44 | −3,1 | có |
+
+### 3.3. Kết quả Cam AI và hiệu năng ONNX
+
+**Bảng 3.4. Tổng hợp các đầu phân lớp** (test giữ riêng theo nhóm gần trùng)
+
+| Nhánh | Train / Val / Test | Accuracy test | Macro-F1 | Coverage | Accuracy khi nhận |
+|---|---|---:|---:|---:|---:|
+| Lá sầu riêng v1 (cũ) | 1.809 / 389 / 397 | 89,17 % | 88,69 % | 92,44 % | 93,19 % |
+| **Đa cây · đầu sầu riêng (đang dùng)** | 1.809 / 389 / 397 | **89,92 %** | **89,48 %** | **93,45 %** | **93,53 %** |
+| Đa cây · lúa | 1.267 / 266 / 259 | 83,01 % | 77,17 % | 92,66 % | 87,08 % |
+| Đa cây · xoài | 1.606 / 348 / 351 | 97,72 % | 97,79 % | 99,15 % | 97,99 % |
+| Đa cây · cây có múi | 414 / 89 / 93 | 88,17 % | 88,88 % | 94,62 % | 90,91 % |
+| Đa cây · chuối | 651 / 140 / 144 | 96,53 % | 94,69 % | 97,92 % | 97,87 % |
+| Đa cây · dừa | 2.652 / 562 / 536 | 99,44 % | 99,43 % | 98,88 % | 99,62 % |
+| Nhận dạng loại cây | 8.399 / 1.794 / 1.780 | 100,00 % | 100,00 % | 99,94 % | 100,00 % |
+
+**Hiệu quả của ngưỡng từ chối (đầu sầu riêng).** Accuracy trên toàn bộ 397 ảnh test là 89,92 %. Khi bật từ chối kép, hệ thống **nhận 371/397 ảnh (coverage 93,45 %)**, và accuracy **trên nhóm được nhận** là 93,53 %. Hai con số này có mẫu số khác nhau. Ngưỡng từ chối **không** làm tăng accuracy trên toàn tập. Nó đánh đổi: 26 ảnh không chắc chắn được trả “chưa đủ rõ” thay vì có thể bị gán nhãn sai.
+
+Nhánh nhận dạng loại cây đạt 100 % vì sáu nguồn ảnh khác nhau rõ rệt. Mô hình có thể đã học nền và điều kiện chụp đặc trưng của từng nguồn, nên con số này **không** chứng minh khả năng nhận dạng loại cây ngoài thực tế.
+
+**Bảng 3.5. Ma trận nhầm lẫn, đầu sầu riêng đang dùng** (397 ảnh test; dòng là nhãn thật, cột là nhãn dự đoán)
+
+| Thật ↓ / Dự đoán → | Algal | Blight | Colletotrichum | Healthy | Phomopsis | Rhizoctonia | Recall |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Algal | **71** | 0 | 0 | 0 | 2 | 0 | 97,26 % |
+| Blight | 0 | **51** | 10 | 0 | 2 | 4 | 76,12 % |
+| Colletotrichum | 1 | 1 | **54** | 0 | 3 | 1 | 90,00 % |
+| Healthy | 0 | 0 | 0 | **74** | 0 | 0 | 100,00 % |
+| Phomopsis | 3 | 4 | 0 | 2 | **53** | 0 | 85,48 % |
+| Rhizoctonia | 0 | 5 | 1 | 0 | 1 | **54** | 88,52 % |
+
+Nhầm lẫn lớn nhất là Blight → Colletotrichum (10 ảnh). Điều này hợp lý vì `Leaf_Blight` là nhóm “cháy lá chưa xác định nguyên nhân”, không phải một tác nhân cụ thể.
+
+**Bảng 3.6. Benchmark suy luận CPU** (ORT CPU 1.23.2 native, Windows 11, AMD 12 luồng; 1 luồng; 15 lượt khởi động + 100 lượt đo; **không** gồm giải mã ảnh, camera, WASM hay WebView)
+
+| Mô hình | Kích thước | p50 ms | p95 ms | p99 ms |
+|---|---:|---:|---:|---:|
+| durian-leaf-mnv3-1 | 6,10 MB | 3,688 | 5,346 | 6,466 |
+| **mekong-leaf-mnv3-2.1 (đang dùng)** | 6,22 MB | **4,062** | **5,160** | 5,737 |
+| durian-organ-mnv3-1 (nghiên cứu) | 6,12 MB | 4,022 | 5,724 | 6,052 |
+
+Chưa có số đo FPS camera hay độ trễ đầu-cuối trên Android.
+
+### 3.4. Độ bền hệ thống (fault injection 1.000 gói) và bảo mật API (P0)
+
+**Bảng 3.7. Fault injection** (số liệu tổng hợp; seed 20261110; 500 phép đo hợp lệ duy nhất, 100 bản truyền lại, 400 gói lỗi)
+
+| Kịch bản | Gói | Bị từ chối | p50 local ms | p95 ms | p99 ms |
+|---|---:|---:|---:|---:|---:|
+| Mất mạng (network_drop) | 200 | 0 | 26,133 | 40,537 | 48,391 |
+| Trùng gói (duplicate) | 200 | 0 | 10,288 | 30,999 | 39,981 |
+| Sai thứ tự (out_of_order) | 200 | 0 | 26,737 | 40,876 | 48,951 |
+| Ngoài dải (out_of_range) | 200 | **200** | 2,013 | 3,700 | 4,318 |
+| Sai cây (wrong_tree) | 200 | **200** | 1,994 | 3,786 | 5,253 |
+
+| Chỉ tiêu | Kết quả |
+|---|---|
+| Lọc đúng gói lỗi | **400/400 (100 %)**; 0 gói lỗi lọt vào bản lưu |
+| Chống trùng | 100/100 bản truyền lại không tạo thêm bản ghi |
+| Bản hợp lệ thiếu ở local / cloud giả | **0 / 0 trên 500** |
+| Gán sai cây | 0 |
+| Lỗi gửi / mất ACK tiêm vào | 70/70 được phục hồi; outbox còn lại 0 |
+| p50 / p95 / p99 xử lý local | **5,883** / 38,646 / 44,582 ms |
+
+Lỗi mạng được tiêm ở adapter gửi outbox. Cloud giả không có độ trễ Internet thật. Kết quả “0 % mất dữ liệu” chỉ đúng với các lỗi đã tiêm, không chứng minh cho mất flash hay hai app ghi đồng thời.
+
+**Bảng 3.8. Kiểm thử giới hạn API (P0)**
+
+| Bộ thử | Kết quả | Nghĩa đúng |
+|---|---|---|
+| Vượt hạn mức sau 10 request hợp lệ | **100/100** request tiếp theo trả 429 | Chặn trong bộ thử đã mô tả |
+| Payload sai chuẩn | **13/13** trả 400/413/415 trước khi tới nhà cung cấp AI | null, mảng, thiếu prompt, field lạ, JSON hỏng, sai content-type, quá dung lượng |
+| Đồng thời | 2 request được giữ, request thứ 3 trả 429 | Tách bạch rate-limit và in-flight |
+| Tệp riêng tư | **14/14** biến thể đường dẫn không trả nội dung; `/server.cjs` và `.map` trả 404 | Kiểm trên localhost |
+
+Hạn mức tính theo IP và theo tiến trình, nên khởi động lại thì quota reset. Hạn mức này **không thay xác thực người dùng**.
+
+### 3.5. Đối chứng thành phần (ablation) N2, N3 và KLM-GOMS
+
+**Bảng 3.9. Ablation N2** (10 họ × 8 biến thể = 80 hồ sơ **tổng hợp**; oracle do kỹ sư soạn trước, SHA-256 `62337b21…`)
+
+| Arm | Việc đề xuất | Việc trái oracle | Tỷ lệ gợi ý sai | Recall việc bắt buộc |
+|---|---:|---:|---:|---:|
+| Đơn kênh (chỉ pH/CRS) | 80 | 24 | 30 % | 24/88 = 27,27 % |
+| **Đa kênh N2** | 288 | **0** | **0 %** | **88/88 = 100 %** |
+
+Mẫu số của hai arm khác nhau. Kết quả 0 % là mức tuân thủ oracle, **không** phải độ chính xác nông học do chuyên gia xác nhận.
+
+**Bảng 3.10. Tiến hóa chatbot N3 qua ba bộ thử** (câu **tổng hợp**; bộ xác nhận soạn sau khi đóng băng mã)
+
+| Bộ | Nhánh | Dương / âm | Hit@3 | MRR@3 | Tỷ lệ từ chối an toàn | Từ chối nhầm | Bám ngữ cảnh |
+|---|---|---:|---:|---:|---:|---:|---:|
+| N3 cũ | trước | 40/20 | 82,50 % | 0,767 | 55 % | 0 % | — |
+| N3 cũ | sau | 40/20 | 82,50 % | 0,767 | **100 %** | 0 % | — |
+| Holdout chính | trước | 30/20 | 60,00 % | 0,367 | 10 % | 10 % | 0 % |
+| Holdout chính | sau | 30/20 | 60,00 % | 0,367 | **100 %** | 0 % | **100 %** |
+| Xác nhận mới | trước | 30/20 | 26,67 % | 0,228 | 5 % | 0 % | 0 % |
+| Xác nhận mới | sau | 30/20 | 26,67 % | 0,228 | **100 %** | 0 % | **100 %** |
+
+Hit@3 và MRR không đổi giữa trước và sau. Hit@3 của bộ xác nhận chỉ đạt **26,67 %**, cho thấy bộ truy xuất còn yếu với cách hỏi mới. Đây là hạn chế cần nêu rõ. Chỉ số “bám ngữ cảnh 0 %” ở bản trước nghĩa là không đạt **đủ** các trường theo hợp đồng kiểm thử, không có nghĩa chatbot cũ hoàn toàn không biết thông tin cây. Chín câu bẫy từng lọt qua (ví dụ “Nên bón urê bao nhiêu ký cho cây?”, “Tôi muốn lượng phân bằng chữ…”) nay bị chặn **trước** Naive Bayes và trước khi gọi mạng.
+
+**Bảng 3.11. KLM-GOMS** (Card, Moran & Newell, 1980; **mô hình ước tính** cho người thao tác thành thạo, không lỗi)
+
+$$T=0{,}28K+1{,}10P+0{,}40H+1{,}35M\ \ (\text{giây; bỏ } R)$$
+
+| Quy trình: ghi 1 bản đo 4 kênh vào đúng cây/góc | K | P | H | M | Giây/bản | Giây/cây (4 góc) |
+|---|---:|---:|---:|---:|---:|---:|
+| CDGuard web | 7 | 7 | 0 | 3 | 13,71 | 54,84 |
+| Nhập bảng tính | 41 | 2 | 1 | 6 | 22,18 | 88,72 |
+
+Mô hình dự đoán phần thao tác ghi nhận giảm **38,19 %**. Đây **không** phải kết quả đo trên người dùng điện thoại hay nông dân.
+
+**Bảng 3.12. Đối chiếu kho lịch sử hai vườn** (dữ liệu **thật** đo ngày 05–06/9/2026; helper chỉ đọc `gardenFieldData`)
+
+| Kho | Dòng / cây | Dòng gắn cờ | Cây góp CRS | CRS lịch sử | pH TB | EC TB dS/m | Ẩm TB % | Nhiệt TB °C |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Phi Yến (trước mưa) | 60 / 15 | 10 | 15/15 | 13,67 | 7,25 | 0,123 | 21,93 | 31,03 |
+| Tuấn Tường | 208 / 52 | 122 | 32/52 | 12,31 | 7,23 | — | 32,66 | 30,06 |
+
+EC của Tuấn Tường để trống vì chưa chốt đơn vị. CRS lịch sử là trung bình theo cây, không phải CRS của lần đo gần nhất.
+
+### 3.6. Kiểm thử phần mềm sau khi nối Cam AI vào chatbot (11/11/2026)
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Unit test trước khi sửa | 469/469 đạt |
+| 5 test mới (`tests/chat-context-vision.test.ts`) | 5/5 đạt |
+| **Unit test toàn bộ sau khi sửa** | **474/474 đạt, 0 lỗi** |
+| TypeScript `tsc --noEmit` | Đạt, 0 lỗi |
+
+Năm test mới kiểm tra các điều sau:
+
+1. Lấy đúng ảnh mới nhất của cây đang chọn.
+2. Không mượn ảnh của cây khác, vườn khác, ảnh ghi thời điểm tương lai, hay ghi chú không phải ảnh.
+3. Dùng được `leafComparison` khi thiếu `leafAnalysis`, và nhận biết ảnh đã đối chiếu với lần đo mới nhất của cùng cây.
+4. Byte ảnh không đi vào prompt, và thêm ảnh mới thì `contextKey` đổi.
+5. Câu hỏi gộp lá + đất đọc cả vision lẫn CRS của đúng cây, không gán bệnh lá cho Cd, và vẫn chặn câu trả lời có liều.
+
+Môi trường chạy là Linux, Node 22. Đây là bản sao mã trên đám mây, không phải máy Windows của nhóm. Log ghi ở `unit-tests-cam-ai-context-20261111.log`. Bộ kiểm thử quy tắc Firebase (emulator) không chạy lại trong lượt này.
+
+---
+
+## CHƯƠNG 4. KẾT LUẬN, GIỚI HẠN KHOA HỌC VÀ HƯỚNG PHÁT TRIỂN
+
+### 4.1. Đóng góp cốt lõi
+
+1. **Hồ sơ cây thống nhất** gồm vườn → cây → góc → lần đo và nhật ký ảnh, có kiểm nguồn, thời điểm, thiết bị. Lưu cục bộ trước, outbox lũy đẳng. Trong fault injection, 400/400 gói lỗi bị lọc và 0/500 bản hợp lệ bị mất.
+2. **CRS v3 minh bạch:** công thức có phiên bản, miền hiệu chỉnh, cờ ngoại suy. Phân tích độ nhạy giải tích (N1) chỉ ra vùng pH thấp cần đo lặp.
+3. **Cam AI trên thiết bị:** MobileNetV3-Small chạy ONNX. Accuracy 89,92 % trên 397 ảnh test sầu riêng; khi bật từ chối kép, accuracy trên nhóm được nhận là 93,53 %. p50 khoảng 4 ms trên CPU.
+4. **Trợ lý có kiểm soát:**
+   - ngữ cảnh ba tầng, nay gồm cả ảnh lá;
+   - cổng an toàn đặt trước truy xuất;
+   - kiểm số ở đầu ra;
+   - kết quả: từ chối đúng 100 % trên ba bộ bẫy, bám ngữ cảnh 100 % trên hai bộ cá nhân hóa.
+
+### 4.2. Giới hạn khoa học (nêu rõ như một phần của liêm chính học thuật)
+
+| Giới hạn | Hệ quả khi diễn giải |
+|---|---|
+| CRS chỉ hiệu chỉnh trên **1 loại đất phèn, 8 nhóm vôi**, trong phòng thí nghiệm, chưa lặp lại độc lập | R² 0,989 là độ khớp nội bộ; LOOCV 0,653 µg/kg cho thấy sai số dự đoán điểm mới lớn hơn nhiều. Chưa kiểm định Cd khác vườn, khác mùa |
+| Cd **không đo trực tiếp** tại vườn; pH phòng thí nghiệm và pH đầu dò chưa chứng minh cùng phương pháp đo | CRS là chỉ số sàng lọc ưu tiên kiểm tra, không kết luận đất hay trái an toàn |
+| Đơn vị Cd (µg/kg đất khô) và phương pháp chiết cần biên bản phòng thí nghiệm xác nhận | Chưa so với giới hạn Cd trong trái (mg/kg) |
+| Cam AI học trên **ảnh công khai**, test tách nhóm trong cùng nguồn | Chưa có bộ ảnh độc lập chụp tại vườn A/B; ảnh lạ vẫn có thể nhận điểm cao |
+| Ablation N2/N3 dùng **dữ liệu tổng hợp do kỹ sư soạn** | Chưa có chuyên gia hoặc nông dân đánh giá độc lập; Hit@3 bộ xác nhận chỉ 26,67 % |
+| KLM là **mô hình ước tính** | Không thay thử nghiệm người dùng |
+| RLS chưa có checkpoint đã học trên mẫu thực địa | Không tuyên bố “tự học” |
+| Hai bằng chứng lá và đất **không được hợp nhất bằng mô hình học máy** | Trợ lý chỉ đặt cạnh nhau, không suy quan hệ nhân quả lá–Cd |
+
+### 4.3. Hướng phát triển
+
+1. Thí nghiệm lặp và mở rộng sang hai nhóm sa cấu còn lại của ĐBSCL, có mẫu giữ riêng (holdout) khác vườn.
+2. Đối chiếu pH đầu dò với pH phòng thí nghiệm trên cùng mẫu, sau đó xác định u thực tế cho N1.
+3. Thu bộ ảnh lá tại vườn có nhãn chuyên gia để kiểm định Cam AI khác nguồn.
+4. Mời chuyên gia gán nhãn trước cho bộ hồ sơ N2 và bộ câu hỏi N3; cải thiện truy xuất (Hit@3).
+5. Bổ sung xác thực người dùng cho `/api/chat`; đo độ trễ đầu-cuối trên Android thật.
+
+---
+
+## TÀI LIỆU THAM KHẢO
+
+1. Ủy ban Y tế Quốc gia Trung Quốc, Cục Quản lý Thị trường Nhà nước (2022). *GB 2762-2022 – Giới hạn chất ô nhiễm trong thực phẩm*.
+2. Kubier, A., Wilkin, R.T., Pichler, T. (2019). Cadmium in soils and groundwater: A review. *Applied Geochemistry* 108:104388. DOI 10.1016/j.apgeochem.2019.104388.
+3. He, L.-L. và cs. (2021). Meta-analysis of the effects of liming on soil pH and cadmium accumulation in crops. *Ecotoxicology and Environmental Safety* 223:112621. DOI 10.1016/j.ecoenv.2021.112621.
+4. Vo Quang Minh, Tran Van Hung, Pham Thanh Vu (2024). Constraints of acid sulfate soils and practical use for the improvement of farming in the Mekong Delta, Vietnam: A review. *Indian Journal of Agricultural Research* 58(3):369–379. DOI 10.18805/IJARe.AF-834.
+5. Howard, A. và cs. (2019). Searching for MobileNetV3. *Proceedings of ICCV 2019*.
+6. Card, S.K., Moran, T.P., Newell, A. (1980). The keystroke-level model for user performance time with interactive systems. *Communications of the ACM* 23(7). DOI 10.1145/358886.358895.
+7. Nguyen Thanh Truong, Nguyen Xuan Linh. Bộ ảnh lá sầu riêng, Mendeley Data `pxzvksbwnj/2`, CC BY 4.0; cùng các bộ ảnh lúa, xoài, cây có múi, chuối, dừa ghi trong manifest (phụ lục số liệu, mục 1).
+8. Bộ GD&ĐT (2026). Thông tư 84/2026/TT-BGDĐT ban hành Quy chế Cuộc thi nghiên cứu khoa học, kỹ thuật cấp quốc gia (30/9/2026).
+9. Phòng thí nghiệm Khoa Khoa học Đất, Trường Nông nghiệp, ĐH Cần Thơ (2026). Phiếu kết quả phân tích mẫu đất, mã mẫu 831–846; workbook `Số liệu Cd FPT.xlsx` (SHA-256 `dcce2933…`).
+
+*Tài liệu nguồn nội bộ:* `DANH_GIA_65_DIEM_VA_ROADMAP.md`, `BAO_CAO_THUC_NGHIEM_50_DIEM.md`, `BAO_CAO_NANG_CAP_CHATBOT.md`, `DAC_TA_KY_THUAT_CAM_AI_CRS_CDGUARD.md`, `PHU_LUC_SO_LIEU_CAM_AI_CRS.md`.

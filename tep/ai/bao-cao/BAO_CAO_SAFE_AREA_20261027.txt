@@ -1,0 +1,51 @@
+# CDGuard — vùng an toàn hệ thống (27/10/2026)
+
+## Đối chiếu tài liệu và phiên bản
+- Đã đọc tài liệu chính thức [SystemBars v8](https://capacitorjs.com/docs/apis/system-bars), [hướng dẫn nâng cấp 8](https://capacitorjs.com/docs/updating/8-0) và [Android edge-to-edge](https://developer.android.com/develop/ui/views/layout/edge-to-edge).
+- Capacitor Android/core đang cài 8.5.1, dự án target SDK 36. Android 15+ áp dụng edge-to-edge cho ứng dụng target SDK từ 35. Không thêm cơ chế opt-out hoặc StatusBar.setOverlaysWebView(false).
+- SystemBars có sẵn trong core. Cấu hình được chốt insetsHandling=css; app đọc --safe-area-inset-* do Capacitor cấp, fallback env(safe-area-inset-*) cho web/iOS. Đã đối chiếu mã SystemBars.java đang cài: khi WebView phải được đệm ở native, giá trị CSS được trả về 0; khi inset chuyển qua WebView, CSS nhận giá trị tương ứng. Do đó không cộng hai nguồn hoặc dựa vào một chiều cao status bar cố định.
+- Tài liệu web hiện mô tả cả native/css; bản đang cài chỉ nhận css/disable. Giữ css được hỗ trợ, không nâng dependency hoặc lắp thêm plugin safe-area. SystemBars style LIGHT phù hợp nội dung hệ thống tối trên nền app sáng; hidden=false.
+
+## Thay đổi
+1. src/index.css: một safe frame ở #root chừa đủ trên/phải/dưới/trái. Phone shell dùng chiều cao bên trong safe frame; giữ nguyên chiều rộng/centering và container grid đang có.
+2. Hộp thoại native dialog thoát ra top layer có inset riêng trên bốn cạnh. Các cap chiều cao modal giữ giới hạn cũ khi đủ chỗ, chỉ giảm khi vượt safe frame; nội dung dài vẫn cuộn. Toast có cap chiều cao/word wrap, vị trí cũ vẫn tương đối với phone shell đã an toàn.
+3. Gỡ các khoản cộng env(bottom) trong nav/main/chat vì safe frame đã trừ một lần. Giữ spacing cơ bản 8 px; không thêm một lớp padding đáy thứ hai.
+4. src/App.tsx: chiều cao chat theo visual viewport trừ phần safe-area còn hiệu lực, tránh khung chat cố định lấn vào vùng dưới khi bàn phím/viewport thay đổi.
+5. capacitor.config.ts: cấu hình SystemBars css, LIGHT, không ẩn bars. src/components/Toast.tsx chỉ thêm class riêng cho giới hạn an toàn.
+
+Không thay công thức, dữ liệu đo, nhãn mức, ngưỡng, UI-04, kích thước cột/lưới, navigation flow hay các chức năng app. Không sửa index.html hoặc MainActivity: viewport-fit=cover và target SDK hiện có đã phù hợp trường hợp Android 15+. Không build APK/sync native hoặc cài lên thiết bị.
+
+## Red → green
+- Harness chạy app web build thật trong Chrome headless riêng, chặn mạng ngoài; không dùng vườn/tài khoản cá nhân. Tạo vườn minh họa trong bộ nhớ browser context để kích hoạt Toast thật; các context này không lưu lại vào hồ sơ người dùng.
+- Red thực tế: 360×640, top=24/bottom=16, header/navigation và các nút nav chạm vùng hệ thống; panel đo vượt khung. 8 kiểm tra tọa độ lỗi, không phải lỗi thiết lập test. Log before-real-red.log và before-results.json. Các lượt dò thiết lập trước đó bị sai origin fixture, không dùng làm bằng chứng lỗi app.
+- Green: 12 trường hợp = 6 kích thước × 2 bộ inset. Tổng 217 kiểm tra tọa độ/lưới/overflow, 0 lỗi; 0 pageerror JavaScript.
+- Sáu khung CSS: 360×640, 390×844, 412×915, 844×390, 800×1280, 1280×800.
+- Bộ min: top24/bottom16/left0/right0. Bộ max: top48/bottom34; dọc dùng left12/right16, ngang dùng left48/right24. Các giá trị là giả lập CSS, không đo từ Android thật.
+- Đã đo header, nav và từng nút, Toast, panel đo/nút đóng, native dialog/nút đóng, ô nhập chat. Tablet kiểm tra shell không bị giãn quá mức hiện tại, giữ hai cột module/năm cột điều hướng và không tràn ngang.
+- Một lượt bổ sung trong 390×844-max giả lập visual viewport cao 544 px khi mở bàn phím, bottom inset=0 theo hành vi IME của bridge; ô nhập vẫn nằm trong vùng nhìn thấy.
+
+## Ảnh và khả năng tái hiện
+- [Danh mục ảnh cho đủ 6 khung](../../outputs/phase4-safe-area/ANH_KIEM_TRA.md).
+- Có 49 ảnh after: Hôm nay + Toast, khung đo, dialog, chat ở 12 tổ hợp, thêm chat/bàn phím. Vùng tối được ghi rõ INSET GIẢ LẬP, không gọi là system bars Android thật.
+- Số đo: ../outputs/phase4-safe-area/after-results.json; log after-ui-final.log.
+- Harness cục bộ: ../outputs/phase4-safe-area/check.cjs. Từ repo chạy với SAFE_PHASE=after và SAFE_FAST=0. Dùng Playwright/Chrome có sẵn trong runtime máy hiện tại và fixture riêng từ lượt kiểm tra trước; không thêm dependency app. Harness chỉ tạo HTTP server localhost, đóng context/browser/server ở cuối.
+- Bộ ảnh này chứng minh bố cục web với inset giả lập; không chứng minh hành vi bridge/IME hoặc SystemBars trên Android vật lý.
+
+## Kiểm tra mã
+| Lệnh | Kết quả |
+|---|---|
+| npm run lint | Đạt, exit 0 |
+| npm run test:unit | 304/304, exit 0 |
+| npm run build | Đạt, exit 0; còn cảnh báo chunk >500 kB |
+| Chrome matrix | 12/12 case; 217 kiểm tra đạt |
+
+Rules không đổi nên không chạy emulator Rules lại. Không gọi số kiểm tra hình học là số unit tests. Log lint.log/unit.log/build.log ở ../outputs/phase4-safe-area/.
+
+## Tệp và bảo toàn
+- Sửa src/index.css, src/App.tsx, src/components/Toast.tsx, capacitor.config.ts.
+- Bổ sung hai tài liệu safe-area và mục MOBILE_HANDOFF.md. Giữ các thay đổi chưa commit cũ.
+- Snapshot trước sửa: ../outputs/backup/phase4-safe-area-before/. Diff chỉ lượt này: ../outputs/phase4-safe-area/only-this-turn.diff.
+- Đã kiểm tra hash giữ nguyên model, gardenTreeVisuals, metricVisuals, index.html, MainActivity, package.json và package-lock.json; giữ kiểu xuống dòng gốc của từng tệp.
+
+## Thử Android thật
+Chủ dự án tự build/sync/cài theo [hướng dẫn riêng](SAFE_AREA_THU_ANDROID_THAT_20261027.md). Có checklist chụp màn hình trước/sau xoay, cử chỉ/ba nút, dialog và bàn phím; lưu phiên bản Android/WebView để kiểm tra fallback cũ. Chưa kiểm tra thiết bị, Firebase hoặc AI online trong lượt này. Chưa deploy, push hoặc build APK.

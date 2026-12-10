@@ -1,0 +1,46 @@
+# Phiên 7 — 11/11/2026 12:11
+
+Thư mục làm việc: `C:\Users\duyth\cdguard-iot\CDGuard-source`
+Số prompt của nhóm trong phiên: 2
+
+---
+
+### Prompt 1 — 11/11/2026 12:11
+
+```
+Mình nhận thấy một điểm rất quan trọng: Nếu báo cáo và App chỉ mạnh về thuật toán đo/tính toán (CRS, độ nhạy, Cam AI) mà phần "Giải pháp khuyến nghị & Xử lý thực tế" sau khi có kết quả lại quá mỏng hoặc chỉ trả lời chung chung thì Giám khảo sẽ đánh giá giải pháp yếu. Trong khi đó, các quy trình xử lý đất phèn/nâng pH và xử lý 6 bệnh lá sầu riêng của Viện Cây ăn quả miền Nam (SOFRI), Cục BVTV và Trung tâm Khuyến nông Quốc gia đều đã có chuẩn thực tế rất chi tiết.
+
+Vì vậy, bên cạnh việc làm sâu các công thức Thuật toán & Mô hình học máy, hãy nâng cấp mạnh mẽ PHẦN GIẢI PHÁP THỰC TẾ (ACTIONABLE SOLUTIONS) trong cả Báo cáo 15 trang và trong Code App theo 3 hướng sau:
+
+1. XÂY DỰNG MA TRẬN PHÁC ĐỒ XỬ LÝ KẾT HỢP ĐẤT – LÁ (CROSS-MODAL SOP MATRIX):
+Hãy tổng hợp từ tài liệu kỹ thuật canh tác sầu riêng chính thống (SOFRI / Khuyến nông Quốc gia / FAO) để lập một "Bảng Phác đồ Giải pháp Chuẩn hóa" kết hợp giữa [Trạng thái Đất: pH/CRS, EC, Độ ẩm] và [Trạng thái Lá từ Cam AI: Đốm rong, Cháy lá Rhizoctonia, Thán thư Colletotrichum, Đốm lá Phomopsis, Cháy lá Blight, Lá khỏe], chia rõ thành 4 bước thực thi cho nhà vườn:
+- Bước 1 (Xử lý vật lý & thủy lợi tại gốc): Điều tiết tưới/thoát nước mô đất khi ẩm > 80%, phá váng, tỉa cành tạo thông thoáng tán.
+- Bước 2 (Cải tạo vùng rễ & Tính toán diện tích vành khăn): Áp dụng công thức hình vành khăn chiếu tán $A = \pi(r_2^2 - r_1^2)$ để quy đổi định mức cải tạo đất theo kích thước tán thực tế của từng gốc cây (tránh bón đại trà hoặc bón sát cổ rễ).
+- Bước 3 (Khung tham chiếu hoạt chất & dinh dưỡng có trích dẫn nguồn): Hiển thị định mức tham khảo theo đúng tài liệu Khuyến nông/SOFRI đi kèm mã nguồn tài liệu (giữ nguyên tắc an toàn: trích dẫn khung định mức chuẩn của cơ quan chuyên ngành theo độ tuổi/đường kính tán và loại sa cấu đất, không để LLM tự suy diễn liều ngoài tài liệu).
+- Bước 4 (Vòng lặp kiểm chứng sau can thiệp - Closed-loop Verification): Quy trình đo lại sau 7–14 ngày tại đúng 4 góc đo cũ để tính $\Delta pH$ và $\Delta CRS$, đánh giá tốc độ phục hồi thực tế của từng gốc.
+
+2. ĐƯA PHẦN "HỆ THỐNG GIẢI PHÁP KHÉP KÍN" VÀO BÁO CÁO 15 TRANG:
+- Ở Phần B (Thiết kế): Trình bày rõ CDGuard không chỉ là công cụ "đo và báo động", mà là Hệ thống Hỗ trợ Quyết định Khép kín (Closed-loop Decision Support System): Phát hiện nguy cơ (CRS + Cam AI) -> Lập phác đồ đa điều kiện (N2 SOP Matrix) -> Quy đổi hình học theo tán cây ($A = \pi(r_2^2 - r_1^2)$) -> Theo dõi biến thiên sau xử lý ($\Delta pH / \Delta CRS$).
+- Thêm 1 bảng tóm tắt các Phác đồ xử lý tiêu biểu (SOP) gắn với nguồn tài liệu Khuyến nông/SOFRI vào báo cáo để Giám khảo thấy giải pháp nông học cực kỳ bài bản và áp dụng được ngay ngoài đời thực.
+
+3. TÍCH HỢP LUÔN VÀO CODE APP (`AlgorithmLabPanel.tsx` / `evidenceSolutions.ts`):
+- Bổ sung vào file code xuất ra một bộ "Tính toán Phác đồ & Quy đổi Vùng rễ theo Tán cây" để khi mở App trước mặt Giám khảo, chỉ cần chọn Cây + nhập bán kính tán $r_2$, bán kính cổ rễ $r_1$, loại sa cấu đất (Cát/Thịt/Sét) -> App xuất ra ngay diện tích vùng rễ $A\text{ (m}^2)$ và Phác đồ 4 bước chi tiết từ kho tri thức chuẩn.
+```
+
+### Prompt 2 — 11/11/2026 14:37
+
+```
+Chạy ứng dụng CDGuard thật (bản hiện tại trong CDGuard-source) và chụp 5 ảnh màn hình để đưa vào báo cáo khoa học. Yêu cầu bắt buộc:
+
+1. Chụp từ app thật đang chạy, KHÔNG vẽ lại, KHÔNG chỉnh số liệu bằng tay, KHÔNG dùng ảnh mockup.
+2. Khung điện thoại dọc 390×844, deviceScaleFactor 3 (ảnh ra 1170×2532), PNG, cùng giao diện sáng, cùng cỡ chữ.
+3. Dùng vườn/dữ liệu thử có sẵn trong app; tên vườn hiển thị phải trung tính (ví dụ "Vườn A"), KHÔNG có tên người, tên chủ vườn, tên trường, email, số điện thoại, mã QR, logo nhà tài trợ. Nếu là dữ liệu thử thì giữ nguyên nhãn "Dữ liệu minh họa" của app.
+4. Ẩn thanh thông báo/toast/popup lỗi, không có con trỏ chuột, cuộn sao cho nội dung chính nằm trọn trong khung.
+5. Năm màn hình:
+   01_chon_cay_4_goc.png – màn "Đo quanh tán cây": đã chọn 1 cây, thấy đủ 4 ô Góc 1–4.
+   02_ho_so_cay.png – hồ sơ 1 cây: thẻ CRS và thẻ số đo pH/EC/ẩm/nhiệt của lần đo gần nhất.
+   03_crs_cd.png – màn CRS: điểm CRS /100, thanh 4 mức, Cd linh động dự đoán và câu giới hạn "không phải số đo Cd trực tiếp".
+   04_cam_ai_ket_qua.png – Cam AI đã phân tích 1 ảnh lá: thấy ảnh lá, nhãn gợi ý, điểm tin cậy hoặc thông báo "ảnh chưa đủ rõ".
+   05_tro_ly.png – trợ lý đang trả lời 1 câu hỏi về cây đó (ví dụ "CRS cây này đang thế nào?"), thấy cả câu hỏi và câu trả lời có dẫn nguồn.
+6. Lưu vào C:\Users\duyth\cdguard-iot\outputs\anh_app_bao_cao\ và ghi kèm file README.md: ngày giờ chụp, phiên bản/commit app, dữ liệu dùng là thật hay thử cho từng ảnh.
+```

@@ -1,0 +1,62 @@
+# Đợt 4 — sửa UI-01/UI-02, UI-03, UI-05 (27/10/2026)
+
+Repo: CDGuard-source; nhánh feature/theo-doi-vuon, HEAD 35a406a0c666a8f81d3d189617da49b6995d8998. Các thay đổi cũ chưa commit được giữ nguyên. Chỉ thực hiện ba mục đã được chủ dự án xác nhận, rồi dừng.
+
+## 1. Hôm nay: UI-01 + UI-02
+- TodayTab ngừng import/render HeroCRSGauge và ActionPrescriptionCard. Hai file component vẫn tồn tại, nội dung/hash nguyên vẹn.
+- Giữ HomeManagementCards và các thao tác nhanh. Không thay công thức, ngưỡng, nhãn mức hoặc hướng dẫn ngoài yêu cầu.
+- Red: test render phát hiện gauge/đơn chăm sóc vẫn trên Hôm nay; Chrome 390×844 đo ô CRS tại y≈1302,5, đáy ≈1493, dưới màn hình đầu và thanh điều hướng.
+- Green: sau ngừng hai khối, cả CRS/Chăm sóc có top ≈442 và bottom ≈632; nút Hôm nay của thanh điều hướng top=761. Cả hai ô nằm trọn màn hình đầu. Không dùng ảnh thiết kế để gọi là screenshot sản phẩm.
+- Ảnh: [Trước](../../outputs/phase4-ui-fixes/01-today-before.png), [Sau](../../outputs/phase4-ui-fixes/01-today-after.png). Ảnh chụp app thật với hồ sơ “Vườn kiểm thử UI — dữ liệu minh họa” trong kho riêng.
+
+## Rà nội dung ngoài TodayTab — chỉ liệt kê, chưa sửa
+Đã tìm văn bản trong src/, public/ và server/ (TS/TSX/JS/HTML/JSON), đối chiếu các khối tìm được. Đây là rà mã/văn bản, không phải xác minh toàn bộ nội dung nằm trong ảnh/video nhúng.
+
+| Tệp/vị trí | Nội dung cần duyệt | Trạng thái |
+|---|---|---|
+| src/components/HeroCRSGauge.tsx:41,59,68,84 | “Trái sạch an toàn”, suy Cd vào rễ/trái/quả và tiêu đề “Nguy cơ Cadimi ngấm vào trái”. | Giữ file nguyên vẹn; Hôm nay không còn gọi component này. |
+| src/components/ActionPrescriptionCard.tsx:28–42 | Khẳng định giữ/hút độc; liều 1,5–2,0 kg vôi; 0,8–1,0 kg dolomite; 5–10 kg phân hữu cơ; khuyên NPK/ẩm cứng. Chưa thấy nguồn gắn trực tiếp với các câu/liều trong component. | Giữ file nguyên vẹn; Hôm nay không còn gọi component này. |
+| src/components/InteractiveDemoTour.tsx:16,40 | “ngăn Cadimi ngấm vào cơm quả”; “Rải 1.5 kg vôi…tưới đẫm…3 ngày”. Không có nguồn gắn trực tiếp với kịch bản/liều. | Chưa sửa. Tour vẫn có thể mở từ nút mô phỏng trên Hôm nay; nội dung nằm trong component riêng, ngoài phần ngừng hiển thị hai khối đã chỉ định. |
+| src/services/crsAssistantReply.ts:15 | Câu trả lời hóa học suy “nguy cơ cây hút độc ngấm vào trái…tăng vọt”. | Chưa sửa; vẫn cần rà nội dung trợ lý riêng. |
+
+Không xếp số kg trong kho hàng ExtensionsTab hoặc mức CaCO₃ của bộ thí nghiệm vào “liều khuyến nghị”: đó là dữ liệu tồn kho/thí nghiệm. Kết quả tìm kiếm: ../outputs/phase4-ui-fixes/outside-today-audit.txt và audit-runtime-text.txt.
+
+## 2. UI-03: điểm đã lưu và kết quả tính hiện tại
+- PhIndexPanel nhận cả lần đo có mã/nguồn/thời điểm thay vì chỉ một số pH. Dùng đường đọc readingPhIndex hiện có để suy ra kết quả; không gọi writer và không sửa crs/crsVersion/snapshot trong record.
+- Nhãn tách rõ “CRS tính hiện tại: …” với phiên bản mô hình đang dùng; bên dưới “Điểm đã lưu: … · phiên bản” hoặc “Chưa lưu điểm CRS”. Điểm lịch sử 50,13 của v2 vẫn giữ số/version cũ, trong khi pH 5,86 tính hiện tại khoảng 20,26.
+- Thiếu nguồn/thời điểm: nói thiếu nguồn/thời điểm; pH ngoài miền: nêu lý do không tính. Không đổi dữ liệu thiếu thành 0, không tuyên bố công thức còn đang chờ khi đã tính được.
+- TrendsTab dùng cùng phần hiển thị ở panel đầu trang, thẻ, bảng và khung phân tích; không còn nhãn “chờ công thức”. Chỉ số/biểu đồ CRS lịch sử và CSV lịch sử vẫn là điểm đã lưu; không tự chuyển chúng thành một chuỗi điểm mới.
+- Các chỗ gọi PhIndexPanel trong FieldGardenTab và hai màn đo được truyền lần đo tương ứng; LegacyRealtimeReadingModal dùng preview hoặc lần đo gần nhất của cây đang chọn. Không thêm form hay bản riêng sa cấu/vôi tại cây.
+- Red: panel bỏ qua record, ghi thiếu số liệu; TrendsTab có pH và điểm cũ nhưng không hiện kết quả hiện tại. Green: test render có 20,26 hiện tại, 50.13/version v2 đã lưu; Map storage và record nguyên vẹn.
+- Bấm Chrome trên bản web build: panel/thẻ/bảng đều hiện 20,26, “Chưa lưu điểm CRS” cho fixture crs:null; so sánh chuỗi JSON room_measurements trước/sau giống nhau.
+- Ảnh: 02-current-panel.png, 02-current-cards.png, 02-current-table.png trong ../outputs/phase4-ui-fixes/.
+
+## 3. UI-05: tiền tố Đã đo
+- MetricSummaryCard chỉ có tiền tố ở lớp bao ngoài; rangeText không chèn thêm một tiền tố cho một giá trị đơn.
+- Red: EC một điểm in “Đã đo: Đã đo: 0,2”. Green: chỉ một lần. Số 0 vẫn hiện, khoảng nhiều điểm vẫn giữ đơn vị.
+- Chrome: “Đã đo: 28” và “Đã đo: 0–0,2 dS/m”, không có tiền tố lặp. Không sửa số gốc/đơn vị.
+- Ảnh: ../outputs/phase4-ui-fixes/03-range-prefix.png.
+
+## Kiểm tra sau từng mục
+| Mục | Test red→green | lint | unit | build web/server |
+|---|---|---|---|---|
+| 1 | today-first-screen.test.tsx; lỗi bố cục trước/sau ở Chrome | Đạt | 299/299 | Đạt |
+| 2 | current-crs-labels.test.tsx, 3 test gồm giữ điểm v2/thiếu nguồn/ngoài miền | Đạt | 302/302 | Đạt |
+| 3 | metric-range-prefix.test.tsx, 2 test gồm số 0/khoảng đo | Đạt | 304/304 | Đạt |
+
+Tất cả lệnh npm run lint, npm run test:unit, npm run build đã chạy sau từng mục. Build còn cảnh báo chunk >500 kB; không có lỗi TypeScript/unit/build trong các lượt cuối. Log nằm tại ../outputs/phase4-ui-fixes/{01,02,03}-{lint,unit,build}.log; log red/green nằm cùng thư mục.
+
+## Tệp thay đổi
+- src/views/TodayTab.tsx (mục 1).
+- src/components/PhIndexPanel.tsx; src/views/TrendsTab.tsx; src/views/FieldGardenTab.tsx; src/components/LegacyRealtimeReadingModal.tsx; src/components/RealtimeReadingModal.tsx (mục 2, chỉ hiển thị/truyền record).
+- src/components/MetricSummaryCard.tsx (mục 3, một biểu thức rangeText).
+- tests/today-first-screen.test.tsx; tests/current-crs-labels.test.tsx; tests/metric-range-prefix.test.tsx (mới, tổng 6 test).
+- MOBILE_HANDOFF.md và tài liệu này.
+
+Đã đối chiếu hash: cdResearchModel.ts, HeroCRSGauge.tsx, ActionPrescriptionCard.tsx, gardenTreeVisuals.ts, metricVisuals.ts nguyên vẹn. FieldGardenTab chỉ đổi prop của PhIndexPanel; phần chú giải UI-04 giữ nguyên. Kiểu xuống dòng gốc của các tệp hiện có được giữ. Snapshot trước sửa: ../outputs/backup/phase4-ui-fixes-before/.
+
+## Giới hạn và cách xem
+- Xem app localhost/build hiện tại → chọn vườn → Hôm nay; hai ô quản lý phải hiện trong màn đầu. Theo dõi vườn → chọn lần đo/đọc thẻ hoặc bảng → phân biệt kết quả hiện tại và điểm đã lưu.
+- Ảnh và thao tác dùng Chrome headless thật 390×844, built web hardware, kho riêng; Firebase/AI ngoài bị chặn. Không có số đo/cập nhật vào vườn thật. Không kiểm tra phần cứng, Firebase thật, AI online hoặc build DEMO lại trong lượt sửa này.
+- Không sửa công thức/nhãn mức/ngưỡng hoặc UI-04; không sửa nội dung audit ngoài phạm vi; không xóa file. Không deploy, push, build APK; Rules không đổi nên không chạy Rules emulator lại.
+- Đã hoàn tất ba mục được duyệt, dừng tại đây.

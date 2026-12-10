@@ -1,0 +1,69 @@
+2026-10-28  Explain N/P/K estimates in plain language
+2026-10-28  Clarify CRS assistant bands
+2026-10-28  Improve grounded assistant conversations
+2026-10-28  Ground assistant replies in app guidance
+2026-10-28  Add Groq model failover and cooldown
+2026-10-28  Fix assistant learning and accuracy intent
+2026-10-28  Clarify assistant model learning status
+2026-10-28  fix today footer and floating guide layout
+2026-10-28  sua gop truoc buoi thi 28/10
+2026-10-28  checkpoint truoc sua gop 28/10
+2026-10-27  Integrate incremental Cd learning and fix stale module loading
+2026-10-27  Connect sourced lime product guidance to scoped CRS assistants
+2026-10-27  Add sourced lime product hints and simplify address footer
+2026-10-27  Add confirmed garden removal with optional backup and restore
+2026-10-27  Hide hardware edition badge from app headers
+2026-10-27  Keep address, soil guidance and editable liming in garden creation
+2026-10-27  Simplify garden creation to required name and optional details
+2026-10-27  Clarify CRS aggregation and predicted Cd after approved Groq check
+2026-10-27  Record consented aggregate-only Groq verification
+2026-10-27  Include original field history in both garden assistant contexts
+2026-10-27  Show 52 Tuan Tuong trees and source-based historical CRS summary
+2026-10-27  Route greetings through AI proxy and reveal chat replies progressively
+2026-10-27  Simplify farmer-facing language in results, liming and assistants
+2026-10-27  Group field source history into four readings per tree
+2026-10-27  Hide model-training samples from garden UI and assistant context
+2026-10-27  feat: gan 8 mau A Phi Yen va 8 mau B Tuan Tuong theo xac nhan
+2026-10-27  fix: khong cat the Hom nay khi vuon co nhan nghien cuu
+2026-10-27  fix: mo truc tiep sa cau voi vuon va luu lich su cap nhat
+2026-10-27  fix: luong nong dan, CRS trung binh va chat AI de hieu
+2026-10-27  feat: luu voi chung vuon theo kg moi goc va vong bon
+2026-10-27  Chot ban demo KHKT 27/10: CRS v3 (cd-ph-power-v3-20261026), du lieu Phi Yen, trang Hom nay, safe-area
+2026-10-22  feat: hand off latest CDGuard app for mobile development
+2026-10-20  chore: checkpoint garden monitoring before unified CRS upgrade
+2026-10-19  WIP trước khi thêm chức năng mới
+2026-09-26  fix: align CRS formula and four risk levels
+2026-09-26  fix: avoid reuploading completed measurement
+2026-09-26  feat: reject uncorrelated tree measurements
+2026-09-22  feat: add offline field demo toolkit
+2026-09-22  feat: add Firebase schema v2 measurement flow
+2026-09-22  feat: secure Firebase data access
+2026-09-14  fix: tailor soil improvement chatbot replies
+2026-09-14  chore: name demo app release v1.0.0
+2026-09-14  feat: ground assistant in soil rule analysis
+2026-09-13  feat: present unified CDGuard assistant replies
+2026-09-13  feat: analyze filtered readings with Gemini
+2026-09-13  fix: retain tree id in trend history
+2026-09-13  fix: seed demo timeline when opening history
+2026-09-13  feat: seed hourly demo history for all trees
+2026-09-13  fix: verify demo measurement is stored by tree
+2026-09-13  fix: relink demo history to legacy tree ids
+2026-09-13  fix: seed history for every demo tree
+2026-09-13  feat: filter history chart by tree
+2026-09-13  feat: add hourly trend chart filters
+2026-09-13  feat: simulate ESP01 reply in demo
+2026-09-13  fix: separate ESP01 and demo measurement flows
+2026-09-13  fix: simulate main tree measurement in demo
+2026-09-13  feat: add delayed demo readings by tree
+2026-09-13  docs: merge public CDGuard-Demo overview
+2026-09-13  feat: publish CDGuard demo, data, realtime and chat source
+2026-09-13  docs: add judge demo, data view and development roadmap
+2026-09-13  Initial commit
+2026-09-06  docs: correct team class information
+2026-09-06  docs: add Solve for Tomorrow team profile
+2026-09-06  docs: add project authors
+2026-09-06  docs: refresh project overview and changelog
+2026-09-06  feat: add Android app, garden data, and CaGuard branding
+2026-09-05  feat: improve authentication flow and data storage
+2026-09-04  feat: initialize CDGuard project structure
+2026-09-04  Initial commit
