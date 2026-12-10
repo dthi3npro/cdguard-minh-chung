@@ -1,0 +1,15 @@
+[
+ {"title":"Cách sử dụng sản phẩm","text":"Chọn hoặc tạo vườn; thêm cây; chọn cây và góc quanh tán; đo đất hoặc nhập pH bằng cách khác; kiểm tra rồi lưu; xem CRS, chăm sóc và lịch sử; hỏi trợ lý khi cần.","source":"Hướng dẫn CDGuard"},
+ {"title":"Tạo vườn","text":"Mở danh sách vườn, chọn Tạo vườn và điền thông tin được yêu cầu.","source":"Màn tạo vườn"},
+ {"title":"Thêm cây","text":"Mở mục Vườn, chọn vị trí cây trên sơ đồ hoặc danh sách và nhập thông tin cây.","source":"Hướng dẫn app"},
+ {"title":"Đo đất và lưu","text":"Chọn cây và góc; bắt đầu phiên; đo bằng thiết bị; lấy số đo, kiểm tra rồi lưu. Có thể nhập pH bằng cách khác và ghi cách đo.","source":"Hướng dẫn đo đất"},
+ {"title":"Xem CRS","text":"Chọn ô CRS trên Hôm nay hoặc mở quản lý CRS để xem kết quả theo vườn hoặc cây.","source":"Hướng dẫn app"},
+ {"title":"CRS và giới hạn","text":"CRS và Cd linh động là kết quả dự đoán theo mô hình từ pH, không phải xét nghiệm hay số Cd đo trực tiếp. Mô hình khớp trên tám nhóm thí nghiệm, chưa kiểm định độc lập.","source":"Mô hình CRS v3"},
+ {"title":"Chăm sóc vườn","text":"Mở Chăm sóc vườn để xem pH, EC, độ ẩm, nhiệt độ, N/P/K, biểu đồ và nhật ký. N là đạm hỗ trợ thân lá; P là lân hỗ trợ rễ; K là kali hỗ trợ vận chuyển chất. Số N/P/K từ cảm biến là ước lượng; cần đối chiếu thêm trước khi quyết định bón phân.","source":"Hướng dẫn app"},
+ {"title":"Sa cấu và vôi","text":"Sa cấu và lịch sử vôi dùng chung trong hồ sơ vườn; mở thông tin vườn để xem và cập nhật vôi. Không tự gán sa cấu từ pH hoặc địa chỉ.","source":"Hồ sơ vườn"},
+ {"title":"Lịch sử và biểu đồ","text":"Chọn cây hoặc toàn vườn rồi mở Theo dõi vườn để xem các lần đo và biểu đồ theo chỉ số.","source":"Hướng dẫn app"},
+ {"title":"Hỏi trợ lý","text":"Chọn Trợ lý CRS hoặc Trợ lý chăm sóc vườn; chọn toàn vườn hoặc một cây rồi nhập câu hỏi. Hai phần có lịch sử riêng.","source":"Hướng dẫn app"},
+ {"title":"Số đo mới chưa lưu vào cây","text":"Số đo mới nhận từ Firebase hiện trong Số đo mới nhất. Lưu ngay mở chọn vườn cùng thiết bị, cây và góc; kiểm tra rồi xác nhận. Bỏ số đo chỉ bỏ danh sách chờ local, không xóa Firebase. Để sau giữ bản chờ để mở lại. Không tự gán số đo vào cây.","source":"IncomingReadingNotice · incomingSensorReading"},
+ {"title":"Kết nối WiFi và nhận dữ liệu Firebase","text":"WiFi vào mạng không chứng minh đã gửi số đo. Firmware POST thành công khi HTTP 200 kèm name. App hiển thị trạng thái dựa trên số đo mới đúng thiết bị, không đọc trực tiếp WiFi máy đo. HTTP 401/403 cần kiểm tra xác thực/quyền; không mở toàn bộ Rules công khai.","source":"firebaseService · Header · firmware cdg.ino"},
+ {"title":"N/P/K chưa xuất hiện","text":"App không tự tạo N/P/K. Firmware phải gửi n,p,k trong values. Giá trị thiếu giữ trống; không gán 0. Cập nhật APK không cập nhật firmware ESP32.","source":"nutrientEstimates · IncomingReadingNotice"}
+]

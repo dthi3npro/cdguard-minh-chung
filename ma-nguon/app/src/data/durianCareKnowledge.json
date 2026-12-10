@@ -1,0 +1,654 @@
+[
+  {
+    "id": "durian_care_irrigation",
+    "crops": [
+      "durian"
+    ],
+    "kind": "soil",
+    "careTopic": "water",
+    "stages": [],
+    "title": "Lập kế hoạch tưới từ hiện trạng",
+    "keywords": [
+      "tưới tiêu",
+      "tưới nước",
+      "hôm nay tưới không",
+      "lịch tưới",
+      "thiếu nước",
+      "cây héo",
+      "bao nhiêu nước"
+    ],
+    "summary": "Sầu riêng cần được cấp nước khi khô hạn; tưới nhỏ giọt hoặc phun mưa nhỏ là các lựa chọn quản lý nước.",
+    "actions": [
+      "Kiểm tra đất vùng rễ và tình trạng béc trước khi tưới.",
+      "Ghi lần tưới và phản ứng của cây để điều chỉnh cùng cán bộ kỹ thuật."
+    ],
+    "neededData": [
+      "Cây đang ở giai đoạn nào, đất vùng rễ còn ẩm hay đã khô?",
+      "Gần đây có mưa, đã tưới khi nào và dùng loại béc nào?"
+    ],
+    "sources": [
+      {
+        "title": "Cơ quan Nông nghiệp Penang · Durian, quản lý nước và sâu hại",
+        "url": "https://jpn.penang.gov.my/index.php?Itemid=54&catid=23&id=64:durian-sp-26113&lang=ms&option=com_content&view=article",
+        "kind": "Cơ quan nông nghiệp",
+        "published": null,
+        "pageUpdated": "2026-02-24",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  },
+  {
+    "id": "durian_care_drainage",
+    "crops": [
+      "durian"
+    ],
+    "kind": "soil",
+    "careTopic": "water",
+    "stages": [],
+    "title": "Mưa nhiều, úng và thoát nước",
+    "keywords": [
+      "ngập",
+      "úng",
+      "ẩm cao",
+      "mưa nhiều",
+      "thoát nước",
+      "rễ thối",
+      "nước đọng"
+    ],
+    "summary": "Quản lý ẩm và đường thoát nước là thành phần của quản lý tổng hợp Phytophthora; cảm biến ẩm không tự xác nhận bệnh.",
+    "actions": [
+      "Kiểm tra nước đọng và đường thoát khỏi vùng rễ.",
+      "Không mặc định bổ sung tưới khi vùng rễ đang đọng nước."
+    ],
+    "neededData": [
+      "Nước đọng ở gốc hay toàn liếp, rút được không?",
+      "Cây có héo, đổi màu lá hoặc tổn thương gốc không?"
+    ],
+    "sources": [
+      {
+        "title": "ACIAR · Quản lý tổng hợp Phytophthora trên sầu riêng, Monograph 114",
+        "url": "https://www.aciar.gov.au/sites/default/files/legacy/node/598/mn114-part3.pdf",
+        "kind": "Tổng hợp nghiên cứu",
+        "published": "2004",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  },
+  {
+    "id": "durian_care_salinity",
+    "crops": [
+      "durian"
+    ],
+    "kind": "soil",
+    "careTopic": "water",
+    "stages": [],
+    "title": "Nước tưới trong vùng hạn mặn",
+    "keywords": [
+      "mặn",
+      "ec tăng",
+      "nước tưới",
+      "xâm nhập mặn",
+      "độ mặn",
+      "nước sông",
+      "ec nước"
+    ],
+    "summary": "Cần theo dõi mặn nguồn nước và dự trữ nước ngọt; một số EC đất không chứng minh nguồn nước an toàn.",
+    "actions": [
+      "Kiểm tra nguồn cấp trước khi lấy nước vào vườn.",
+      "Đối chiếu cảnh báo nước của app và hướng dẫn địa phương, không tự quy đổi EC đất sang độ mặn nước."
+    ],
+    "neededData": [
+      "Đã đo nước bằng thiết bị phù hợp chưa, đơn vị và thời điểm nào?",
+      "Có nguồn nước ngọt dự trữ không?"
+    ],
+    "sources": [
+      {
+        "title": "Khuyến nông Quốc gia / mô hình SOFRI · Phòng chống hạn mặn cho sầu riêng",
+        "url": "https://khuyennongvn.gov.vn/khoa-hoc-cong-nghe/khcn-trong-nuoc/phong-chong-han-man-cho-cay-sau-rieng-trong-mua-kho-23220.html",
+        "kind": "Hướng dẫn khuyến nông",
+        "published": "2024-01-03",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  },
+  {
+    "id": "durian_care_drought",
+    "crops": [
+      "durian"
+    ],
+    "kind": "general",
+    "careTopic": "water",
+    "stages": [],
+    "title": "Chuẩn bị và hồi phục sau hạn mặn",
+    "keywords": [
+      "hạn",
+      "khô hạn",
+      "khô nứt",
+      "thiếu nước",
+      "phục hồi sau mặn",
+      "cháy lá sau mặn"
+    ],
+    "summary": "Che phủ giữ ẩm, nguồn nước dự trữ và tình trạng bộ rễ cần được xem xét khi vườn chịu hạn mặn.",
+    "actions": [
+      "Kiểm tra nguồn nước trước khi lập kế hoạch phục hồi.",
+      "Không tự tăng phân hoặc xử lý ra hoa khi nước không bảo đảm."
+    ],
+    "neededData": [
+      "Nguồn nước đã được kiểm tra lại chưa?",
+      "Cây có triệu chứng từ khi nào, đã làm gì?"
+    ],
+    "sources": [
+      {
+        "title": "Khuyến nông Quốc gia / mô hình SOFRI · Phòng chống hạn mặn cho sầu riêng",
+        "url": "https://khuyennongvn.gov.vn/khoa-hoc-cong-nghe/khcn-trong-nuoc/phong-chong-han-man-cho-cay-sau-rieng-trong-mua-kho-23220.html",
+        "kind": "Hướng dẫn khuyến nông",
+        "published": "2024-01-03",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  },
+  {
+    "id": "durian_care_flowering",
+    "crops": [
+      "durian"
+    ],
+    "kind": "general",
+    "careTopic": "stage",
+    "stages": [
+      "xiet_nuoc",
+      "ra_hoa"
+    ],
+    "title": "Nước ở giai đoạn ra hoa",
+    "keywords": [
+      "ra hoa",
+      "xiết nước",
+      "siết nước",
+      "cắt nước",
+      "nụ hoa",
+      "sốc nước",
+      "tạo mầm"
+    ],
+    "summary": "Quản lý nước khi ra hoa phụ thuộc trạng thái cây, nụ và quy trình vùng trồng; thay đổi nước cần được kiểm soát.",
+    "actions": [
+      "Xác nhận giai đoạn và sức cây trước khi đổi chế độ nước.",
+      "Không tự áp lịch xiết nước từ một số đo ẩm; nhờ kỹ thuật theo dõi tại vườn."
+    ],
+    "neededData": [
+      "Đang tạo mầm, có nụ hay đã nở hoa?",
+      "Ai đang hướng dẫn quy trình và nguồn nước có bảo đảm không?"
+    ],
+    "sources": [
+      {
+        "title": "Khuyến nông Quốc gia · Kỹ thuật ra hoa trái vụ ở Nam Bộ",
+        "url": "https://khuyennongvn.gov.vn/khoa-hoc-cong-nghe/khcn-trong-nuoc/quy-trinh-ky-thuat-xu-ly-ra-hoa-trai-vu-cho-cay-sau-rieng-cho-cac-tinh-nam-bo-29412.html",
+        "kind": "Quy trình kỹ thuật",
+        "published": "2024-03-22",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  },
+  {
+    "id": "durian_care_fruit_water",
+    "crops": [
+      "durian"
+    ],
+    "kind": "general",
+    "careTopic": "stage",
+    "stages": [
+      "nuoi_trai"
+    ],
+    "title": "Giữ ổn định nước khi nuôi trái",
+    "keywords": [
+      "nuôi trái",
+      "nuôi quả",
+      "rụng trái",
+      "rụng quả",
+      "ẩm thay đổi",
+      "sượng",
+      "nước nuôi trái"
+    ],
+    "summary": "Tưới quá đẫm hoặc thiếu nước đều bất lợi; thay đổi ẩm đột ngột có thể liên quan rụng trái.",
+    "actions": [
+      "Đối chiếu mưa và lịch tưới gần đây.",
+      "Kiểm tra thoát nước trước khi thay đổi tưới."
+    ],
+    "neededData": [
+      "Trái đang ở giai đoạn nào, gần đây có đọt mới không?",
+      "Lá hoặc trái có tổn thương, nước trong liếp có thay đổi không?"
+    ],
+    "sources": [
+      {
+        "title": "Khuyến nông Đà Nẵng · Kỹ thuật trồng và chăm sóc sầu riêng",
+        "url": "https://khuyennong.danang.gov.vn/chi-tiet-tin/group/3/nid/1520/ky-thuat-trong-va-cham-soc-cay-sau-rieng-phan-1",
+        "kind": "Hướng dẫn khuyến nông",
+        "published": "2019",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  },
+  {
+    "id": "durian_care_postharvest",
+    "crops": [
+      "durian"
+    ],
+    "kind": "general",
+    "careTopic": "stage",
+    "stages": [
+      "sau_thu_hoach",
+      "ra_dot"
+    ],
+    "title": "Phục hồi sau thu hoạch và bảo vệ đọt",
+    "keywords": [
+      "sau thu hoạch",
+      "phục hồi",
+      "ra đọt",
+      "cơi đọt",
+      "tỉa cành",
+      "cắt tỉa"
+    ],
+    "summary": "Sau thu hoạch cần rà soát cành yếu, sâu bệnh và bộ lá trước khi chuẩn bị vụ tiếp theo.",
+    "actions": [
+      "Ghi tình trạng tán, cành và đọt non.",
+      "Đối chiếu kế hoạch dinh dưỡng theo giai đoạn, không tự chốt lượng phân."
+    ],
+    "neededData": [
+      "Đã thu hoạch xong và cây đang ra đọt chưa?",
+      "Cành hoặc lá nào có dấu hiệu bất thường?"
+    ],
+    "sources": [
+      {
+        "title": "Khuyến nông Quốc gia · Kỹ thuật ra hoa trái vụ ở Nam Bộ",
+        "url": "https://khuyennongvn.gov.vn/khoa-hoc-cong-nghe/khcn-trong-nuoc/quy-trinh-ky-thuat-xu-ly-ra-hoa-trai-vu-cho-cay-sau-rieng-cho-cac-tinh-nam-bo-29412.html",
+        "kind": "Quy trình kỹ thuật",
+        "published": "2024-03-22",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  },
+  {
+    "id": "durian_care_nutrition",
+    "crops": [
+      "durian"
+    ],
+    "kind": "general",
+    "careTopic": "stage",
+    "stages": [],
+    "title": "Dinh dưỡng theo giai đoạn",
+    "keywords": [
+      "bón phân",
+      "npk",
+      "đạm",
+      "lân",
+      "kali",
+      "dinh dưỡng",
+      "phân hữu cơ",
+      "thiếu phân"
+    ],
+    "summary": "Quy trình chăm sóc phân biệt giai đoạn, tuổi và điều kiện cây; N/P/K cảm biến chỉ là thông tin tham khảo.",
+    "actions": [
+      "Xem nhật ký loại phân đã dùng và giai đoạn thực tế.",
+      "Chưa có bảng lượng được duyệt thì hỏi cán bộ, không suy liều từ EC hay N/P/K."
+    ],
+    "neededData": [
+      "Cây đang ở giai đoạn nào và gần nhất đã bón gì?",
+      "Có kết quả phân tích đất/lá hoặc hướng dẫn được duyệt không?"
+    ],
+    "sources": [
+      {
+        "title": "Khuyến nông Quốc gia · Kỹ thuật ra hoa trái vụ ở Nam Bộ",
+        "url": "https://khuyennongvn.gov.vn/khoa-hoc-cong-nghe/khcn-trong-nuoc/quy-trinh-ky-thuat-xu-ly-ra-hoa-trai-vu-cho-cay-sau-rieng-cho-cac-tinh-nam-bo-29412.html",
+        "kind": "Quy trình kỹ thuật",
+        "published": "2024-03-22",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  },
+  {
+    "id": "durian_care_canker",
+    "crops": [
+      "durian"
+    ],
+    "kind": "disease",
+    "careTopic": "disease",
+    "stages": [],
+    "title": "Xì mủ, chảy nhựa và vết thâm ở thân",
+    "keywords": [
+      "xì mủ",
+      "chảy nhựa",
+      "chảy gôm",
+      "nứt thân",
+      "thâm gốc",
+      "phytophthora"
+    ],
+    "summary": "Vết thâm và nhựa ở gốc, thân hoặc cành có thể gặp trong nhóm bệnh Phytophthora; cần xác nhận tác nhân.",
+    "actions": [
+      "Đánh dấu và chụp rõ vết tổn thương cùng toàn cây.",
+      "Theo dõi hướng lan, nhờ cán bộ BVTV kiểm tra nếu cây suy nhanh."
+    ],
+    "neededData": [
+      "Vết ở vị trí nào, đang lan hay đã khô?",
+      "Có ảnh thân, gốc và tình trạng lá không?"
+    ],
+    "sources": [
+      {
+        "title": "International Tropical Fruits Network · Bệnh Phytophthora trên sầu riêng",
+        "url": "https://www.itfnet.org/v1/2018/12/management-of-phytophtora-in-durian/",
+        "kind": "Bài kỹ thuật",
+        "published": "2018-12-13",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  },
+  {
+    "id": "durian_care_root_triage",
+    "crops": [
+      "durian"
+    ],
+    "kind": "disease",
+    "careTopic": "disease",
+    "stages": [],
+    "title": "Vàng lá, héo và nghi tổn thương rễ",
+    "keywords": [
+      "vàng lá",
+      "héo nhanh",
+      "rễ đen",
+      "thối rễ",
+      "rụng lá",
+      "suy cây",
+      "rễ tơ"
+    ],
+    "summary": "Cần phân biệt vấn đề vùng rễ, nước và bệnh; không kết luận tác nhân từ một ảnh lá hoặc số đo đất.",
+    "actions": [
+      "Quan sát thoát nước và gốc, tránh làm tổn thương thêm rễ.",
+      "Cây héo nhanh hoặc tổn thương lan cần cán bộ BVTV kiểm tra sớm."
+    ],
+    "neededData": [
+      "Héo cả cây hay một phía, bắt đầu khi nào?",
+      "Có nước đọng hoặc tổn thương thân/rễ nhìn thấy không?"
+    ],
+    "sources": [
+      {
+        "title": "ACIAR · Quản lý tổng hợp Phytophthora trên sầu riêng, Monograph 114",
+        "url": "https://www.aciar.gov.au/sites/default/files/legacy/node/598/mn114-part3.pdf",
+        "kind": "Tổng hợp nghiên cứu",
+        "published": "2004",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  },
+  {
+    "id": "durian_care_fruit_disease",
+    "crops": [
+      "durian"
+    ],
+    "kind": "disease",
+    "careTopic": "disease",
+    "stages": [
+      "nuoi_trai",
+      "truoc_thu_hoach"
+    ],
+    "title": "Trái thối và vệ sinh vườn",
+    "keywords": [
+      "thối trái",
+      "thối quả",
+      "quả nâu",
+      "trái thâm",
+      "mốc trái",
+      "quả rụng"
+    ],
+    "summary": "Vệ sinh vườn và thu gom trái nhiễm là thành phần quản lý tổng hợp bệnh; cần xác định nguyên nhân thối.",
+    "actions": [
+      "Đánh dấu trái có triệu chứng, tránh phát tán vật liệu bệnh.",
+      "Chụp vết tổn thương và liên hệ cán bộ khi lan nhanh."
+    ],
+    "neededData": [
+      "Vết bắt đầu ở đâu, trước hay sau thu hoạch?",
+      "Các cây gần đó có triệu chứng tương tự không?"
+    ],
+    "sources": [
+      {
+        "title": "ACIAR · Quản lý tổng hợp Phytophthora trên sầu riêng, Monograph 114",
+        "url": "https://www.aciar.gov.au/sites/default/files/legacy/node/598/mn114-part3.pdf",
+        "kind": "Tổng hợp nghiên cứu",
+        "published": "2004",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  },
+  {
+    "id": "durian_care_mites",
+    "crops": [
+      "durian"
+    ],
+    "kind": "disease",
+    "careTopic": "disease",
+    "stages": [],
+    "title": "Nhện và vết chích trên lá",
+    "keywords": [
+      "nhện đỏ",
+      "nhện",
+      "chấm trắng",
+      "lá bạc",
+      "mặt dưới lá",
+      "mùa khô"
+    ],
+    "summary": "Nhện gây hại có thể tập trung ở mặt dưới lá; vết chích có thể làm mất màu và nặng hơn khi khô.",
+    "actions": [
+      "Quan sát mặt dưới lá bằng kính hoặc ảnh rõ.",
+      "Ghi mức lan và nhờ xác nhận trước khi chọn biện pháp xử lý."
+    ],
+    "neededData": [
+      "Có thấy con nhỏ di chuyển hoặc ảnh cận mặt dưới lá không?",
+      "Lá non hay lá bánh tẻ bị nhiều hơn?"
+    ],
+    "sources": [
+      {
+        "title": "Khuyến nông Quốc gia / Lâm Đồng · Rụng quả non và dịch hại sầu riêng",
+        "url": "https://khuyennongvn.gov.vn/khoa-hoc-cong-nghe/khcn-trong-nuoc/hien-tuong-rung-qua-non-o-sau-rieng--nguyen-nhan-va-bien-phap-khac-phuc-18851.html",
+        "kind": "Hướng dẫn khuyến nông",
+        "published": "2019-06-27",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  },
+  {
+    "id": "durian_care_sucking",
+    "crops": [
+      "durian"
+    ],
+    "kind": "disease",
+    "careTopic": "disease",
+    "stages": [],
+    "title": "Rệp sáp, côn trùng chích hút và bồ hóng",
+    "keywords": [
+      "rệp sáp",
+      "rầy",
+      "bọ trĩ",
+      "bồ hóng",
+      "muội đen",
+      "côn trùng",
+      "lá non"
+    ],
+    "summary": "Côn trùng chích hút có thể đi kèm lớp đen trên lá; cần quan sát đối tượng và bộ phận bị hại.",
+    "actions": [
+      "Chụp rõ côn trùng và mặt lá/chồi bị hại.",
+      "Ghi phạm vi cây bị ảnh hưởng trước khi hỏi cán bộ BVTV."
+    ],
+    "neededData": [
+      "Có lớp sáp, côn trùng hay dịch dính trên lá không?",
+      "Triệu chứng ở lá non, hoa hay trái?"
+    ],
+    "sources": [
+      {
+        "title": "Cơ quan Nông nghiệp Penang · Durian, quản lý nước và sâu hại",
+        "url": "https://jpn.penang.gov.my/index.php?Itemid=54&catid=23&id=64:durian-sp-26113&lang=ms&option=com_content&view=article",
+        "kind": "Cơ quan nông nghiệp",
+        "published": null,
+        "pageUpdated": "2026-02-24",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  },
+  {
+    "id": "durian_care_borer",
+    "crops": [
+      "durian"
+    ],
+    "kind": "disease",
+    "careTopic": "disease",
+    "stages": [],
+    "title": "Lỗ đục, mùn và nghi sâu đục",
+    "keywords": [
+      "sâu đục thân",
+      "mọt",
+      "lỗ thân",
+      "mùn gỗ",
+      "sâu đục trái",
+      "lỗ quả",
+      "phân sâu"
+    ],
+    "summary": "Lỗ và vật liệu đùn ở thân hoặc trái là dấu hiệu cần kiểm tra sâu/mọt; không chốt loài chỉ từ mô tả.",
+    "actions": [
+      "Chụp lỗ và vật liệu đùn, đánh dấu cây.",
+      "Nhờ cán bộ xác nhận; không tự khoét hoặc tiêm hóa chất vào thân."
+    ],
+    "neededData": [
+      "Lỗ ở thân, cành hay trái, còn thấy vật liệu mới không?",
+      "Cây có héo hoặc cành chết không?"
+    ],
+    "sources": [
+      {
+        "title": "Cơ quan Nông nghiệp Penang · Durian, quản lý nước và sâu hại",
+        "url": "https://jpn.penang.gov.my/index.php?Itemid=54&catid=23&id=64:durian-sp-26113&lang=ms&option=com_content&view=article",
+        "kind": "Cơ quan nông nghiệp",
+        "published": null,
+        "pageUpdated": "2026-02-24",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  },
+  {
+    "id": "durian_care_integrated",
+    "crops": [
+      "durian"
+    ],
+    "kind": "general",
+    "careTopic": "disease",
+    "stages": [],
+    "title": "Quản lý tổng hợp, không dựa một biện pháp",
+    "keywords": [
+      "phòng bệnh",
+      "quản lý bệnh",
+      "ipm",
+      "iphm",
+      "phytophthora",
+      "vệ sinh",
+      "nguồn giống"
+    ],
+    "summary": "Nghiên cứu quản lý Phytophthora xem xét giống sạch, vệ sinh và sức khỏe đất trong một chương trình tổng hợp.",
+    "actions": [
+      "Ghi nhận cây bệnh và biện pháp đã làm để theo dõi.",
+      "Không coi một sản phẩm hoặc ảnh nhận dạng là bằng chứng xử lý thành công."
+    ],
+    "neededData": [
+      "Vườn đã áp dụng các việc nào và kết quả quan sát ra sao?",
+      "Có người chuyên môn xác nhận tác nhân chưa?"
+    ],
+    "sources": [
+      {
+        "title": "ACIAR / University of Sydney · Báo cáo nghiên cứu quản lý bệnh sầu riêng và mít",
+        "url": "https://www.aciar.gov.au/sites/default/files/2022-11/HORT-2007-067-Final-Report-C2.pdf",
+        "kind": "Báo cáo nghiên cứu",
+        "published": "2022",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  },
+  {
+    "id": "durian_care_weather",
+    "crops": [
+      "durian"
+    ],
+    "kind": "general",
+    "careTopic": "water",
+    "stages": [],
+    "title": "Chuẩn bị vườn khi thời tiết thay đổi",
+    "keywords": [
+      "mưa lớn",
+      "nắng nóng",
+      "thời tiết",
+      "dự báo",
+      "mùa mưa",
+      "mùa khô",
+      "bơm",
+      "van tưới",
+      "kế hoạch"
+    ],
+    "summary": "Tưới tiết kiệm, dự trữ nước và theo dõi dịch hại là các phần của thích ứng khí hậu cho sầu riêng.",
+    "actions": [
+      "Xem dự báo địa phương và kiểm tra nguồn nước.",
+      "Ghi kế hoạch trong nhật ký; trợ lý chưa điều khiển bơm hoặc van tưới."
+    ],
+    "neededData": [
+      "Bạn có dự báo mới và tình trạng nước tại vườn không?",
+      "Gần đây có mưa lớn, nắng kéo dài hoặc dịch hại mới không?"
+    ],
+    "sources": [
+      {
+        "title": "Khuyến nông Quốc gia · Canh tác sầu riêng thích ứng khí hậu",
+        "url": "https://khuyennongvn.gov.vn/su-kien-khuyen-nong/toa-dam-canh-tac-sau-rieng-thich-ung-voi-bien-doi-khi-hau-va-dap-ung-theo-tieu-chuan-cua-thi-truong-nhap-khau-32382.html",
+        "kind": "Thông tin khuyến nông",
+        "published": "2026-08-21",
+        "reviewedAt": "2026-10-21"
+      }
+    ],
+    "updatedAt": "2026-10-21",
+    "origin": "source_adapted_summary",
+    "expertFieldValidated": false
+  }
+]

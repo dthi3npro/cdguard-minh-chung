@@ -1,0 +1,767 @@
+{
+  "kbVersion": "cdguard-kb-protocols-20261113-v1",
+  "updatedAt": "2026-11-13",
+  "crsReference": {
+    "activeModelVersion": "cd-ph-power-v3-20261026",
+    "calibrationDomainPh": [
+      4.445,
+      7.565
+    ],
+    "bands": {
+      "low": "<25",
+      "medium": "25-<50",
+      "high": "50-<75",
+      "very_high": "75-100",
+      "outside": "<0 or >100"
+    },
+    "legacyVersion": "rule-2",
+    "plannedLinearProposal": "CRS = 25*(7-pH*) + 50*delta_S (not active in CDGuard-source)"
+  },
+  "protocols": [
+    {
+      "protocolId": "PROT-VERIFY-01",
+      "version": "1.0.0",
+      "title": "Xác minh số đo lỗi, chạm biên hoặc ngoài miền hiệu chỉnh",
+      "category": "Kiểm tra chất lượng số đo",
+      "evidenceLevel": "C",
+      "sources": [
+        {
+          "sourceId": "SRC-21",
+          "claimScope": "Ngưỡng lọc chất lượng 2 tầng và miền hiệu chỉnh pH 4,445–7,565 của mô hình cd-ph-power-v3"
+        },
+        {
+          "sourceId": "SRC-01",
+          "claimScope": "Kiểm soát an toàn trong lúc chờ xác minh (thoát nước, nguồn phân lân)"
+        }
+      ],
+      "applicableConditions": [
+        "Số đo có cờ PH_NGOAI_DAI (pH <= 3,05 hoặc >= 8,95 trong F2, hoặc <= 3,2 / >= 8,5 trong crsCalculator), CHUA_CAM_DAT (ẩm < 5%), EC_0 (EC = 0), LAP_Y_HET, NHIET_LA (< 10 hoặc > 50°C)",
+        "Hoặc pH ngoài miền hiệu chỉnh 4,445–7,565 (status = 'outside')"
+      ],
+      "contraindications": [
+        "Không tính hoặc suy diễn mức CRS/Cd từ số đo bị gắn cờ chất lượng",
+        "Không tự kết luận đất kiềm từ pH = 9,0 do chưa ổn định đầu dò",
+        "Không chỉ trả lời 'đo lại' mà bỏ qua các việc kiểm tra hiện trường an toàn"
+      ],
+      "requiredInputs": [
+        "treeId",
+        "corner",
+        "deviceId",
+        "depthCm",
+        "rawFlags"
+      ],
+      "steps": [
+        "Không dùng điểm CRS từ bản ghi lỗi để kê vôi hoặc kết luận đất an toàn/nguy hiểm.",
+        "Lau sạch 4 kim đầu dò, làm ẩm nhẹ nếu đất quá khô (ghi chú nếu đã làm ẩm), cắm đủ độ sâu và giữ ổn định trước khi chốt số đo tại đúng góc.",
+        "Trong lúc xác minh: kiểm tra đường thoát nước quanh gốc và ghi nhận bao bì phân lân, nguồn nước tưới đang dùng."
+      ],
+      "completionCriteria": [
+        "Có bản đo mới không dính cờ chất lượng tại cùng góc và độ sâu",
+        "Đã ghi lại điều kiện lúc đo"
+      ],
+      "followUp": {
+        "followUpType": "verification_recheck",
+        "triggerEvent": "Ngay sau khi phát hiện bản ghi bị gắn cờ chất lượng hoặc nghi sai lệch tiếp xúc đầu dò",
+        "earliestDays": 0,
+        "latestDays": 1,
+        "timingStatus": "condition_driven",
+        "requiredConditions": [
+          "Đầu dò sạch, đất đủ tiếp xúc, giữ nguyên góc và độ sâu"
+        ],
+        "measurements": [
+          "pH",
+          "EC (dS/m)",
+          "độ ẩm (%)",
+          "nhiệt độ (°C)"
+        ],
+        "delayConditions": [
+          "Đất vừa mới tưới đẫm hoặc mưa xối làm nhiễu bề mặt trong vài giờ đầu nếu cần đo đối chứng nền"
+        ],
+        "decisionRules": {
+          "continueWhen": "Số đo mới hợp lệ và nằm trong miền hiệu chỉnh -> chuyển sang quy trình xử lý tương ứng",
+          "adjustWhen": "pH tiếp tục chạm biên 3,0/9,0 dù đã lau kim -> kiểm tra dây/cáp nguồn 12 V hoặc đối chiếu bằng bút đo/phương pháp khác",
+          "escalateToLabWhen": "pH thực đo xác nhận < 4,445 hoặc > 7,565 -> gửi mẫu đất đến phòng thử nghiệm, không ngoại suy CRS"
+        },
+        "sourceIds": [
+          "SRC-21",
+          "SRC-01"
+        ]
+      }
+    },
+    {
+      "protocolId": "PROT-DRAIN-01",
+      "version": "1.0.0",
+      "title": "Ưu tiên thoát nước khẩn khi gốc đọng nước hoặc có nguy cơ úng rễ",
+      "category": "Quản lý nước & thoát nước",
+      "evidenceLevel": "C",
+      "sources": [
+        {
+          "sourceId": "SRC-11",
+          "claimScope": "Khuyến cáo khơi rãnh thoát nước ngay, rễ tơ tổn thương sau 12–24 giờ ngập, xới phá váng nông 1–3 cm khi ráo, theo dõi thối rễ 2–3 tháng"
+        },
+        {
+          "sourceId": "SRC-09",
+          "claimScope": "Thận trọng không hạ mực nước quá sâu đột ngột trên đất phèn để tránh oxy hóa pyrit"
+        },
+        {
+          "sourceId": "SRC-01",
+          "claimScope": "Yêu cầu thoát nước tốt, không để ngập úng cho sầu riêng"
+        }
+      ],
+      "applicableConditions": [
+        "Nhật ký ghi nhận ngập/đọng nước quanh gốc hoặc vùng trũng (siteContext = C_LOW_SPOT)",
+        "Hoặc cảnh báo F2 UNG_RE kích hoạt (ẩm >= phân vị 95 nền ở >= 2 lần đo cách >= 12 giờ)"
+      ],
+      "contraindications": [
+        "KHÔNG bón phân vô cơ (đặc biệt đạm, lân, KCl) khi rễ đang ngập úng",
+        "KHÔNG phủ rơm/mụn dừa giữ ẩm thêm lên vùng gốc đang đọng nước",
+        "KHÔNG xới sâu làm đứt rễ tơ",
+        "Trên đất phèn: KHÔNG tự ý rút kiệt mực nước mương quá sâu gây oxy hóa tầng pyrit"
+      ],
+      "requiredInputs": [
+        "treeId",
+        "corner",
+        "moisture",
+        "standingWaterFlag",
+        "soilType"
+      ],
+      "steps": [
+        "Khơi thông rãnh thoát nước và rãnh xẻ liếp quanh gốc đang đọng nước ngay.",
+        "Tạm ngưng tưới, ngưng bón phân hóa học và chưa rải vôi đè lên bùn ngập.",
+        "Khi mặt đất ráo và không còn nước đọng: chỉ xới phá váng rất nông 1–3 cm ngoài tán (nếu mặt đất đóng váng), kiểm tra cổ rễ xem có thâm vỏ hay chảy nhựa.",
+        "Trên đất phèn, giữ mực nước mương điều tiết hợp lý theo hướng dẫn kỹ thuật địa phương để tránh tụt pH do oxy hóa pyrit."
+      ],
+      "completionCriteria": [
+        "Nước đọng đã rút khỏi vùng cổ rễ và tán cây",
+        "Đã ghi ngày xử lý thoát nước vào nhật ký"
+      ],
+      "followUp": {
+        "followUpType": "post_intervention",
+        "triggerEvent": "Ngay sau khi khơi thông rãnh thoát nước",
+        "earliestDays": 1,
+        "latestDays": 7,
+        "timingStatus": "sourced_range",
+        "requiredConditions": [
+          "Mặt đất hết nước đọng khi đánh giá ẩm và rễ (sau 3–7 ngày ráo mặt)"
+        ],
+        "measurements": [
+          "Kiểm tra nước đọng/rút nước (12–48 giờ)",
+          "Độ ẩm đất và pH cùng góc sau khi rút nước ổn định (3–7 ngày)",
+          "Quan sát thối rễ/cổ rễ trong 2–3 tháng"
+        ],
+        "delayConditions": [
+          "Vẫn đang ngập sâu hoặc mưa lớn liên tục: ưu tiên tiêu nước, hoãn đánh giá pH/vôi"
+        ],
+        "decisionRules": {
+          "continueWhen": "Đất ráo, ẩm giảm về vùng nền, rễ không có dấu hiệu thâm nhũn -> đánh giá lại nhu cầu cải tạo pH/hữu cơ",
+          "adjustWhen": "Đất ráo nhưng pH tụt nhanh (>= 0,5 đơn vị trên đất phèn) -> giữ ẩm vừa phải, tránh khô kiệt đột ngột và kiểm tra khả năng oxy hóa phèn",
+          "escalateToLabWhen": "Cây có biểu hiện thối rễ/chảy nhựa hoặc cây mang trái ở vùng đất phèn chua kéo dài -> nhờ cán bộ BVTV kiểm tra bệnh rễ và cân nhắc lấy mẫu xét nghiệm đất"
+        },
+        "sourceIds": [
+          "SRC-11",
+          "SRC-09"
+        ]
+      }
+    },
+    {
+      "protocolId": "PROT-SALINITY-01",
+      "version": "1.0.0",
+      "title": "Kiểm tra và thay đổi nguồn nước tưới khi nghi nhiễm mặn hoặc EC tăng",
+      "category": "Quản lý nước & nguy cơ mặn",
+      "evidenceLevel": "C",
+      "sources": [
+        {
+          "sourceId": "SRC-10",
+          "claimScope": "Ngưỡng nước tưới thận trọng < 0,5‰ và ngưỡng chịu mặn sầu riêng < 1,0‰ (SOFRI)"
+        },
+        {
+          "sourceId": "SRC-22",
+          "claimScope": "Quy đổi gần đúng EC nước (µS/cm) sang độ mặn và phân biệt EC đầu dò đất với ECe"
+        },
+        {
+          "sourceId": "SRC-15",
+          "claimScope": "Độ mặn và ion Cl⁻ làm tăng tính linh động của Cd trong đất"
+        }
+      ],
+      "applicableConditions": [
+        "EC đất tăng rõ so với lần đo trước cùng cây/góc/thiết bị hoặc lệch cao khỏi nền vườn",
+        "Vườn ở vùng có nguy cơ xâm nhập mặn (mùa khô tháng 1–5, gần sông/mương thông triều) hoặc có cảnh báo NGHI_NHIEM_MAN / NUOC_TUOI_MAN"
+      ],
+      "contraindications": [
+        "KHÔNG dùng ngưỡng nước tưới (780 / 1.560 µS/cm) để kết luận trực tiếp EC khối của đầu dò đất là mặn nếu chưa đo nước tưới hoặc ECe",
+        "KHÔNG tự xả rửa mặn ào ạt bằng nguồn nước chưa đo độ mặn",
+        "KHÔNG dùng phân chứa clo (như KCl) khi đất đang chua và có nguy cơ mặn/EC cao"
+      ],
+      "requiredInputs": [
+        "treeId",
+        "corner",
+        "ec",
+        "waterSource",
+        "fertilizerJournal"
+      ],
+      "steps": [
+        "Đối chiếu nhật ký bón phân trong 7–10 ngày gần nhất để phân biệt EC tăng do vừa bón phân với nghi nhiễm mặn.",
+        "Lấy mẫu nước ở mương/nguồn tưới vào xô sạch, đo bằng máy đo mặn chuẩn hoặc chế độ Đo nước tưới (ghi rõ đây là quy đổi gần đúng).",
+        "Nếu nước >= 0,5‰ (khoảng >= 780 µS/cm): ngưng dùng tưới cho sầu riêng; chuyển sang nguồn nước ngọt trữ sẵn hoặc đóng cống ngăn triều mặn.",
+        "Kiểm tra lại EC đất sau khi đổi nước ngọt hoặc sau khi phân hòa tan."
+      ],
+      "completionCriteria": [
+        "Đã đo và xác nhận độ mặn/EC của nguồn nước tưới",
+        "Đã đóng nguồn nước vượt ngưỡng nếu phát hiện mặn"
+      ],
+      "followUp": {
+        "followUpType": "post_intervention",
+        "triggerEvent": "Sau khi đo nước tưới và/hoặc chuyển sang nguồn nước đạt chuẩn (< 0,5‰), hoặc sau bón phân 7–10 ngày",
+        "earliestDays": null,
+        "latestDays": null,
+        "timingStatus": "awaiting_field_validation_user_or_officer_confirmed",
+        "requiredConditions": [
+          "Đo nước tưới ngay trong ngày phát hiện nghi ngờ; kiểm tra lại EC đất sau bón phân 7–10 ngày (chính sách app) hoặc sau đổi nước tưới theo chu kỳ tưới của vườn (thời gian phục hồi Cd/EC đất chưa có ngưỡng ngày chuẩn hóa cho sầu riêng ĐBSCL -> null)"
+        ],
+        "measurements": [
+          "EC/độ mặn nước tưới (‰ hoặc µS/cm)",
+          "EC đất (dS/m) và độ ẩm (%) cùng góc/độ sâu"
+        ],
+        "delayConditions": [
+          "Vừa mới tưới đẫm hoặc vừa bón phân hòa tan trong 24–72 giờ khiến EC chưa ổn định"
+        ],
+        "decisionRules": {
+          "continueWhen": "Nước tưới < 0,5‰ và EC đất giảm dần về nền vườn",
+          "adjustWhen": "EC đất vẫn cao kéo dài > 10 ngày không rõ nguyên nhân dù nước ngọt -> kiểm tra tích tụ muối/lượng phân bón hoặc gửi mẫu làm ECe chuẩn",
+          "escalateToLabWhen": "Nước tưới từng vượt 1,0‰ kèm đất chua pH < 5,5 -> áp dụng quy trình phục hồi hạn mặn của SOFRI (QĐ 410) và xét nghiệm Cd đất/quả nếu cây đang mang trái"
+        },
+        "sourceIds": [
+          "SRC-10",
+          "SRC-22",
+          "SRC-15"
+        ]
+      }
+    },
+    {
+      "protocolId": "PROT-LIME-NEW-01",
+      "version": "1.0.0",
+      "title": "Cải tạo đất chua khi vườn chưa bón vôi (lập kế hoạch theo đất & vật liệu)",
+      "category": "Quản lý độ chua & sử dụng vôi",
+      "evidenceLevel": "C",
+      "sources": [
+        {
+          "sourceId": "SRC-01",
+          "claimScope": "Mục tiêu pH 5,5–6,5 cho sầu riêng"
+        },
+        {
+          "sourceId": "SRC-02",
+          "claimScope": "Khung tham khảo vôi VietGAP (0,5–1 kg KTCB; 2–4 kg CaO kinh doanh; 2–3 kg vôi bột/mô đất phèn)"
+        },
+        {
+          "sourceId": "SRC-12",
+          "claimScope": "Nhu cầu vôi phụ thuộc sức đệm đất và độ kiềm chuẩn độ vật liệu"
+        },
+        {
+          "sourceId": "SRC-13",
+          "claimScope": "Thời gian đáp ứng hoàn toàn của đá vôi nông nghiệp (CaCO3/dolomite) cần nhiều tuần đến 3–6 tháng"
+        }
+      ],
+      "applicableConditions": [
+        "pH < 5,5 (đặc biệt vùng pH 4,445–5,49 hoặc CRS >= 25)",
+        "Hồ sơ vườn ghi nhận status = 'never' (chưa bón vôi)",
+        "Cây không bị ngập úng hiện tại"
+      ],
+      "contraindications": [
+        "KHÔNG bón vôi nếu pH > 6,5",
+        "KHÔNG tự tính/kê kg vôi cố định khi thiếu dữ kiện sức đệm (BC) hoặc mật độ đất đã hiệu chuẩn hoặc kết quả phân tích nhu cầu vôi (hoặc thiếu bán kính tán r1, r2 nếu quy đổi theo diện tích)",
+        "KHÔNG bón vôi đồng thời/trộn chung với phân đạm (Urê, SA, DAP) để tránh mất đạm NH3",
+        "Lưu ý khi chọn CaO/Ca(OH)2: dễ làm tăng pH cục bộ đột ngột (~12,4), gây bỏng rễ nếu rải sát cổ rễ hoặc khi đất khô"
+      ],
+      "requiredInputs": [
+        "pH",
+        "soilTexture",
+        "gardenLimingHistory",
+        "canopyRadiusOrArea",
+        "soilMoistureStatus"
+      ],
+      "steps": [
+        "Giữ số đo pH/CRS hiện tại của góc/cây làm mốc trước khi bón.",
+        "Kiểm tra điều kiện mặt liếp: đảm bảo không đọng nước và đất có độ ẩm vừa phải (tránh rải vôi khi đất nứt nẻ khô kiệt).",
+        "Xác định loại vôi (ưu tiên vôi bột CaCO3 hoặc dolomite nếu xét nghiệm thiếu Mg; giữ rõ CCE trên bao bì) và tham khảo nhu cầu vôi từ mẫu đất/cán bộ kỹ thuật thay vì tự ước lượng liều theo màu CRS.",
+        "Khi đã có lượng được duyệt: rải đều theo vùng hình chiếu tán (chừa vùng cổ rễ r1), không đổ thành đống; tách lịch bón đạm tối thiểu theo khuyến cáo kỹ thuật (không trộn chung).",
+        "Cập nhật ngay loại vôi, khối lượng thực tế (kg), ngày bón và phạm vi (cả vườn hay khu vực) vào Nhật ký vôi của vườn."
+      ],
+      "completionCriteria": [
+        "Đã xác nhận loại/lượng vật liệu với cán bộ hoặc phiếu phân tích",
+        "Đã ghi đầy đủ loại, lượng, ngày và vùng bón vào hồ sơ"
+      ],
+      "followUp": {
+        "followUpType": "post_intervention",
+        "triggerEvent": "Tính từ ngày thực tế hoàn thành đợt bón vôi được ghi trong nhật ký",
+        "earliestDays": null,
+        "latestDays": null,
+        "timingStatus": "sourced_range",
+        "requiredConditions": [
+          "Đất đủ ẩm sau bón để vôi phản ứng (mưa nhẹ hoặc tưới đủ ẩm)",
+          "Không lấy mẫu ngay bề mặt dính hạt vôi chưa tan (tránh sai lệch pH cao giả)",
+          "Đo lại cùng góc, cùng thiết bị/phương pháp và cùng độ sâu"
+        ],
+        "measurements": [
+          "pH đất (ưu tiên đo lại đủ 4 góc nếu đánh giá cả cây)",
+          "EC đất (dS/m)",
+          "Độ ẩm đất (%)"
+        ],
+        "delayConditions": [
+          "Đất quá khô sau bón (chưa có nước hòa tan vôi)",
+          "Vừa bón phân vô cơ hoặc vừa mưa lũ lớn làm ngập gốc"
+        ],
+        "decisionRules": {
+          "continueWhen": "pH tiến vào vùng 5,5–6,5 và cây ổn định -> duy trì theo dõi định kỳ; nhớ rằng pH tăng chưa chứng minh Cd trong trái đã giảm",
+          "adjustWhen": "Sau khoảng theo dõi đủ lâu (theo hướng dẫn khuyến nông quốc tế, CaCO3/dolomite đạt cân bằng đầy đủ sau 90–180 ngày; kiểm tra trung gian trước đó cần ghi rõ vôi đang phản ứng; chính sách app F2 tạm ẩn gợi ý bón thêm trong 35 ngày đầu) mà pH vẫn < 5,5 -> mang số liệu pH trước/sau và lượng đã bón trao đổi với cán bộ kỹ thuật trước khi chia liều bón bổ sung",
+          "escalateToLabWhen": "Cây có CRS ban đầu cao/rất cao (>= 50) hoặc sắp vào vụ nuôi trái cần kiểm định an toàn thực phẩm -> lấy mẫu đất (CaCl2 0,01 M / tổng) và mẫu trái gửi phòng thử nghiệm"
+        },
+        "sourceIds": [
+          "SRC-13",
+          "SRC-12",
+          "SRC-02",
+          "SRC-21"
+        ]
+      }
+    },
+    {
+      "protocolId": "PROT-LIME-APPLIED-01",
+      "version": "1.0.0",
+      "title": "Theo dõi đáp ứng sau khi đã bón vôi (không bón chồng)",
+      "category": "Quản lý độ chua & sử dụng vôi",
+      "evidenceLevel": "C",
+      "sources": [
+        {
+          "sourceId": "SRC-13",
+          "claimScope": "Tránh đánh giá quá sớm sau rải CaCO3/dolomite (2–4 tuần chưa ổn định hoàn toàn; khung đánh giá đầy đủ 3–6 tháng)"
+        },
+        {
+          "sourceId": "SRC-21",
+          "claimScope": "Chính sách F2 app (VOI_DANG_PHAN_UNG 35 ngày) và nguyên tắc đối chiếu trước/sau cùng góc"
+        }
+      ],
+      "applicableConditions": [
+        "Hồ sơ vườn ghi nhận status = 'applied'",
+        "pH hiện tại còn < 5,5 hoặc người dùng hỏi có cần bón thêm vôi không"
+      ],
+      "contraindications": [
+        "KHÔNG gợi ý bón thêm vôi ngay lập tức khi chưa biết ngày bón, lượng đã bón hoặc khi vôi chưa đủ thời gian phản ứng",
+        "KHÔNG tự động coi pH chưa tăng là do thiếu lượng nếu đất sau bón bị khô hạn kéo dài hoặc mới bón chưa lâu"
+      ],
+      "requiredInputs": [
+        "gardenLimingHistory.appliedOn",
+        "gardenLimingHistory.product",
+        "gardenLimingHistory.amount",
+        "pH",
+        "previousComparablePh"
+      ],
+      "steps": [
+        "Kiểm tra ngay thông tin lần bón trong hồ sơ vườn: ngày bón, loại vôi (CCE), lượng thực tế và vùng rải.",
+        "Nếu thiếu ngày hoặc thiếu lượng: ghi bổ sung từ sổ tay/bao bì trước khi quyết định bước tiếp theo.",
+        "Kiểm tra khu vực đã rải xem vôi có bị vón cục/dồn đống hoặc mặt đất có quá khô khiến vôi chưa tan không.",
+        "Đối chiếu hai lần đo trước và sau ngày bón tại cùng góc, cùng thiết bị và cùng độ sâu."
+      ],
+      "completionCriteria": [
+        "Đã xác minh đủ ngày/loại/lượng của lần bón trước",
+        "Đã xác định có đủ hai mốc trước–sau để so sánh hay chưa"
+      ],
+      "followUp": {
+        "followUpType": "post_intervention",
+        "triggerEvent": "Tính từ ngày bón vôi ghi trong hồ sơ vườn (appliedOn)",
+        "earliestDays": null,
+        "latestDays": null,
+        "timingStatus": "sourced_range",
+        "requiredConditions": [
+          "Có ngày bón rõ ràng; đất đã có ẩm độ để vôi hòa tan"
+        ],
+        "measurements": [
+          "pH đất cùng góc/cùng độ sâu/cùng phương pháp",
+          "EC đất",
+          "Độ ẩm đất"
+        ],
+        "delayConditions": [
+          "Thiếu ngày bón trong hồ sơ (trì hoãn quy đổi thời gian, yêu cầu xác minh ngày) hoặc đất khô hạn chưa tưới sau bón"
+        ],
+        "decisionRules": {
+          "continueWhen": "pH đang nhích lên hướng 5,5–6,5 -> tiếp tục theo dõi tới mốc ổn định (theo khuyến nông quốc tế 90–180 ngày cho CaCO3/dolomite; app giữ chặn bón lặp ít nhất 35 ngày), không bón chồng",
+          "adjustWhen": "Đã qua đủ thời gian phản ứng trong điều kiện ẩm tốt mà pH vẫn < 5,5 -> đưa hồ sơ trước–sau cho cán bộ kỹ thuật đánh giá nhu cầu vôi còn lại hoặc chất lượng/CCE vật liệu",
+          "escalateToLabWhen": "pH đã cải thiện về vùng 5,5–6,5 ở cây từng có nguy cơ cao -> lên lịch xét nghiệm Cd đất/quả để xác nhận hiệu quả thực tế"
+        },
+        "sourceIds": [
+          "SRC-13",
+          "SRC-21"
+        ]
+      }
+    },
+    {
+      "protocolId": "PROT-LIME-UNKNOWN-01",
+      "version": "1.0.0",
+      "title": "Xác minh lịch sử vôi trước khi quyết định cải tạo độ chua",
+      "category": "Quản lý độ chua & sử dụng vôi",
+      "evidenceLevel": "C",
+      "sources": [
+        {
+          "sourceId": "SRC-21",
+          "claimScope": "Chính sách CDGuard không tự điền lịch sử vôi thiếu và giữ vôi chung cấp vườn"
+        },
+        {
+          "sourceId": "SRC-01",
+          "claimScope": "Các biện pháp an toàn có thể thực hiện ngay trong lúc chờ thông tin vôi"
+        }
+      ],
+      "applicableConditions": [
+        "pH < 5,5 và hồ sơ vườn có limingHistory.status = 'unknown' (hoặc applied nhưng thiếu loại/lượng/ngày)"
+      ],
+      "contraindications": [
+        "KHÔNG tự giả định vườn 'chưa bón vôi' để cộng thêm một đợt vôi mới",
+        "KHÔNG chỉ dừng ở 'hỏi chuyên gia' mà bỏ qua các bước làm ngay được (thoát nước, rà phân lân, đo nước tưới)"
+      ],
+      "requiredInputs": [
+        "gardenLimingHistory",
+        "pH",
+        "fertilizerJournal",
+        "waterSource"
+      ],
+      "steps": [
+        "Hỏi người trực tiếp chăm vườn hoặc kiểm tra bao bì/sổ ghi chép: vườn đã bón vôi chưa, loại gì, ngày nào, lượng bao nhiêu và rải vùng nào.",
+        "Cập nhật phần xác nhận được vào Hồ sơ vườn → Sa cấu & vôi (mục nào chưa rõ giữ nguyên 'chưa rõ').",
+        "Trong lúc chờ chốt lịch sử vôi, thực hiện ngay các việc an toàn: kiểm tra thoát nước quanh gốc, rà bao bì phân lân/hữu cơ đang dùng và kiểm tra nguồn nước tưới."
+      ],
+      "completionCriteria": [
+        "Đã cập nhật trạng thái vôi ('never' hoặc 'applied' kèm chi tiết nếu có) ở hồ sơ vườn"
+      ],
+      "followUp": {
+        "followUpType": "verification_recheck",
+        "triggerEvent": "Ngay sau khi xác minh xong lịch sử vôi tại vườn",
+        "earliestDays": null,
+        "latestDays": null,
+        "timingStatus": "awaiting_field_validation_user_or_officer_confirmed",
+        "requiredConditions": [
+          "Có xác nhận bằng lời/sổ từ người chăm vườn"
+        ],
+        "measurements": [
+          "Cập nhật hồ sơ vôi vườn; giữ số đo pH hiện tại làm mốc"
+        ],
+        "delayConditions": [
+          "Chưa liên hệ được người quản lý vườn -> giữ nguyên cảnh báo chưa rõ, không bón vôi mới"
+        ],
+        "decisionRules": {
+          "continueWhen": "Xác nhận chưa bón -> chuyển sang PROT-LIME-NEW-01; xác nhận mới bón -> chuyển sang PROT-LIME-APPLIED-01",
+          "adjustWhen": "Không thể xác minh ngày/lượng -> chỉ thực hiện kiểm soát đầu vào, thoát nước và nhờ cán bộ kỹ thuật kiểm tra mẫu đất",
+          "escalateToLabWhen": "pH < 5,0 hoặc CRS >= 50 -> kết hợp gửi mẫu đất đo pH lab và Cd linh động"
+        },
+        "sourceIds": [
+          "SRC-21",
+          "SRC-01"
+        ]
+      }
+    },
+    {
+      "protocolId": "PROT-INPUT-CD-01",
+      "version": "1.0.0",
+      "title": "Kiểm soát nguồn đưa thêm Cd từ phân lân, phân KCl, nước tưới và vật tư",
+      "category": "Kiểm soát nguồn Cd đầu vào",
+      "evidenceLevel": "C",
+      "sources": [
+        {
+          "sourceId": "SRC-01",
+          "claimScope": "Phân bón theo QCVN 01-189:2019/BNNPTNT; hạn chế lạm dụng lân vô cơ nguy cơ Cd cao; ưu tiên bón lá giai đoạn nhạy cảm"
+        },
+        {
+          "sourceId": "SRC-06",
+          "claimScope": "Khảo sát Cai Lậy ghi nhận tình trạng bón lân cao và chưa cân đối trên sầu riêng"
+        },
+        {
+          "sourceId": "SRC-15",
+          "claimScope": "Ion Cl⁻ từ KCl làm tăng tạo phức CdCl⁺ linh động trên đất chua"
+        },
+        {
+          "sourceId": "SRC-18",
+          "claimScope": "Không dùng phân lân/bùn thải không rõ kiểm soát Cd"
+        }
+      ],
+      "applicableConditions": [
+        "Mọi cây có CRS >= 25 hoặc pH < 5,5 hoặc đang sử dụng phân lân/KCl/vật tư chưa rõ nguồn Cd",
+        "Đặc biệt ưu tiên khi nhật ký có DAP, super lân, KCl trên đất chua (pH < 5,5)"
+      ],
+      "contraindications": [
+        "KHÔNG tự ý tăng liều phân lân/DAP để 'khóa Cd' khi đất đang chua hoặc chưa có phân tích đất",
+        "KHÔNG đánh đồng phân lân/DAP với cơ chế CdCl⁺ của phân chứa clo (KCl)",
+        "KHÔNG dùng chỉ số N/P/K của đầu dò 7-trong-1 để kê liều phân"
+      ],
+      "requiredInputs": [
+        "fertilizerJournal",
+        "pH",
+        "ec",
+        "waterSource"
+      ],
+      "steps": [
+        "Chụp nhãn, ghi rõ tên sản phẩm, số lô và nhà sản xuất của phân lân (DAP, super lân, NPK), phân kali và phân hữu cơ đang dùng.",
+        "Yêu cầu nhà cung cấp thông tin công bố hợp quy theo QCVN 01-189:2019/BNNPTNT (hoặc phiếu kiểm nghiệm Cd) trước khi dùng tiếp ở cây/vùng có CRS cao.",
+        "Nếu đất chua (pH < 5,5) hoặc EC tăng: tránh dùng phân kali gốc clorua (KCl), cân nhắc đổi sang nguồn kali không chứa clo (như K2SO4) theo hướng dẫn kỹ thuật.",
+        "Giai đoạn cây mang trái/tạo mầm: rà lại lượng lân bón gốc, tránh bón thừa lân vô cơ."
+      ],
+      "completionCriteria": [
+        "Đã kiểm tra/lưu nhãn vật tư đang dùng",
+        "Đã loại trừ vật tư không rõ nguồn gốc Cd hoặc phân chứa KCl trên đất chua nguy cơ cao"
+      ],
+      "followUp": {
+        "followUpType": "routine_monitoring",
+        "triggerEvent": "Mỗi lần nhập lô phân bón mới hoặc chuyển giai đoạn bón phân (sau thu hoạch, trước ra hoa, nuôi trái)",
+        "earliestDays": null,
+        "latestDays": null,
+        "timingStatus": "awaiting_field_validation_user_or_officer_confirmed",
+        "requiredConditions": [
+          "Có nhật ký bón phân cập nhật"
+        ],
+        "measurements": [
+          "Đối chiếu nhật ký phân + EC/pH đất sau bón 7–10 ngày (nếu theo dõi EC sau bón phân)",
+          "Phân tích lá/đất phòng lab trước khi đổi công thức dinh dưỡng lớn"
+        ],
+        "delayConditions": [
+          "Chưa có nhật ký phân gần đây -> bổ sung thông tin trước khi đánh giá nguyên nhân EC tăng"
+        ],
+        "decisionRules": {
+          "continueWhen": "Vật tư có nguồn gốc/hợp quy rõ ràng, không dùng KCl trên đất chua -> tiếp tục ghi nhật ký đầy đủ",
+          "adjustWhen": "Phát hiện lạm dụng lân hoặc dùng vật tư không rõ kiểm soát Cd -> dừng lô vật tư đó, đổi nguồn đạt chuẩn",
+          "escalateToLabWhen": "Vườn từng bón lượng lớn phân lân/DAP nhiều năm kèm đất chua -> xét nghiệm Cd tổng đất (so với QCVN 03:2023 = 4 mg/kg) và Cd chiết CaCl2 0,01 M"
+        },
+        "sourceIds": [
+          "SRC-01",
+          "SRC-06",
+          "SRC-15",
+          "SRC-18"
+        ]
+      }
+    },
+    {
+      "protocolId": "PROT-ORG-BIO-01",
+      "version": "1.0.0",
+      "title": "Bổ sung hữu cơ sạch đã hoai, che phủ gốc và xem xét biochar (có điều kiện)",
+      "category": "Hữu cơ sạch, che phủ & biochar",
+      "evidenceLevel": "A",
+      "sources": [
+        {
+          "sourceId": "SRC-04",
+          "claimScope": "Hữu cơ xác định thành phần (bã bùn mía 5 tấn/ha/vụ) cải thiện độ phì và trái Ri6 (không đo Cd)"
+        },
+        {
+          "sourceId": "SRC-05",
+          "claimScope": "Tưới nhỏ giọt kết hợp rơm/phân chuồng/biochar trên sầu riêng ĐBSCL (tóm tắt, không đo Cd)"
+        },
+        {
+          "sourceId": "SRC-17",
+          "claimScope": "Biochar/chất hấp phụ có thể giúp giữ Cd nhưng hiệu quả phụ thuộc loại vật liệu; một số than hoạt tính làm giảm năng suất"
+        },
+        {
+          "sourceId": "SRC-18",
+          "claimScope": "Chỉ dùng hữu cơ đã hoai sạch, không dùng bùn thải hoặc phân tươi không rõ Cd"
+        }
+      ],
+      "applicableConditions": [
+        "Đất thoát nước tốt, KHÔNG đang ngập úng",
+        "Có nguồn phân hữu cơ đã ủ hoai mục, rõ nguồn gốc / kiểm soát kim loại nặng",
+        "Phù hợp giai đoạn phục hồi sau thu hoạch, kiến thiết hoặc khi đất khô/nóng cần giữ ẩm (phủ rơm/cỏ khô)"
+      ],
+      "contraindications": [
+        "KHÔNG rải hữu cơ hoặc che phủ dày sát gốc khi vùng rễ đang đọng nước/úng",
+        "KHÔNG dùng phân chuồng tươi chưa hoai hoặc bùn thải công nghiệp/đô thị chưa kiểm nghiệm Cd",
+        "KHÔNG mặc định sản phẩm Humic/Fulvic hoặc biochar thương mại bất kỳ đều 'khóa Cd 100%' (axit fulvic hòa tan thậm chí có thể tạo phức di động trong một số điều kiện)",
+        "KHÔNG tự cộng dồn liều biochar/phân chuồng/rơm từ các nghiệm thức tách biệt trong tóm tắt nghiên cứu"
+      ],
+      "requiredInputs": [
+        "moisture",
+        "standingWaterFlag",
+        "stage",
+        "organicMaterialSource"
+      ],
+      "steps": [
+        "Kiểm tra chắc chắn vùng rễ không đọng nước trước khi bổ sung hữu cơ hay tủ gốc.",
+        "Chọn phân hữu cơ đã hoai mục, có công bố chất lượng hoặc nguyên liệu sạch (tránh bùn thải/phân tươi); nếu dùng biochar, ưu tiên loại rõ nguồn nguyên liệu nông nghiệp (như vỏ sầu riêng/trấu) đã kiểm tra pH và tro.",
+        "Nếu tủ gốc giữ ẩm bằng rơm/cỏ khô khi trời nắng nóng: chừa khoảng trống quanh cổ rễ (tránh ẩm ướt sát vỏ thân gây nấm Phytophthora).",
+        "Ghi loại vật liệu, trạng thái hoai, khối lượng thực tế và ngày bón vào nhật ký."
+      ],
+      "completionCriteria": [
+        "Đã xác nhận nguồn gốc sạch và độ hoai của hữu cơ/vật liệu phủ",
+        "Đã ghi nhật ký bón/phủ"
+      ],
+      "followUp": {
+        "followUpType": "post_intervention",
+        "triggerEvent": "Sau khi bổ sung hữu cơ/biochar/tủ gốc",
+        "earliestDays": null,
+        "latestDays": null,
+        "timingStatus": "awaiting_field_validation_user_or_officer_confirmed",
+        "requiredConditions": [
+          "Ổn định ẩm đất, không mưa úng bất thường"
+        ],
+        "measurements": [
+          "Độ ẩm (%) và nhiệt độ đất (°C) cùng góc/giờ đo",
+          "pH đất (theo chu kỳ chăm sóc)",
+          "Kiểm tra nấm/thối rễ nếu mưa nhiều"
+        ],
+        "delayConditions": [
+          "Mưa bão kéo dài gây úng ngay sau khi tủ gốc -> phải gạt thoáng quanh cổ rễ trước"
+        ],
+        "decisionRules": {
+          "continueWhen": "Đất tơi xốp, ẩm/nhiệt ổn định, cây ra đọt/rễ tốt",
+          "adjustWhen": "Phát hiện ứ ẩm sát cổ rễ hoặc nấm bệnh -> gạt bớt lớp tủ sát gốc, khơi thoát nước",
+          "escalateToLabWhen": "Cần đánh giá tác động thực tế của hữu cơ/biochar lên Cd khả dụng -> gửi mẫu đất xét nghiệm Cd chiết CaCl2 0,01 M trước và sau vụ"
+        },
+        "sourceIds": [
+          "SRC-04",
+          "SRC-05",
+          "SRC-17",
+          "SRC-18"
+        ]
+      }
+    },
+    {
+      "protocolId": "PROT-NUTRI-01",
+      "version": "1.0.0",
+      "title": "Quản lý dinh dưỡng liên quan Cd và theo dõi giai đoạn cây (không dùng NPK đầu dò để kê liều)",
+      "category": "Quản lý dinh dưỡng",
+      "evidenceLevel": "B",
+      "sources": [
+        {
+          "sourceId": "SRC-16",
+          "claimScope": "Đầu dò NPK 7-trong-1 không có tương quan tin cậy với phân tích phòng thí nghiệm (R² 0,05–0,24)"
+        },
+        {
+          "sourceId": "SRC-07",
+          "claimScope": "DRIS đánh giá dinh dưỡng sầu riêng ĐBSCL dựa trên phân tích LÁ (2 tháng trước ra hoa)"
+        },
+        {
+          "sourceId": "SRC-04",
+          "claimScope": "Bón lá/dinh dưỡng K–Ca giai đoạn nuôi trái trên sầu riêng ĐBSCL"
+        },
+        {
+          "sourceId": "SRC-01",
+          "claimScope": "Tăng cường dinh dưỡng qua lá tinh khiết ở giai đoạn nhạy cảm để hạn chế đưa thêm Cd vào đất"
+        }
+      ],
+      "applicableConditions": [
+        "Cây có số đo N/P/K từ đầu dò hoặc người dùng hỏi về bón phân theo giai đoạn (nuôi trái, trước ra hoa, sau thu hoạch)"
+      ],
+      "contraindications": [
+        "KHÔNG dùng giá trị N, P, K của đầu dò 7-trong-1 để kết luận thiếu/thừa hay tính kg phân bón",
+        "KHÔNG áp ngưỡng DRIS của LÁ (g/kg) cho đất hay đầu dò",
+        "KHÔNG dùng các loại phân chứa CaO/MgO trên nhãn bao (như Polyhalite) để thay vôi sống nâng pH"
+      ],
+      "requiredInputs": [
+        "stage",
+        "fertilizerJournal",
+        "leafLabAnalysisIfAny"
+      ],
+      "steps": [
+        "Giữ giá trị N/P/K đầu dò ở trạng thái 'ước lượng tham khảo', tuyệt đối không dùng để kê đơn phân.",
+        "Đối chiếu giai đoạn hiện tại của cây (sau thu hoạch, ra đọt, xiết nước, ra hoa, nuôi trái, trước thu hoạch) với nhật ký bón phân.",
+        "Trước khi thay đổi lớn lượng N-P-K, Ca, Mg, Zn hoặc S: lấy mẫu lá (ví dụ 2 tháng trước ra hoa theo chuẩn DRIS) hoặc mẫu đất gửi phòng phân tích.",
+        "Ở giai đoạn nuôi trái nếu cần hạn chế rủi ro tích lũy Cd từ đất, trao đổi với cán bộ kỹ thuật về bổ sung phân bón lá tinh khiết đúng giai đoạn."
+      ],
+      "completionCriteria": [
+        "Đã đối chiếu giai đoạn và nhật ký phân",
+        "Đã có kế hoạch phân tích lá/đất nếu cần điều chỉnh công thức bón"
+      ],
+      "followUp": {
+        "followUpType": "routine_monitoring",
+        "triggerEvent": "Theo chuyển giai đoạn sinh trưởng của cây hoặc 7–10 ngày sau mỗi lần bón phân gốc (kiểm tra EC)",
+        "earliestDays": null,
+        "latestDays": null,
+        "timingStatus": "condition_driven",
+        "requiredConditions": [
+          "Ghi đúng giai đoạn sinh trưởng hiện tại trên hồ sơ cây"
+        ],
+        "measurements": [
+          "EC đất (dS/m) 7–10 ngày sau bón phân gốc",
+          "Mẫu lá/đất phòng lab trước vụ mới"
+        ],
+        "delayConditions": [
+          "Không có nhật ký bón phân -> cập nhật nhật ký trước khi diễn giải EC"
+        ],
+        "decisionRules": {
+          "continueWhen": "EC trở về nền sau 7–10 ngày, lá khỏe -> giữ lịch chăm sóc hiện tại",
+          "adjustWhen": "EC vẫn cao > 10 ngày sau bón -> rà giảm/chia nhỏ liều bón gốc, kiểm tra tưới",
+          "escalateToLabWhen": "Cây có triệu chứng thiếu dinh dưỡng/sượng trái hoặc trước khi thay đổi phác đồ phân bón toàn vườn -> gửi mẫu lá + đất phân tích DRIS/hóa lý"
+        },
+        "sourceIds": [
+          "SRC-16",
+          "SRC-07",
+          "SRC-01"
+        ]
+      }
+    },
+    {
+      "protocolId": "PROT-LAB-CD-01",
+      "version": "1.0.0",
+      "title": "Khi đã có kết quả xét nghiệm Cd (tuỳ chọn): tách lô và rà nguồn Cd",
+      "category": "Xét nghiệm xác nhận Cd",
+      "evidenceLevel": "C",
+      "sources": [
+        {
+          "sourceId": "SRC-20",
+          "claimScope": "QCVN 03:2023/BTNMT (Cd tổng đất nông nghiệp <= 4 mg/kg), QCVN 8-2:2011/BYT (0,1 mg/kg), GB 2762 (0,05 mg/kg trái tươi)"
+        },
+        {
+          "sourceId": "SRC-17",
+          "claimScope": "Phân biệt các phép chiết Cd đơn (CaCl2 0,01 M vs DTPA vs tổng) — không so chéo khác phương pháp"
+        },
+        {
+          "sourceId": "SRC-21",
+          "claimScope": "CRS là chỉ số sàng lọc pH/đất thí nghiệm, không thay thế xét nghiệm Cd để xuất khẩu"
+        }
+      ],
+      "applicableConditions": [
+        "Cây có CRS >= 50 (Cao / Rất cao) hoặc pH ngoài miền hiệu chỉnh (< 4,445 hoặc > 7,565)",
+        "Hoặc vườn cần kiểm tra xác nhận sau quá trình cải tạo pH trước khi thu hoạch xuất khẩu"
+      ],
+      "contraindications": [
+        "KHÔNG dùng pH tăng hoặc CRS giảm làm bằng chứng thay thế kết quả xét nghiệm Cd trong đất hoặc quả",
+        "KHÔNG gộp chung số Cd tổng (mg/kg), Cd chiết CaCl2 (µg/kg) và Cd trong quả (mg/kg tươi) vào cùng một trường dữ liệu hoặc nhập '< LOQ' thành số 0"
+      ],
+      "requiredInputs": [
+        "treeId",
+        "corner",
+        "measurementId",
+        "crs",
+        "stage"
+      ],
+      "steps": [
+        "Bước này chỉ chạy khi người dùng đã nhập kết quả xét nghiệm; app không yêu cầu nông dân gửi mẫu. Giữ nguyên phiếu kết quả kèm phương pháp và đơn vị.",
+        "Để kiểm tra đất: yêu cầu tách rõ 'Cd tổng số (mg/kg đất khô)' và 'Cd linh động chiết CaCl2 0,01 M (µg/kg hoặc mg/kg, định lượng ICP-MS hoặc GFAAS)'.",
+        "Để đánh giá an toàn nông sản xuất khẩu: lấy mẫu TRÁI (thịt quả sầu riêng) định lượng Cd tổng trong phần ăn được (mg/kg tươi) đối chiếu QCVN 8-2:2011/BYT (0,1 mg/kg) và GB 2762 (0,05 mg/kg).",
+        "Gắn mã túi mẫu (bagCode) với đúng gardenId, treeId, corner, measurementId và ngày lấy mẫu; lưu kết quả trả về kèm phương pháp, đơn vị và cờ '< LOQ' nếu dưới ngưỡng định lượng."
+      ],
+      "completionCriteria": [
+        "Có phiếu kết quả phòng thí nghiệm lưu đủ: phương pháp, đơn vị, ngày lấy mẫu, tách biệt Cd tổng / Cd chiết / Cd quả"
+      ],
+      "followUp": {
+        "followUpType": "lab_cd_confirmation",
+        "triggerEvent": "Khi có cây nguy cơ cao (CRS >= 50), pH ngoài miền hiệu chỉnh, hoặc trước thu hoạch xuất khẩu 2–4 tuần (theo yêu cầu mã vùng/lô hàng)",
+        "earliestDays": null,
+        "latestDays": null,
+        "timingStatus": "condition_driven",
+        "requiredConditions": [
+          "Giữ đúng vị trí/góc đã đo cảm biến khi lấy mẫu đất đối chứng"
+        ],
+        "measurements": [
+          "Cd tổng đất (mg/kg)",
+          "Cd chiết CaCl2 0,01 M (µg/kg)",
+          "Cd trong thịt quả (mg/kg tươi)",
+          "pH_H2O / pH_CaCl2 phòng lab"
+        ],
+        "delayConditions": [
+          "Không lấy mẫu đất ngay sát bề mặt mới rải vôi chưa trộn hoặc đang ngập nước bùn lỏng"
+        ],
+        "decisionRules": {
+          "continueWhen": "Cd quả < 0,05 mg/kg (nếu xuất khẩu Trung Quốc) và Cd chiết/tổng trong ngưỡng an toàn -> duy trì quản lý pH và kiểm soát đầu vào",
+          "adjustWhen": "Cd đất linh động vẫn cao dù pH đã ổn định -> rà lại nguồn lân tích lũy, độ mặn/Cl⁻, chất lượng nước tưới và xem xét kế hoạch cải tạo dài hạn với chuyên gia",
+          "escalateToLabWhen": "Cd quả >= 0,05 mg/kg -> dừng xuất khẩu lô hàng theo chuẩn GB 2762, khoanh vùng cây/lô và đánh giá lại toàn diện nguồn Cd với cơ quan chuyên môn"
+        },
+        "sourceIds": [
+          "SRC-20",
+          "SRC-17",
+          "SRC-21"
+        ]
+      }
+    }
+  ]
+}

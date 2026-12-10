@@ -1,0 +1,28 @@
+import React, { useRef, useState } from 'react';
+import type { Garden } from '../types';
+import { createGardenBackup, downloadGardenBackup, importGardenBackup, parseGardenBackup, GARDEN_BACKUP_LIMIT, type GardenBackup } from '../services/gardenBackup';
+
+export const GardenBackupPanel: React.FC<{ garden: Garden }> = ({ garden }) => {
+  const [pending, setPending] = useState<GardenBackup | null>(null);
+  const [code, setCode] = useState(''); const [showPaste, setShowPaste] = useState(false);
+  const [notice, setNotice] = useState(''); const [error, setError] = useState(''); const [busy, setBusy] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  async function read(file?: File) {
+    if (!file) return;
+    setError(''); setNotice(''); setPending(null); setBusy(true);
+    try { if (file.size > GARDEN_BACKUP_LIMIT) throw new Error('File vượt quá 20 MB.'); setPending(parseGardenBackup(await file.text())); }
+    catch (e) { setError(e instanceof Error ? e.message : 'Không đọc được file sao lưu.'); }
+    finally { setBusy(false); }
+  }
+  return <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 text-base"><h3 className="text-lg font-bold text-slate-900">Sao lưu vườn</h3><p className="text-sm text-slate-600">V2 · Kèm phân tích Cd và chat của tài khoản này. Giữ file riêng tư; khi nhập giữ liên kết tài khoản gốc và bản đang có nếu khác nội dung.</p>
+    <button disabled={busy} type="button" className="min-h-12 w-full rounded-xl bg-emerald-800 px-3 py-3 font-semibold text-white disabled:opacity-40" onClick={() => { setError(''); try { downloadGardenBackup(garden); setNotice('Đã tạo file sao lưu hồ sơ vườn. Kiểm tra mục Tệp tải xuống trên điện thoại.'); } catch (e) { setError((e as Error).message); } }}>Tải bản sao lưu</button>
+    <input ref={input} type="file" accept=".cdguard.json,.json,application/json" aria-label="Chọn file sao lưu vườn" className="hidden" onChange={e => { void read(e.target.files?.[0]); e.target.value = ''; }} />
+    <details className="cdg-disclosure"><summary>Không tải được file? Dùng mã sao lưu</summary><div className="space-y-2">    <button disabled={busy} type="button" className="min-h-12 w-full rounded-xl border border-slate-400 px-3 py-3 font-semibold" onClick={async () => { setError(''); setPending(null); try { const raw = JSON.stringify(createGardenBackup(garden)); setCode(raw); setShowPaste(true); try { await navigator.clipboard.writeText(raw); setNotice('Đã sao chép mã sao lưu. Giữ mã ở nơi riêng tư như file sao lưu.'); } catch { setNotice('Điện thoại chưa cho tự sao chép. Nhấn giữ mã bên dưới → Chọn tất cả → Sao chép.'); } } catch (e) { setError((e as Error).message); } }}>Sao chép mã</button>
+    <button disabled={busy} type="button" className="min-h-12 w-full rounded-xl border border-slate-400 px-3 py-3 font-semibold" onClick={async () => { setError(''); setPending(null); setCode(''); setShowPaste(true); try { const raw = await navigator.clipboard.readText(); if (new Blob([raw]).size > GARDEN_BACKUP_LIMIT) throw new Error('Mã quá lớn.'); setCode(raw); setNotice('Đã dán mã. Bấm Kiểm tra mã trước khi gộp.'); } catch { setNotice('Nhấn giữ ô bên dưới → Dán mã sao lưu, rồi bấm Kiểm tra mã.'); } }}>Dán mã</button>
+</div></details>
+    {showPaste && <div className="space-y-2"><label className="block text-sm font-semibold">Mã hồ sơ vườn · chứa dữ liệu riêng tư<textarea aria-label="Mã sao lưu JSON" maxLength={GARDEN_BACKUP_LIMIT} rows={5} value={code} onChange={e => { setCode(e.target.value); setPending(null); }} className="mt-2 w-full rounded-xl border border-slate-400 p-3 text-sm" /></label><button type="button" className="min-h-12 w-full rounded-xl border border-emerald-700 p-3 font-semibold" onClick={() => { setError(''); setPending(null); try { setPending(parseGardenBackup(code)); } catch (e) { setError((e as Error).message); } }}>Kiểm tra mã sao lưu</button><button type="button" className="min-h-11 underline" onClick={() => { setShowPaste(false); setCode(''); }}>Ẩn mã</button></div>}
+    <button disabled={busy} type="button" onClick={() => input.current?.click()} className="min-h-12 w-full rounded-xl border border-slate-300 px-3 py-3 font-semibold disabled:opacity-40">{busy ? 'Đang đọc file…' : 'Khôi phục từ file sao lưu'}</button>
+    {pending && <div className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"><p className="font-bold">Sắp gộp: {pending.garden.name}</p><p>{pending.trees.length} cây · {pending.measurements.length} số đo · {pending.notes.length} ghi chú/ảnh · {pending.tasks.length} công việc · {pending.cases.length} ca xử lý · {pending.researchAnalyses?.length || 0} phân tích Cd · {pending.moduleChats?.length || 0} mục lịch sử chat.</p><p>Sao lưu lúc {new Date(pending.exportedAt).toLocaleString('vi-VN')}. Bản trùng khác nội dung sẽ giữ dữ liệu hiện có. Số đo khôi phục không tự gửi lại lên hệ thống.</p><button type="button" disabled={busy} className="min-h-12 w-full rounded-xl bg-emerald-800 px-3 py-3 font-bold text-white" onClick={() => { setError(''); try { const result = importGardenBackup(pending); setPending(null); setNotice(`Đã thêm ${result.added} mục; ${result.duplicates} mục trùng, trong đó ${result.conflicts} mục khác nội dung được giữ bản hiện có. Xem vườn khôi phục trong mục đổi vườn.`); } catch (e) { setError((e as Error).message); } }}>Xác nhận gộp hồ sơ</button><button type="button" className="min-h-11 w-full underline" onClick={() => setPending(null)}>Hủy nhập file</button></div>}
+    {notice && <p role="status" className="text-sm text-emerald-900">{notice}</p>}{error && <p role="alert" className="text-sm text-rose-800">{error}</p>}
+  </section>;
+}

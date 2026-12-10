@@ -1,0 +1,388 @@
+{
+  "version": "f2-1",
+  "policy": {
+    "baselineDays": 60,
+    "minimumSamples": 10,
+    "madScale": 1.4826,
+    "madMultiplier": 3,
+    "dedupeDays": 7,
+    "aggregateFraction": 0.3,
+    "clearReadings": 2,
+    "dryMonths": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "notificationDays": 1,
+    "sourceIds": [
+      "app_policy"
+    ],
+    "notificationPollSeconds": 60,
+    "sparklineDays": 30,
+    "lowQuantile": 0.1,
+    "highQuantile": 0.9,
+    "saturationQuantile": 0.95
+  },
+  "quality": {
+    "phLow": 3.2,
+    "phHigh": 8.5,
+    "moistureLow": 5,
+    "ecZero": 0,
+    "repeats": 5,
+    "temperatureLow": 10,
+    "temperatureHigh": 50,
+    "sourceIds": [
+      "app_policy"
+    ],
+    "messages": {
+      "PH_NGOAI_DAI": "Số pH chạm biên đo; lau đầu dò và đo lại.",
+      "CHUA_CAM_DAT": "Đầu dò có thể chưa cắm hết vào đất; kiểm tra4 kim.",
+      "EC_0": "EC bằng0; kiểm tra kênh đo và đo lại.",
+      "LAP_Y_HET": "Nhiều gói trong cùng phiên trùng cả4 chỉ số; kiểm tra cảm biến.",
+      "NHIET_LA": "Nhiệt độ đất bất thường; kiểm tra cảm biến.",
+      "DU_LIEU_LOI": "Thiếu thông số, đơn vị/xuất xứ hoặc thời gian chưa hợp lệ; kiểm tra bản ghi.",
+      "CO_NGHI_NGO_CU": "Luồng đo đã đánh dấu nghi ngờ; kiểm tra đầu dò và đo lại."
+    }
+  },
+  "water": {
+    "factor": 0.64,
+    "minEC": 100,
+    "maxEC": 5000,
+    "sourceIds": [
+      "fao_ec"
+    ]
+  },
+  "labels": {
+    "learning": "Đang học nền vườn: {count}/{required} lần đo",
+    "ecUnverified": "Kênh EC chưa kiểm định — chưa bật cảnh báo EC.",
+    "noDispersion": "Các số đo nền đang giống nhau; app chưa đủ cơ sở nhận biết mức thay đổi bất thường.",
+    "npk": "Ước lượng từ cảm biến, chỉ tham khảo, không dùng để quyết định bón phân.",
+    "disclaimer": "Thông tin tham khảo, nên hỏi cán bộ khuyến nông."
+  },
+  "stages": {
+    "unknown": "Chưa ghi giai đoạn",
+    "sau_thu_hoach": "Sau thu hoạch",
+    "ra_dot": "Ra đọt",
+    "xiet_nuoc": "Xiết nước",
+    "ra_hoa": "Ra hoa",
+    "nuoi_trai": "Nuôi trái",
+    "truoc_thu_hoach": "Trước thu hoạch"
+  },
+  "rules": [
+    {
+      "id": "PH_RAT_CHUA",
+      "level": "canh_bao",
+      "params": {
+        "below": null
+      },
+      "message": "pH rất thấp so với ngưỡng đã được đối chiếu.",
+      "actions": [
+        "Đo lại và hỏi cán bộ kỹ thuật; mở Hướng xử lý đất nếu đã có công thức được duyệt."
+      ],
+      "sourceIds": [
+        "ttbvtv_ph",
+        "vo2024"
+      ],
+      "enabled": false,
+      "confidence": "nguon"
+    },
+    {
+      "id": "PH_CHUA",
+      "level": "chu_y",
+      "params": {
+        "below": 5.5
+      },
+      "message": "pH dưới khoảng tham khảo cho sầu riêng.",
+      "actions": [
+        "Đối chiếu phép đo và điều kiện tại gốc.",
+        "Mở Hướng xử lý đất để xem thông tin; chưa có công thức thì chưa đưa liều vôi."
+      ],
+      "sourceIds": [
+        "ttbvtv_ph",
+        "app_policy"
+      ],
+      "enabled": true,
+      "confidence": "nguon"
+    },
+    {
+      "id": "PH_DU_VOI",
+      "level": "info",
+      "params": {
+        "above": 6.5
+      },
+      "message": "pH cao hơn khoảng tham khảo.",
+      "actions": [
+        "Chưa bón thêm vôi; kiểm tra lại trước khi điều chỉnh."
+      ],
+      "sourceIds": [
+        "ttbvtv_ph",
+        "app_policy"
+      ],
+      "enabled": true,
+      "confidence": "nguon"
+    },
+    {
+      "id": "PH_TUT_NHANH",
+      "level": "chu_y",
+      "params": {
+        "drop": null,
+        "days": 30,
+        "recheckDays": 7
+      },
+      "message": "pH giảm nhanh sau biến động khô/ngập ở đất được ghi nhận là phèn.",
+      "actions": [
+        "Giữ điều kiện ổn định và đo lại theo hướng dẫn được duyệt."
+      ],
+      "sourceIds": [
+        "vo2024"
+      ],
+      "enabled": false,
+      "confidence": "nguon"
+    },
+    {
+      "id": "VOI_DANG_PHAN_UNG",
+      "level": "info",
+      "params": {
+        "days": 35
+      },
+      "message": "Nhật ký ghi nhận mới bón vôi; chưa nên quyết định bón tiếp từ một số đo.",
+      "actions": [
+        "Chờ đủ thời gian theo dõi35 ngày theo chính sách app rồi đo lại.",
+        "Trao đổi với cán bộ kỹ thuật nếu cây có dấu hiệu lạ."
+      ],
+      "sourceIds": [
+        "app_policy"
+      ],
+      "enabled": true,
+      "confidence": "nguon"
+    },
+    {
+      "id": "EC_SAU_BON_PHAN",
+      "level": "info",
+      "params": {
+        "days": 7,
+        "recheckMin": 7,
+        "recheckMax": 10
+      },
+      "message": "EC cao hơn nền và có ghi chép bón phân gần lần đo.",
+      "actions": [
+        "Kiểm tra lại lịch bón và đo lại sau7–10 ngày; chưa kết luận là nhiễm mặn."
+      ],
+      "sourceIds": [
+        "garden_baseline",
+        "app_policy"
+      ],
+      "enabled": true,
+      "confidence": "nen_vuon"
+    },
+    {
+      "id": "EC_CAO_KEO_DAI",
+      "level": "chu_y",
+      "params": {
+        "days": 10,
+        "historyDays": 60
+      },
+      "message": "EC vẫn cao hơn nền ở các lần đo sau bón phân.",
+      "actions": [
+        "Kiểm tra lại lượng phân đã bón và nước tưới với cán bộ kỹ thuật; không tự tăng phân."
+      ],
+      "sourceIds": [
+        "garden_baseline",
+        "app_policy"
+      ],
+      "enabled": true,
+      "confidence": "nen_vuon"
+    },
+    {
+      "id": "NGHI_NHIEM_MAN",
+      "level": "canh_bao",
+      "params": {
+        "fertilizerDays": 10
+      },
+      "message": "EC cao hơn nền trong bối cảnh cần kiểm tra mặn; chưa thấy nhật ký bón phân gần đây.",
+      "actions": [
+        "Đo độ mặn nước tưới bằng thiết bị phù hợp.",
+        "EC đất chưa xác nhận nước nhiễm mặn; bổ sung nhật ký còn thiếu."
+      ],
+      "sourceIds": [
+        "garden_baseline",
+        "sofri_salt",
+        "app_policy"
+      ],
+      "enabled": true,
+      "confidence": "nen_vuon"
+    },
+    {
+      "id": "NUOC_TUOI_MAN",
+      "level": "canh_bao",
+      "params": {
+        "ecAtLeast": 780
+      },
+      "message": "EC nước đạt mốc sàng lọc gần độ mặn0,5‰ theo quy đổi gần đúng.",
+      "actions": [
+        "Tạm chưa dùng nguồn nước này tưới sầu riêng; đối chiếu bằng máy đo mặn đã hiệu chuẩn."
+      ],
+      "sourceIds": [
+        "sofri_salt",
+        "fao_ec",
+        "app_policy"
+      ],
+      "enabled": true,
+      "confidence": "nguon"
+    },
+    {
+      "id": "NUOC_TUOI_RAT_MAN",
+      "level": "canh_bao",
+      "params": {
+        "ecAtLeast": 1560
+      },
+      "message": "EC nước đạt mốc sàng lọc gần độ mặn1‰ theo quy đổi gần đúng.",
+      "actions": [
+        "Không dùng nước này tưới sầu riêng; kiểm tra nguồn nước và máy đo."
+      ],
+      "sourceIds": [
+        "sofri_one",
+        "fao_ec",
+        "app_policy"
+      ],
+      "enabled": true,
+      "confidence": "nguon"
+    },
+    {
+      "id": "UNG_RE",
+      "level": "canh_bao",
+      "params": {
+        "hours": 12,
+        "historyDays": 7
+      },
+      "message": "Có ghi nhận ngập hoặc nhiều lần đo ẩm ở phần cao của nền; cần kiểm tra úng.",
+      "actions": [
+        "Kiểm tra nước đọng và khơi thông rãnh nếu đang ngập.",
+        "Nền đo cao không chứng minh bão hòa; kiểm tra rễ với cán bộ kỹ thuật trước khi dùng vật tư."
+      ],
+      "sourceIds": [
+        "garden_baseline",
+        "kn_drain",
+        "app_policy"
+      ],
+      "enabled": true,
+      "confidence": "nen_vuon"
+    },
+    {
+      "id": "KHO_HON_NEN",
+      "level": "chu_y",
+      "params": {},
+      "message": "Độ ẩm thấp hơn nền riêng của vườn.",
+      "actions": [
+        "Kiểm tra đất và nhu cầu nước thực tế của cây trước khi tưới."
+      ],
+      "sourceIds": [
+        "garden_baseline",
+        "app_policy"
+      ],
+      "enabled": true,
+      "confidence": "nen_vuon"
+    },
+    {
+      "id": "DANG_XIET_NUOC",
+      "level": "info",
+      "params": {},
+      "message": "Bạn đang ghi cây ở giai đoạn xiết nước.",
+      "actions": [
+        "App tạm không nhắc khô theo nền; vẫn kiểm tra biểu hiện ngoài vườn."
+      ],
+      "sourceIds": [
+        "app_policy"
+      ],
+      "enabled": true,
+      "confidence": "nguon"
+    },
+    {
+      "id": "NGUNG_TUOI_TRUOC_THU",
+      "level": "info",
+      "params": {
+        "days": 15
+      },
+      "message": "Đang trong giai đoạn trước thu hoạch.",
+      "actions": [
+        "Đối chiếu lịch tưới với quy trình chuyên môn."
+      ],
+      "sourceIds": [
+        "dona"
+      ],
+      "enabled": false,
+      "confidence": "nguon"
+    },
+    {
+      "id": "KHO_UOT_DOT_NGOT",
+      "level": "chu_y",
+      "params": {
+        "days": 7
+      },
+      "message": "Độ ẩm chuyển từ phần cao sang phần thấp của nền ở đất được ghi nhận phèn.",
+      "actions": [
+        "Kiểm tra lịch tưới/thoát nước và đối chiếu pH."
+      ],
+      "sourceIds": [
+        "vo2024",
+        "li2015"
+      ],
+      "enabled": false,
+      "confidence": "nen_vuon"
+    },
+    {
+      "id": "DAT_NONG_KHO",
+      "level": "chu_y",
+      "params": {},
+      "message": "Đất nóng và khô hơn nền trong cùng lần đo.",
+      "actions": [
+        "Kiểm tra vật liệu phủ gốc và thời điểm tưới với cán bộ kỹ thuật."
+      ],
+      "sourceIds": [
+        "garden_baseline",
+        "fischer"
+      ],
+      "enabled": false,
+      "confidence": "nen_vuon"
+    },
+    {
+      "id": "NGUY_CO_THOI_RE",
+      "level": "chu_y",
+      "params": {
+        "days": 30
+      },
+      "message": "Có ghi nhận úng gần đây và nhiệt độ không thấp hơn nền; nên kiểm tra gốc.",
+      "actions": [
+        "Xem vỏ thâm, chảy nhựa, mùi đất; đây chưa phải chẩn đoán bệnh.",
+        "Nếu có triệu chứng, liên hệ cán bộ BVTV; app không đặt liều thuốc."
+      ],
+      "sourceIds": [
+        "kn_drain",
+        "garden_baseline",
+        "app_policy"
+      ],
+      "enabled": true,
+      "confidence": "nen_vuon"
+    },
+    {
+      "id": "CD_CHUA_MAN_KCL",
+      "level": "chu_y",
+      "params": {
+        "phBelow": 5.5,
+        "days": 30
+      },
+      "message": "Đất chua, EC cao hơn nền và nhật ký có KCl.",
+      "actions": [
+        "Mở Hướng xử lý đất và hỏi cán bộ kỹ thuật về lựa chọn phân; không kết luận Cd từ số đo này."
+      ],
+      "sourceIds": [
+        "hussain",
+        "ttbvtv_ph"
+      ],
+      "enabled": false,
+      "confidence": "nen_vuon"
+    }
+  ]
+}

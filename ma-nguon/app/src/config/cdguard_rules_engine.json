@@ -1,0 +1,532 @@
+{
+  "version": "durian-matrix-2-20261119",
+  "source": {
+    "file": "Ma trận đất sầu riêng.docx",
+    "section": "Bảng 2; mục 3–5",
+    "evidenceStatus": "prototype_from_supplied_document",
+    "notes": [
+      "Chuẩn hóa ngưỡng EC > 1,5 mS/cm thay chỗ ghi 2,0.",
+      "Không diễn giải VWC rất thấp là xiết nước đạt yêu cầu.",
+      "R-07 là trong dải tham chiếu, không xác nhận an toàn Cd.",
+      "Vật tư được xem xét theo điều kiện, không phối trộn đồng loạt hoặc tự suy liều."
+    ]
+  },
+  "thresholds": {
+    "saline_toxicity": 1.5,
+    "lowEcForAcid": 1,
+    "acidic": 5.5,
+    "alkaline": 6.8,
+    "severeDry": 30,
+    "dryOutsideInduction": 45,
+    "floralVwc": [
+      30,
+      45
+    ],
+    "waterlogged": 85,
+    "optimalPh": [
+      6,
+      6.5
+    ],
+    "optimalEcMin": 0.8,
+    "vegetativeVwc": [
+      60,
+      80
+    ]
+  },
+  "stages": {
+    "vegetative_growth": "Kiến thiết/Sinh dưỡng",
+    "floral_induction": "Xiết nước làm bông",
+    "flowering_fruit_set": "Xổ nhụy & Đậu trái",
+    "fruit_development": "Nuôi trái",
+    "post_harvest_recovery": "Phục hồi sau thu hoạch"
+  },
+  "rules": [
+    {
+      "rule_id": "R-01",
+      "title": "Đất chua, EC dưới 1,0",
+      "alert_level": "High",
+      "physiological_risk_analysis": "Đất chua có thể làm tăng tính linh động của Cd và hạn chế khả năng sử dụng lân. EC dưới ngưỡng khảo sát chưa chứng minh thiếu dinh dưỡng.",
+      "soil_intervention": [
+        "Đối chiếu pH và lịch vôi; cân nhắc dolomite nếu mẫu đất xác nhận nhu cầu vôi và Mg.",
+        "Biochar hoặc zeolite là vật liệu cần đánh giá nguồn, pH, EC và tạp chất trước khi thử quy mô nhỏ."
+      ],
+      "nutrient_intervention": [
+        "Đối chiếu nhu cầu lân và Cd trong vật tư; xem xét lân nung chảy (ví dụ Văn Điển) khi phù hợp.",
+        "Đánh giá hữu cơ hoai và humic (ví dụ sản phẩm ghi 70%) theo nhãn; không tự suy lượng hoặc phối trộn."
+      ],
+      "irrigation_protocol": [
+        "Điều chỉnh theo giai đoạn và độ ẩm thực tế. Nếu đang xiết nước, kiểm tra thêm tình trạng cây trước khi thay đổi."
+      ],
+      "prohibited_actions": [
+        "Tránh tưới ngập làm nước đọng quanh gốc.",
+        "Tránh tự bón vôi, phân lân hoặc vật liệu khóa Cd theo chỉ số CRS."
+      ],
+      "priority": 4,
+      "condition": {
+        "all": [
+          {
+            "field": "ph",
+            "op": "lt",
+            "threshold": "acidic"
+          },
+          {
+            "field": "ec",
+            "op": "lt",
+            "threshold": "lowEcForAcid"
+          }
+        ]
+      },
+      "sourceSection": "Bảng 2 · R-01"
+    },
+    {
+      "rule_id": "R-02",
+      "title": "Đất chua kèm EC cao",
+      "alert_level": "Critical",
+      "physiological_risk_analysis": "pH thấp có thể làm Cd linh động hơn. Nồng độ muối cao có thể cản rễ hút nước. EC không xác định được loại muối hay lượng Cd.",
+      "soil_intervention": [
+        "Đối chiếu EC đất và EC nước tưới theo từng phương pháp; rà vật tư vừa bón.",
+        "Chỉ xem xét thạch cao khi kiểm tra xác nhận vấn đề natri và có khả năng thoát nước phù hợp."
+      ],
+      "nutrient_intervention": [
+        "Tạm hoãn bổ sung phân dễ làm tăng muối. Chỉ xem xét Zn hoặc Ca chelate khi xác nhận thiếu chất tương ứng."
+      ],
+      "irrigation_protocol": [
+        "Kiểm tra chất lượng nước và khả năng thoát nước trước khi điều chỉnh tưới hoặc cân nhắc rửa muối."
+      ],
+      "prohibited_actions": [
+        "Tạm hoãn bón NPK và KCl khi EC vượt ngưỡng của ma trận, kiểm tra lại nguồn muối trước.",
+        "Tránh tưới ngập làm nước đọng quanh gốc.",
+        "Tránh xả rửa liên tục khi chưa xác nhận nước tưới và đường thoát."
+      ],
+      "priority": 1,
+      "condition": {
+        "all": [
+          {
+            "field": "ph",
+            "op": "lt",
+            "threshold": "acidic"
+          },
+          {
+            "field": "ec",
+            "op": "gt",
+            "threshold": "saline_toxicity"
+          }
+        ]
+      },
+      "sourceSection": "Bảng 2 · R-02"
+    },
+    {
+      "rule_id": "R-03",
+      "title": "Nguy cơ úng và thiếu oxy vùng rễ",
+      "alert_level": "High",
+      "physiological_risk_analysis": "Đất rất ướt có thể thiếu oxy, làm rễ suy và tăng nguy cơ thối rễ. Một số đo VWC chưa xác nhận đất đang úng hay có khí độc.",
+      "soil_intervention": [
+        "Kiểm tra nước đọng và lối thoát nước quanh mô. Ưu tiên khơi thông rãnh hiện có.",
+        "Đánh giá zeolite hoặc chế phẩm vi sinh sau khi xác minh tình trạng đất và rễ."
+      ],
+      "nutrient_intervention": [
+        "Rà lịch bón gần đây. Tạm hoãn đạm bón gốc và phân hữu cơ tươi khi đất còn ngập."
+      ],
+      "irrigation_protocol": [
+        "Nếu xác nhận đang đọng nước, tạm dừng tưới tại góc đó và kiểm tra lại sau khi nước rút."
+      ],
+      "prohibited_actions": [
+        "Tránh tưới ngập làm nước đọng quanh gốc.",
+        "Tránh xả rửa hoặc vùi hữu cơ tươi vào vùng rễ còn úng."
+      ],
+      "priority": 0,
+      "condition": {
+        "all": [
+          {
+            "field": "vwc",
+            "op": "gt",
+            "threshold": "waterlogged"
+          },
+          {
+            "field": "stage",
+            "op": "eq",
+            "value": "vegetative_growth"
+          }
+        ]
+      },
+      "sourceSection": "Bảng 2 · R-03"
+    },
+    {
+      "rule_id": "R-04",
+      "title": "Trong dải xiết nước của ma trận",
+      "alert_level": "Info",
+      "physiological_risk_analysis": "Ma trận dùng dải 30–45% để minh họa xiết nước khi làm bông. Đáp ứng thực tế phụ thuộc đất, đầu dò và tình trạng cây.",
+      "soil_intervention": [
+        "Kiểm tra bạt và rãnh thoát nước nếu vườn đang áp dụng quy trình xiết nước."
+      ],
+      "nutrient_intervention": [
+        "Theo dõi cây và chỉ đánh giá nhu cầu vi lượng khi có dữ liệu bổ sung."
+      ],
+      "irrigation_protocol": [
+        "Theo dõi diễn biến VWC và tình trạng lá; xác minh tại chỗ nếu cây héo kéo dài hoặc có mưa."
+      ],
+      "prohibited_actions": [
+        "Tránh tưới ngập làm nước đọng quanh gốc.",
+        "Tránh xem mọi mức VWC thấp là đạt yêu cầu làm bông."
+      ],
+      "priority": 6,
+      "condition": {
+        "all": [
+          {
+            "field": "stage",
+            "op": "eq",
+            "value": "floral_induction"
+          },
+          {
+            "field": "vwc",
+            "op": "gte",
+            "value": 30
+          },
+          {
+            "field": "vwc",
+            "op": "lte",
+            "value": 45
+          },
+          {
+            "field": "ec",
+            "op": "lte",
+            "threshold": "saline_toxicity"
+          }
+        ]
+      },
+      "sourceSection": "Bảng 2 · R-04"
+    },
+    {
+      "rule_id": "R-05",
+      "title": "Hạn mặn kép",
+      "alert_level": "Warning",
+      "physiological_risk_analysis": "Đất ít nước cùng EC cao có thể tăng stress thẩm thấu. Tình trạng này cần kiểm tra cả độ ẩm và nguồn nước, kể cả khi đang xiết nước.",
+      "soil_intervention": [
+        "Kiểm tra độ ẩm và vùng đọng nước ở các góc lân cận; tìm dấu hiệu tích muối quanh điểm tưới."
+      ],
+      "nutrient_intervention": [
+        "Tạm hoãn phân kích hoa hoặc phân dễ làm tăng EC trong khi xác minh nguồn muối."
+      ],
+      "irrigation_protocol": [
+        "Nếu đủ nước phù hợp và đất thoát tốt, đánh giá khả năng điều chỉnh tưới nhỏ giọt từng đợt và theo dõi lại VWC/EC."
+      ],
+      "prohibited_actions": [
+        "Tạm hoãn bón NPK và KCl khi EC vượt ngưỡng của ma trận, kiểm tra lại nguồn muối trước.",
+        "Tránh tưới ngập làm nước đọng quanh gốc.",
+        "Tránh tiếp tục xiết nước chỉ vì đang ở giai đoạn làm bông."
+      ],
+      "priority": 2,
+      "condition": {
+        "all": [
+          {
+            "field": "vwc",
+            "op": "lt",
+            "threshold": "dryOutsideInduction"
+          },
+          {
+            "field": "ec",
+            "op": "gt",
+            "threshold": "saline_toxicity"
+          }
+        ]
+      },
+      "sourceSection": "Bảng 2 · R-05"
+    },
+    {
+      "rule_id": "R-06",
+      "title": "Có báo cáo thiếu kẽm",
+      "alert_level": "Warning",
+      "physiological_risk_analysis": "Một số protein họ ZIP/NRAMP liên quan đến hấp thu vi lượng và Cd ở cây nghiên cứu. Kết quả thiếu Zn chưa chứng minh hoạt động kênh hoặc lượng Cd ở sầu riêng.",
+      "soil_intervention": [
+        "Rà pH, lịch bón lân và điều kiện rễ có thể ảnh hưởng khả năng tiếp cận Zn."
+      ],
+      "nutrient_intervention": [
+        "Đối chiếu báo cáo thiếu Zn; cân nhắc Zn chelate khi được xác nhận. Ca chelate chỉ xem xét khi có dữ liệu nhu cầu Ca."
+      ],
+      "irrigation_protocol": [
+        "Giữ quy trình nước theo giai đoạn và kiểm tra độ ẩm trước khi điều chỉnh."
+      ],
+      "prohibited_actions": [
+        "Tránh quy đổi cờ Zn thành liều chelate hoặc kết luận quả đã giảm Cd."
+      ],
+      "priority": 5,
+      "condition": {
+        "all": [
+          {
+            "field": "znDeficient",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "sourceSection": "Bảng 2 · R-06"
+    },
+    {
+      "rule_id": "R-07",
+      "title": "Trong dải tham chiếu của ma trận",
+      "alert_level": "Info",
+      "physiological_risk_analysis": "Các đầu vào đang phù hợp với dải kiểm tra của kịch bản. CRS vẫn chỉ là ước tính theo pH; tình trạng Cd cần xét nghiệm để xác nhận.",
+      "soil_intervention": [
+        "Giữ điều kiện vùng rễ ổn định và ghi lặp số đo cùng phương pháp."
+      ],
+      "nutrient_intervention": [
+        "Đối chiếu kế hoạch dinh dưỡng theo giai đoạn với kết quả đất và tình trạng cây."
+      ],
+      "irrigation_protocol": [
+        "Theo dõi độ ẩm theo giai đoạn và sau mưa hoặc tưới."
+      ],
+      "prohibited_actions": [
+        "Tránh kết luận quả đạt chuẩn Cd chỉ từ pH, EC, VWC hoặc CRS."
+      ],
+      "priority": 7,
+      "condition": {
+        "all": [
+          {
+            "field": "ph",
+            "op": "gte",
+            "value": 6
+          },
+          {
+            "field": "ph",
+            "op": "lte",
+            "value": 6.5
+          },
+          {
+            "field": "ec",
+            "op": "gte",
+            "threshold": "optimalEcMin"
+          },
+          {
+            "field": "ec",
+            "op": "lte",
+            "threshold": "saline_toxicity"
+          },
+          {
+            "field": "znDeficient",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "field": "stage",
+                    "op": "eq",
+                    "value": "vegetative_growth"
+                  },
+                  {
+                    "field": "vwc",
+                    "op": "gte",
+                    "value": 60
+                  },
+                  {
+                    "field": "vwc",
+                    "op": "lte",
+                    "value": 80
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "stage",
+                    "op": "eq",
+                    "value": "floral_induction"
+                  },
+                  {
+                    "field": "vwc",
+                    "op": "gte",
+                    "value": 30
+                  },
+                  {
+                    "field": "vwc",
+                    "op": "lte",
+                    "value": 45
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "stage",
+                    "op": "eq",
+                    "value": "flowering_fruit_set"
+                  },
+                  {
+                    "field": "vwc",
+                    "op": "gt",
+                    "threshold": "dryOutsideInduction"
+                  },
+                  {
+                    "field": "vwc",
+                    "op": "lte",
+                    "threshold": "waterlogged"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "stage",
+                    "op": "eq",
+                    "value": "fruit_development"
+                  },
+                  {
+                    "field": "vwc",
+                    "op": "gt",
+                    "threshold": "dryOutsideInduction"
+                  },
+                  {
+                    "field": "vwc",
+                    "op": "lte",
+                    "threshold": "waterlogged"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "stage",
+                    "op": "eq",
+                    "value": "post_harvest_recovery"
+                  },
+                  {
+                    "field": "vwc",
+                    "op": "gt",
+                    "threshold": "dryOutsideInduction"
+                  },
+                  {
+                    "field": "vwc",
+                    "op": "lte",
+                    "threshold": "waterlogged"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sourceSection": "Bảng 2 · R-07"
+    },
+    {
+      "rule_id": "R-08",
+      "title": "pH cao · cần kiểm tra vi lượng",
+      "alert_level": "Warning",
+      "physiological_risk_analysis": "pH cao có thể giảm khả năng cây tiếp cận Fe, Zn và Mn. Riêng giá trị pH chưa xác nhận cây thiếu chất.",
+      "soil_intervention": [
+        "Kiểm tra pH bằng phép đo đối chiếu; rà lịch vôi và nước tưới."
+      ],
+      "nutrient_intervention": [
+        "Quan sát lá non và cân nhắc xét nghiệm lá/đất trước khi chọn vi lượng hoặc chelate."
+      ],
+      "irrigation_protocol": [
+        "Xem chất lượng nước tưới và giữ độ ẩm ổn định phù hợp với giai đoạn."
+      ],
+      "prohibited_actions": [
+        "Tránh bón thêm vôi hoặc dolomite để nâng pH khi pH đang cao.",
+        "Tránh tự axit hóa đất hoặc bón vi lượng khi chưa xác định nhu cầu."
+      ],
+      "priority": 3,
+      "condition": {
+        "all": [
+          {
+            "field": "ph",
+            "op": "gt",
+            "threshold": "alkaline"
+          }
+        ]
+      },
+      "sourceSection": "Bổ sung theo yêu cầu: pH > 6,8"
+    }
+  ],
+  "materials": [
+    {
+      "id": "biochar",
+      "name": "Biochar",
+      "when": "Cân nhắc vật liệu hấp phụ/đệm cho đất chua theo phân tích đất.",
+      "check": "Kiểm tra nguồn, pH, EC và tạp chất; thử quy mô nhỏ. Không suy lượng từ CRS."
+    },
+    {
+      "id": "zeolite",
+      "name": "Zeolite",
+      "when": "Đánh giá bổ trợ quản lý vùng rễ sau khi xử lý thoát nước.",
+      "check": "Không thay thế khơi thông rãnh; đối chiếu loại vật liệu và điều kiện đất."
+    },
+    {
+      "id": "dolomite",
+      "name": "Dolomite",
+      "when": "Có nhu cầu vôi và Mg được xác nhận từ mẫu đất.",
+      "check": "Không thêm khi pH đang cao; đối chiếu lịch vôi và khả năng đệm."
+    },
+    {
+      "id": "fused-phosphate",
+      "name": "Lân nung chảy Văn Điển",
+      "when": "Phân tích xác nhận cần bổ sung lân trong điều kiện đất phù hợp.",
+      "check": "Đối chiếu Cd trong vật tư và tình trạng Zn; không kê từ P đầu dò."
+    },
+    {
+      "id": "humic",
+      "name": "Humic 70%",
+      "when": "Cân nhắc hữu cơ ổn định, bảo vệ vùng rễ theo điều kiện đất.",
+      "check": "70% là mô tả sản phẩm trong tài liệu, không phải liều. Kiểm tra nhãn, độ chín và EC; không vùi hữu cơ tươi lúc úng."
+    },
+    {
+      "id": "chelate",
+      "name": "Zn / Ca Chelate",
+      "when": "Thiếu Zn/Ca đã được kiểm tra; không suy từ CRS hoặc màu lá đơn lẻ.",
+      "check": "Không coi Zn/Ca là bằng chứng khóa hoàn toàn hấp thu Cd; cần đối chiếu nhu cầu riêng."
+    }
+  ],
+  "mockGardens": [
+    {
+      "id": "mock-phong-dien",
+      "name": "Vườn Phong Điền",
+      "location": "Cần Thơ",
+      "treeCount": 24,
+      "isTestData": true,
+      "scenario": {
+        "ph": 6.2,
+        "ec": 0.95,
+        "vwc": 66,
+        "znDeficient": false,
+        "stage": "vegetative_growth"
+      }
+    },
+    {
+      "id": "mock-cai-lay",
+      "name": "Vườn Cai Lậy",
+      "location": "Tiền Giang",
+      "treeCount": 32,
+      "isTestData": true,
+      "scenario": {
+        "ph": 5.1,
+        "ec": 1.9,
+        "vwc": 38,
+        "znDeficient": true,
+        "stage": "fruit_development"
+      }
+    },
+    {
+      "id": "mock-chau-thanh",
+      "name": "Vườn Châu Thành",
+      "location": "Bến Tre",
+      "treeCount": 18,
+      "isTestData": true,
+      "scenario": {
+        "ph": 7.1,
+        "ec": 1.1,
+        "vwc": 65,
+        "znDeficient": null,
+        "stage": "post_harvest_recovery"
+      }
+    }
+  ],
+  "inputUnits": {
+    "ph": "pH giả định",
+    "ec": "mS/cm; EC đất đã đối chiếu, không phải ECe/EC nước tưới",
+    "vwc": "% nước theo thể tích, không thay bằng ẩm tương đối đầu dò",
+    "znDeficient": "true/false/null theo báo cáo, không phải số đo Cd"
+  },
+  "priorityPolicy": "Úng ưu tiên thoát nước ở mọi giai đoạn; cảnh báo lấy mức cao nhất, cộng tất cả cấm kỵ. CRS giữ mô hình pH hiện tại."
+}

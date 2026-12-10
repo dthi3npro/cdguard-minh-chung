@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {localCRSAnswer} from '../src/services/crsAssistantReply';
+import {assistantSmallTalk} from '../src/services/assistantConversation';
+import {readGardenAssistantContext,buildGardenAssistantPrompt} from '../src/services/gardenAssistantContext';
+import {sendGardenCRSMessage} from '../src/services/aiService';
+import {roomStorageService} from '../src/services/roomStorageService';
+import {DEFAULT_GARDEN} from '../src/services/demoDataService';
+import {crsResearchBand} from '../src/utils/cdResearchModel';
+const m=new Map<string,string>();Object.assign(globalThis,{localStorage:{getItem:(k:string)=>m.get(k)??null,setItem:(k:string,v:string)=>m.set(k,v),removeItem:(k:string)=>m.delete(k)},window:Object.assign(new EventTarget(),{setTimeout,clearTimeout,location:{hostname:'127.0.0.1'}})});roomStorageService.seedPhiYenMeasurements();
+test('explanation displays the existing band boundaries',()=>{const a=localCRSAnswer('CRS là gì',[],'vườn','unknown',null);assert.match(a,/dưới 25/);assert.match(a,/25–50/);assert.match(a,/50–75/);assert.match(a,/từ 75/);assert.match(a,/minh họa/);});
+test('CRS greeting offers relevant next steps',()=>{const a=assistantSmallTalk('chào bạn','crs')!;for(const x of ['xem chỉ số CRS','rủi ro của cây','việc cần làm'])assert.ok(a.includes(x));});
+test('garden CRS fallback and prompt carry the existing band and number of trees',async()=>{let c=readGardenAssistantContext(DEFAULT_GARDEN,'crs');if(!('currentCrs' in c))throw Error('missing CRS');const v=c.currentCrs!;const prompt=JSON.parse(buildGardenAssistantPrompt('CRS vườn thế nào',c));assert.equal(prompt.context.crsBand.label,crsResearchBand(v.mean).label);assert.equal(prompt.context.crsBand.count,v.count);assert.match(prompt.instructions.join(' '),/chỉ dùng đúng nhãn mức này/i);const prev=globalThis.fetch;globalThis.fetch=async()=>{throw Error('offline')};try{const a=await sendGardenCRSMessage('CRS vườn này thế nào',[],DEFAULT_GARDEN);assert.match(a,/11,4/);assert.match(a,/mức.*thấp/i);}finally{globalThis.fetch=prev;}});

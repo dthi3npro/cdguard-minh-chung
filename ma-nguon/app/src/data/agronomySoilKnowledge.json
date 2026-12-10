@@ -1,0 +1,308 @@
+[
+  {
+    "id": "soil_ec_method",
+    "crops": [],
+    "kind": "soil",
+    "title": "Đối chiếu EC đúng phương pháp đo",
+    "keywords": [
+      "ec",
+      "độ mặn",
+      "muối",
+      "ec cao",
+      "nước tưới",
+      "xâm nhập mặn"
+    ],
+    "summary": "EC của nước tưới, dịch chiết bão hòa đất và đầu dò tại chỗ có cách diễn giải khác nhau.",
+    "actions": [
+      "Ghi rõ EC đang đo đất hay nước và cách hiệu chuẩn đầu dò.",
+      "Đối chiếu EC nước tưới với mẫu đất chuẩn trước khi áp ngưỡng chịu mặn theo cây.",
+      "Chưa chốt lượng nước xả hoặc kết luận cây an toàn chỉ từ một số EC."
+    ],
+    "neededData": [
+      "Phương pháp đo EC",
+      "EC nước tưới",
+      "Loại đất và giống cây"
+    ],
+    "sources": [
+      {
+        "title": "Đại học Cần Thơ — EC và ECe trên đất lúa–tôm Bạc Liêu",
+        "url": "https://sj.ctu.edu.vn/ql/docgia/tacgia-10511/baibao-32182.html"
+      }
+    ]
+  },
+  {
+    "id": "soil_salinity_drainage",
+    "crops": [],
+    "kind": "soil",
+    "title": "Kiểm tra nguồn muối và khả năng thoát nước",
+    "keywords": [
+      "ec tăng",
+      "mặn",
+      "muối",
+      "xả mặn",
+      "triều",
+      "mùa khô",
+      "cải tạo",
+      "giải pháp"
+    ],
+    "summary": "Quản lý đất mặn cần xem chất lượng nước và đường thoát muối.",
+    "actions": [
+      "Kiểm tra nước cấp trước khi tưới, nhất là khi triều/mùa khô thay đổi.",
+      "Kiểm tra nước có thoát khỏi vùng rễ trước khi cân nhắc rửa muối.",
+      "Đo lại cùng vị trí và điều kiện; ghi lịch tưới, mưa, bón phân để đối chiếu EC."
+    ],
+    "neededData": [
+      "EC nước cấp",
+      "Khả năng thoát nước",
+      "Lịch tưới/mưa/bón phân"
+    ],
+    "sources": [
+      {
+        "title": "Khuyến nông Quốc gia — Hạn chế tác hại của mặn đến cây ăn trái",
+        "url": "https://khuyennongvn.gov.vn/khoa-hoc-cong-nghe/khcn-trong-nuoc/bien-phap-han-che-tac-hai-cua-man-den-cay-an-trai-13754.html"
+      }
+    ]
+  },
+  {
+    "id": "rice_water_stage",
+    "crops": [
+      "rice"
+    ],
+    "kind": "soil",
+    "title": "Quản lý nước lúa theo giai đoạn",
+    "keywords": [
+      "lúa",
+      "độ ẩm",
+      "tưới",
+      "ngập",
+      "thiếu nước",
+      "thoát nước",
+      "giai đoạn"
+    ],
+    "summary": "Nhu cầu nước của lúa phụ thuộc giai đoạn và kiểu canh tác; lúa nhạy với thiếu nước.",
+    "actions": [
+      "Ghi giai đoạn lúa và độ sâu nước ruộng trước khi thay đổi tưới.",
+      "Không áp hướng dẫn thoát úng của cây ăn trái trực tiếp cho ruộng lúa.",
+      "Đối chiếu nước cấp và hướng dẫn thủy lợi địa phương."
+    ],
+    "neededData": [
+      "Giai đoạn lúa",
+      "Độ sâu nước ruộng",
+      "Lịch tưới và chất lượng nước"
+    ],
+    "sources": [
+      {
+        "title": "Khuyến nông Quốc gia — Quy trình lúa chất lượng cao vùng ĐBSCL",
+        "url": "https://khuyennongvn.gov.vn/data/documents/0/2024/03/29/hangweb/so-tay-huong-dan-quy-trinh-1-trieu-ha-dbscl-ngay-27-3-2024.pdf"
+      }
+    ]
+  },
+  {
+    "id": "rice_nutrient_site",
+    "crops": [
+      "rice"
+    ],
+    "kind": "soil",
+    "title": "Bón phân lúa theo điều kiện ruộng",
+    "keywords": [
+      "lúa",
+      "phân bón",
+      "đạm",
+      "npk",
+      "dinh dưỡng",
+      "lộ trình",
+      "liều phân"
+    ],
+    "summary": "Quản lý dinh dưỡng theo ruộng cần giống, năng suất mục tiêu và lịch bón.",
+    "actions": [
+      "Ghi giống, ngày gieo/cấy, năng suất mục tiêu và lượng phân đã bón.",
+      "Dùng đánh giá đất/cây cùng lịch sử canh tác để lập kế hoạch phân.",
+      "Không suy ra đủ N/P/K từ EC hoặc tự tăng đạm chỉ vì lá vàng."
+    ],
+    "neededData": [
+      "Giống và ngày gieo/cấy",
+      "Kết quả đất và tình trạng lá",
+      "Lịch và lượng phân đã bón"
+    ],
+    "sources": [
+      {
+        "title": "Khuyến nông Quốc gia — Quy trình lúa chất lượng cao vùng ĐBSCL",
+        "url": "https://khuyennongvn.gov.vn/data/documents/0/2024/03/29/hangweb/so-tay-huong-dan-quy-trinh-1-trieu-ha-dbscl-ngay-27-3-2024.pdf"
+      }
+    ]
+  },
+  {
+    "id": "fruit_drainage",
+    "crops": [
+      "durian",
+      "mango",
+      "citrus",
+      "banana",
+      "coconut"
+    ],
+    "kind": "soil",
+    "title": "Kiểm tra ẩm và nước đọng ở cây ăn trái",
+    "keywords": [
+      "độ ẩm cao",
+      "úng",
+      "ngập",
+      "mưa",
+      "mương",
+      "rễ",
+      "thoát nước",
+      "cải tạo"
+    ],
+    "summary": "Nước đọng và thoát nước kém cần được kiểm tra trực tiếp tại vườn.",
+    "actions": [
+      "Quan sát nước đọng, điểm nghẽn và đường thoát quanh vùng rễ.",
+      "Đối chiếu độ ẩm đầu dò với hiện trạng đất và lịch mưa/tưới.",
+      "Nhờ cán bộ chọn biện pháp phù hợp địa hình, không tưới thêm theo lịch cố định."
+    ],
+    "neededData": [
+      "Hiệu chuẩn đầu dò ẩm",
+      "Nước đọng và địa hình",
+      "Mưa/tưới gần nhất"
+    ],
+    "sources": [
+      {
+        "title": "Khuyến nông Quốc gia — Đốm rong và quản lý vườn mùa mưa",
+        "url": "https://khuyennongvn.gov.vn/khoa-hoc-cong-nghe/khcn-trong-nuoc/phong-tri-benh-dom-rong-tren-cay-an-trai-trong-mua-mua-17309.html"
+      }
+    ]
+  },
+  {
+    "id": "fruit_citrus_yellowing",
+    "crops": [
+      "citrus"
+    ],
+    "kind": "disease",
+    "title": "Phân biệt vàng lá cây có múi",
+    "keywords": [
+      "cam",
+      "quýt",
+      "bưởi",
+      "chanh",
+      "vàng lá",
+      "gân xanh",
+      "greening",
+      "thiếu kẽm",
+      "rễ"
+    ],
+    "summary": "Vàng lá cây có múi có thể do Greening, rễ hoặc thiếu dinh dưỡng.",
+    "actions": [
+      "Ghi triệu chứng xuất hiện đều hay từng cành; chụp cả quả và rễ nếu quan sát được.",
+      "Kiểm tra rầy chổng cánh, nguồn giống và tình trạng thoát nước.",
+      "Gửi mẫu xác nhận trước khi quyết định loại bỏ cây hoặc xử lý bệnh."
+    ],
+    "neededData": [
+      "Ảnh nhiều cành/lá",
+      "Phân bố triệu chứng",
+      "Nguồn giống và côn trùng môi giới"
+    ],
+    "sources": [
+      {
+        "title": "Cục BVTV — Bệnh cây có múi",
+        "url": "https://chicucttbvtvhcm.gov.vn/hoat-dong-don-vi/quy-trinh-ky-thuat-quan-ly-tong-hop-benh-greening-benh-vang-la-thoi-re-va-benh-tristeza-hai-cay-co-mui-1451.html"
+      }
+    ]
+  },
+  {
+    "id": "banana_soil_water",
+    "crops": [
+      "banana"
+    ],
+    "kind": "soil",
+    "title": "Theo dõi đất và nước cho chuối",
+    "keywords": [
+      "chuối",
+      "đất",
+      "mặn",
+      "thoát nước",
+      "tưới",
+      "phân bón",
+      "ẩm thấp"
+    ],
+    "summary": "Chuối cần đất thoát nước tốt; đất mặn hoặc kiềm cần được đánh giá.",
+    "actions": [
+      "Kiểm tra thoát nước và EC nước cấp.",
+      "Ghi tuổi/giai đoạn chuối và sinh trưởng trước khi lập lịch tưới/bón.",
+      "Phân biệt lá vàng do điều kiện đất với đốm lá hoặc bệnh héo."
+    ],
+    "neededData": [
+      "Giai đoạn chuối",
+      "Chất lượng nước",
+      "Ảnh và phân bố triệu chứng"
+    ],
+    "sources": [
+      {
+        "title": "Khuyến nông Quốc gia — Kỹ thuật trồng và chăm sóc chuối",
+        "url": "https://khuyennongvn.gov.vn/portals/0/tailieu/2018/05/quynhkn/sach_chuoi_in.pdf"
+      }
+    ]
+  },
+  {
+    "id": "mango_sooty_insects",
+    "crops": [
+      "mango"
+    ],
+    "kind": "disease",
+    "title": "Bồ hóng xoài và côn trùng tiết mật",
+    "keywords": [
+      "xoài",
+      "bồ hóng",
+      "đen lá",
+      "rầy",
+      "rệp",
+      "dịch mật"
+    ],
+    "summary": "Bồ hóng phát triển trên dịch mật của côn trùng, nên cần kiểm tra cả côn trùng.",
+    "actions": [
+      "Chụp lớp đen và kiểm tra rầy/rệp ở hai mặt lá.",
+      "Ghi mật độ, giai đoạn sâu và mức hại để chọn cách quản lý.",
+      "Không chỉ xử lý lớp nấm mà bỏ qua nguồn dịch mật."
+    ],
+    "neededData": [
+      "Côn trùng thực tế",
+      "Mức độ tổn thương",
+      "Giai đoạn xoài"
+    ],
+    "sources": [
+      {
+        "title": "Khuyến nông Quốc gia — Hỏi đáp rầy và bồ hóng xoài",
+        "url": "https://khuyennongvn.gov.vn/portals/0/tailieu/tailieu/ttknvn_so_6.pdf"
+      }
+    ]
+  },
+  {
+    "id": "crop_ipm",
+    "crops": [],
+    "kind": "general",
+    "title": "Đề xuất theo quản lý sức khỏe cây trồng",
+    "keywords": [
+      "sâu bệnh",
+      "thuốc",
+      "giải pháp",
+      "đề xuất",
+      "xử lý",
+      "bệnh",
+      "phòng trừ"
+    ],
+    "summary": "Quản lý sức khỏe cây trồng phối hợp giống, canh tác, sinh học và kiểm tra dịch hại.",
+    "actions": [
+      "Xác nhận loại cây, triệu chứng và mức hại trước khi chọn biện pháp.",
+      "Ưu tiên theo dõi và biện pháp canh tác phù hợp điều kiện thực tế.",
+      "Thuốc chỉ dùng theo nhãn đăng ký tại địa phương sau khi xác nhận đối tượng."
+    ],
+    "neededData": [
+      "Loại cây/giống",
+      "Giai đoạn cây",
+      "Đối tượng và mức hại"
+    ],
+    "sources": [
+      {
+        "title": "Cục Trồng trọt và BVTV — IPHM",
+        "url": "https://www.ppd.gov.vn/quan-ly-suc-khoe-cay-trong-iphm.html"
+      }
+    ]
+  }
+]

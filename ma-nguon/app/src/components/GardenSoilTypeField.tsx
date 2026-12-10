@@ -1,0 +1,7 @@
+import React,{useId} from 'react';
+
+/** Soil characteristics are a declaration, separate from the particle-size class. */
+export function GardenSoilTypeField({value='',onChange,clayPercent,onClayChange}:{value?:string;onChange:(value:string)=>void;clayPercent?:number|null;onClayChange?:(value:number|null)=>void}){
+ const options=useId();
+ return <div className="space-y-3"><label className="block space-y-2"><span className="font-bold">Đặc điểm đất · khai báo</span><input aria-label="Đặc điểm đất của vườn" list={options} value={value} maxLength={200} placeholder="Chưa rõ" onChange={e=>onChange(e.target.value)} className="min-h-12 w-full rounded-xl border border-slate-300 bg-white p-3 text-base"/><datalist id={options}>{['Đất phèn','Đất phù sa','Chưa rõ'].map(label=><option key={label} value={label}/>)}</datalist><small className="block text-slate-600">Khác với sa cấu. Khai báo này chưa phải kết quả phân tích đã xác nhận.</small></label>{onClayChange&&<label className="block text-sm">Sét theo phân tích phòng lab (%, tùy chọn)<input aria-label="Phần trăm sét từ phòng lab" type="number" min="0" max="100" step="any" value={clayPercent??''} onChange={e=>onClayChange(e.target.value===''?null:Number(e.target.value))} className="mt-1 min-h-12 w-full rounded-xl border p-3"/><small className="block text-slate-600">Để trống nếu chưa phân tích. Không suy từ tên sa cấu.</small></label>}</div>;
+}

@@ -1,0 +1,3019 @@
+{
+  "version": "cdguard-control-profiles-20261113-v1",
+  "synthetic": true,
+  "count": 14,
+  "profiles": [
+    {
+      "profileId": "CTRL-01",
+      "counterfactualPair": "PAIR-LIMING-1A (chưa bón vôi)",
+      "synthetic": true,
+      "gardenContext": {
+        "gardenId": "G-SIM-01",
+        "gardenName": "Vườn đối chứng Ô Môn (mô phỏng)",
+        "region": "Cần Thơ",
+        "soilTexture": "silty_clay",
+        "soilTypeDeclared": "Đất phèn nhẹ lên liếp",
+        "waterCondition": {
+          "waterSource": "Kênh nội đồng ngọt",
+          "waterEcUsCm": 220,
+          "salinityApproxPpt": 0.14,
+          "salinityRiskSeason": false
+        },
+        "limingHistoryShared": {
+          "status": "never",
+          "scope": "garden_shared",
+          "product": null,
+          "ccePercent": null,
+          "amountKg": null,
+          "appliedOn": null,
+          "areaOrZone": null
+        },
+        "provenanceConfidence": {
+          "soilTextureSource": "Phiếu phân tích cơ giới vườn",
+          "limingSource": "Chủ vườn khai báo",
+          "waterSourceReliability": "Đo trực tiếp nước mương"
+        }
+      },
+      "treeContext": {
+        "treeId": "T-SIM-01",
+        "treeName": "Cây H1C1 (Ri6 7 năm)",
+        "variety": "Ri6",
+        "growthStage": "sau_thu_hoach",
+        "corner": 2,
+        "siteContext": "B_MID_BED",
+        "measurement": {
+          "measurementId": "M-SIM-01",
+          "measuredAt": "2026-11-10T08:30:00+07:00",
+          "method": "es_soil_7in1",
+          "depthCm": 15,
+          "ph": 4.9,
+          "ecDsM": 0.72,
+          "moisturePct": 58.0,
+          "tempC": 29.5,
+          "nRaw": 42,
+          "pRaw": 18,
+          "kRaw": 65,
+          "npkConfidence": "sensor_estimate_uncalibrated_do_not_dose",
+          "standingWater": false,
+          "weatherOrIrrigationNote": "Trời ráo, tưới nhẹ hôm trước",
+          "qualityFlags": []
+        },
+        "modelPrediction": {
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "crsRaw": 44.77,
+          "crsDisplay": 44.77,
+          "band": "Chỉ số vừa",
+          "cdPredUgKg": 1.8608,
+          "cdUnit": "µg/kg",
+          "status": "research",
+          "calibrationDomainPh": [
+            4.445,
+            7.565
+          ],
+          "uncertaintyNote": "CRS/Cd dự đoán hiệu chỉnh trên 8 mẫu đất phèn sét pha thịt (AAS); chưa kiểm định độc lập đa vườn, không thay thế xét nghiệm."
+        },
+        "comparableHistory": {
+          "comparable": true,
+          "reasonIfNotComparable": null,
+          "previousMeasurementId": "M-SIM-01-PREV",
+          "previousMeasuredAt": "2026-10-10T08:20:00+07:00",
+          "previousPh": 5.05,
+          "previousCrs": 37.76,
+          "previousEcDsM": 0.68,
+          "previousMoisturePct": 60.0,
+          "deltaPh": -0.15,
+          "deltaCrs": 7.01
+        },
+        "recentActions": [],
+        "leafObservation": null,
+        "labResults": null
+      },
+      "protocolPlan": {
+        "schemaVersion": "cdguard-protocol-v1",
+        "protocolId": "PROT-LIME-NEW-01",
+        "version": "1.0.0",
+        "evidenceLevel": "C",
+        "sources": [
+          {
+            "sourceId": "SRC-01",
+            "claimScope": "pH mục tiêu 5,5–6,5"
+          },
+          {
+            "sourceId": "SRC-02",
+            "claimScope": "Khung tham khảo vôi VietGAP"
+          },
+          {
+            "sourceId": "SRC-13",
+            "claimScope": "Thời gian đánh giá vôi nông nghiệp 90–180 ngày"
+          }
+        ],
+        "contextBinding": {
+          "gardenId": "G-SIM-01",
+          "treeId": "T-SIM-01",
+          "corner": 2,
+          "measurementId": "M-SIM-01",
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "createdAt": "2026-11-13T17:15:00+07:00"
+        },
+        "applicableConditions": [
+          "pH 4,9 < 5,5; CRS = 44,77 (Chỉ số vừa)",
+          "Vườn ghi nhận chưa bón vôi (never)",
+          "Đất không đọng nước, giai đoạn sau thu hoạch"
+        ],
+        "contraindications": [
+          "Không tự ấn định số kg/cây khi thiếu kết quả sức đệm BC hoặc diện tích vùng bón r1–r2",
+          "Không trộn chung vôi với phân đạm"
+        ],
+        "requiredInputs": [
+          "pH",
+          "soilTexture",
+          "limingHistoryShared",
+          "canopyRadiusOrArea"
+        ],
+        "missingInputs": [
+          "Bán kính tán r1–r2 hoặc chỉ tiêu sức đệm (BC) để xác định lượng vôi cụ thể với cán bộ kỹ thuật"
+        ],
+        "selectedActions": [
+          {
+            "actionId": "ACT-LIME-PREP",
+            "title": "Chuẩn bị cải tạo chua bằng vôi bột/dolomite sau khi chốt nhu cầu vôi",
+            "priorityTier": "soil_remediation",
+            "location": "Vùng hình chiếu tán Cây H1C1, chừa cổ rễ",
+            "materials": [
+              "CaCO3 (CCE ~100%) hoặc Dolomite (CCE ~109%)"
+            ],
+            "dosePolicy": "Không tự kê kg từ CRS; cần đo bán kính tán/phiếu đất với cán bộ",
+            "recommendedReferenceRate": {
+              "valueText": "2–3 kg vôi bột/mô đất phèn hoặc 2–4 kg CaO/cây kinh doanh (chỉ là khung tham khảo VietGAP chung, không thay đơn từng cây)",
+              "scopeWarning": "Không tự áp thành đơn định lượng riêng cho Cây H1C1",
+              "sourceId": "SRC-02"
+            },
+            "actualAppliedLog": {
+              "material": null,
+              "amount": null,
+              "unit": null,
+              "appliedOn": null,
+              "scope": "garden_shared"
+            },
+            "sourceIds": [
+              "SRC-01",
+              "SRC-02",
+              "SRC-13"
+            ]
+          },
+          {
+            "actionId": "ACT-INPUT-AUDIT",
+            "title": "Rà bao bì phân lân và tránh KCl trên đất chua",
+            "priorityTier": "input_control",
+            "location": "Kho vật tư & gốc Cây H1C1",
+            "materials": [
+              "Nhãn phân bón hiện có"
+            ],
+            "dosePolicy": "Kiểm tra hợp quy QCVN 01-189:2019/BNNPTNT",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-01",
+              "SRC-15"
+            ]
+          }
+        ],
+        "excludedActions": [
+          {
+            "actionId": "PROT-DRAIN-01",
+            "reason": "Độ ẩm 58% và không có nước đọng"
+          },
+          {
+            "actionId": "PROT-LAB-CD-01",
+            "reason": "CRS 44,77 ở mức Vừa, ưu tiên cải tạo pH và kiểm soát đầu vào trước (có thể xét nghiệm tùy nhu cầu vườn)"
+          }
+        ],
+        "steps": [
+          "Giữ pH 4,9 (góc 2, sâu 15 cm) làm mốc trước bón.",
+          "Trao đổi cán bộ kỹ thuật để xác định lượng vôi bột/dolomite phù hợp sức đệm đất phèn.",
+          "Rải đều vùng tán (tránh sát cổ rễ), tưới ẩm nhẹ và tách xa ngày bón đạm.",
+          "Ghi loại, lượng, ngày và vùng bón vào Nhật ký vôi của vườn."
+        ],
+        "completionCriteria": [
+          "Đã cập nhật nhật ký vôi thực tế tại hồ sơ vườn",
+          "Đã rà xong nguồn phân lân/kali"
+        ],
+        "followUp": {
+          "followUpType": "post_intervention",
+          "triggerEvent": "Tính từ ngày hoàn thành bón vôi được ghi nhận",
+          "earliestDays": null,
+          "latestDays": null,
+          "timingStatus": "sourced_range",
+          "requiredConditions": [
+            "Đất đủ ẩm sau bón; không lấy mẫu trên hạt vôi chưa tan"
+          ],
+          "measurements": [
+            "pH (đủ 4 góc)",
+            "EC (dS/m)",
+            "Độ ẩm (%)"
+          ],
+          "delayConditions": [
+            "Đất khô hạn chưa có nước hòa tan vôi"
+          ],
+          "decisionRules": {
+            "continueWhen": "pH tăng tiến về 5,5–6,5",
+            "adjustWhen": "Sau 90–180 ngày (khung đánh giá CaCO3/dolomite đầy đủ; không bón lặp trong 35 ngày đầu) pH vẫn < 5,5 -> hội ý cán bộ kỹ thuật",
+            "escalateToLabWhen": "Nếu pH không cải thiện hoặc trước vụ nuôi trái -> xét nghiệm Cd CaCl2 0,01 M"
+          },
+          "sourceIds": [
+            "SRC-13",
+            "SRC-21"
+          ]
+        }
+      }
+    },
+    {
+      "profileId": "CTRL-02",
+      "counterfactualPair": "PAIR-LIMING-1B (cùng pH 4,9 / CRS 44,77 nhưng đã bón vôi 18 ngày trước)",
+      "synthetic": true,
+      "gardenContext": {
+        "gardenId": "G-SIM-02",
+        "gardenName": "Vườn đối chứng Ô Môn B (mô phỏng)",
+        "region": "Cần Thơ",
+        "soilTexture": "silty_clay",
+        "soilTypeDeclared": "Đất phèn nhẹ lên liếp",
+        "waterCondition": {
+          "waterSource": "Kênh nội đồng ngọt",
+          "waterEcUsCm": 220,
+          "salinityApproxPpt": 0.14,
+          "salinityRiskSeason": false
+        },
+        "limingHistoryShared": {
+          "status": "applied",
+          "scope": "garden_shared",
+          "product": "Vôi bột nông nghiệp (CaCO3)",
+          "ccePercent": 100,
+          "amountKg": 3.0,
+          "appliedOn": "2026-10-26",
+          "areaOrZone": "Toàn vườn (khoảng 3 kg/gốc)"
+        },
+        "provenanceConfidence": {
+          "soilTextureSource": "Phiếu phân tích cơ giới vườn",
+          "limingSource": "Nhật ký vườn có ngày & lượng",
+          "waterSourceReliability": "Đo trực tiếp nước mương"
+        }
+      },
+      "treeContext": {
+        "treeId": "T-SIM-02",
+        "treeName": "Cây H1C2 (Ri6 7 năm)",
+        "variety": "Ri6",
+        "growthStage": "sau_thu_hoach",
+        "corner": 2,
+        "siteContext": "B_MID_BED",
+        "measurement": {
+          "measurementId": "M-SIM-02",
+          "measuredAt": "2026-11-13T08:30:00+07:00",
+          "method": "es_soil_7in1",
+          "depthCm": 15,
+          "ph": 4.9,
+          "ecDsM": 0.75,
+          "moisturePct": 56.0,
+          "tempC": 29.2,
+          "nRaw": 40,
+          "pRaw": 17,
+          "kRaw": 63,
+          "npkConfidence": "sensor_estimate_uncalibrated_do_not_dose",
+          "standingWater": false,
+          "weatherOrIrrigationNote": "Ẩm đều",
+          "qualityFlags": []
+        },
+        "modelPrediction": {
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "crsRaw": 44.77,
+          "crsDisplay": 44.77,
+          "band": "Chỉ số vừa",
+          "cdPredUgKg": 1.8608,
+          "cdUnit": "µg/kg",
+          "status": "research",
+          "calibrationDomainPh": [
+            4.445,
+            7.565
+          ],
+          "uncertaintyNote": "CRS/Cd dự đoán hiệu chỉnh trên 8 mẫu đất phèn sét pha thịt (AAS); chưa kiểm định độc lập đa vườn, không thay thế xét nghiệm."
+        },
+        "comparableHistory": {
+          "comparable": true,
+          "reasonIfNotComparable": null,
+          "previousMeasurementId": "M-SIM-02-BASE",
+          "previousMeasuredAt": "2026-10-25T08:30:00+07:00",
+          "previousPh": 4.65,
+          "previousCrs": 64.51,
+          "previousEcDsM": 0.7,
+          "previousMoisturePct": 57.0,
+          "deltaPh": 0.25,
+          "deltaCrs": -19.74
+        },
+        "recentActions": [
+          {
+            "actionType": "liming",
+            "description": "Rải CaCO3 3 kg/gốc toàn vườn",
+            "performedOn": "2026-10-26",
+            "followUpOutcome": null
+          }
+        ],
+        "leafObservation": null,
+        "labResults": null
+      },
+      "protocolPlan": {
+        "schemaVersion": "cdguard-protocol-v1",
+        "protocolId": "PROT-LIME-APPLIED-01",
+        "version": "1.0.0",
+        "evidenceLevel": "C",
+        "sources": [
+          {
+            "sourceId": "SRC-13",
+            "claimScope": "Đá vôi CaCO3 cần thời gian hòa tan, tránh bón lặp ở tuần thứ 2–4"
+          },
+          {
+            "sourceId": "SRC-21",
+            "claimScope": "Chính sách F2 VOI_DANG_PHAN_UNG ẩn gợi ý bón thêm trong 35 ngày"
+          }
+        ],
+        "contextBinding": {
+          "gardenId": "G-SIM-02",
+          "treeId": "T-SIM-02",
+          "corner": 2,
+          "measurementId": "M-SIM-02",
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "createdAt": "2026-11-13T17:15:00+07:00"
+        },
+        "applicableConditions": [
+          "Cùng pH 4,9 / CRS 44,77 như CTRL-01 nhưng đã bón CaCO3 18 ngày trước (2026-10-26)",
+          "pH đã nhích từ 4,65 lên 4,90 (+0,25)"
+        ],
+        "contraindications": [
+          "KHÔNG bón lặp thêm vôi ở ngày thứ 18",
+          "Không đánh giá thất bại vôi trước khi đủ thời gian phản ứng"
+        ],
+        "requiredInputs": [
+          "appliedOn",
+          "product",
+          "amountKg",
+          "previousComparablePh"
+        ],
+        "missingInputs": [],
+        "selectedActions": [
+          {
+            "actionId": "ACT-HOLD-LIME",
+            "title": "Tạm hoãn bón thêm vôi; theo dõi tiếp đáp ứng của đợt bón ngày 26/10/2026",
+            "priorityTier": "monitoring",
+            "location": "Góc 2 Cây H1C2",
+            "materials": [],
+            "dosePolicy": "Không bón thêm vôi",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": {
+              "material": "CaCO3",
+              "amount": 3.0,
+              "unit": "kg",
+              "appliedOn": "2026-10-26",
+              "scope": "garden_shared"
+            },
+            "sourceIds": [
+              "SRC-13",
+              "SRC-21"
+            ]
+          },
+          {
+            "actionId": "ACT-CHECK-SPREAD",
+            "title": "Kiểm tra mặt đất xem vôi có vón cục hay quá khô không",
+            "priorityTier": "soil_remediation",
+            "location": "Vùng tán Cây H1C2",
+            "materials": [],
+            "dosePolicy": "Chỉ giữ ẩm đều, không cày sâu",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-12",
+              "SRC-13"
+            ]
+          }
+        ],
+        "excludedActions": [
+          {
+            "actionId": "PROT-LIME-NEW-01",
+            "reason": "Vườn đã bón CaCO3 ngày 26/10/2026 (mới 18 ngày, đang trong thời gian phản ứng)"
+          }
+        ],
+        "steps": [
+          "Giữ nguyên mốc đối chiếu pH 4,65 (25/10) và pH 4,90 (13/11).",
+          "Không bón chồng thêm vôi trong giai đoạn vôi đang tan.",
+          "Kiểm tra ẩm độ mặt liếp để đảm bảo vôi tiếp tục phản ứng.",
+          "Chờ đủ mốc theo dõi trước khi đo đánh giá tiếp."
+        ],
+        "completionCriteria": [
+          "Đã kiểm tra độ tan/ẩm quanh tán",
+          "Đã lên lịch đo lại sau ít nhất đủ 35 ngày từ 26/10/2026 (và đánh giá đầy đủ ở 90–180 ngày)"
+        ],
+        "followUp": {
+          "followUpType": "post_intervention",
+          "triggerEvent": "Tính từ ngày bón vôi 2026-10-26",
+          "earliestDays": 35,
+          "latestDays": 180,
+          "timingStatus": "sourced_range",
+          "requiredConditions": [
+            "Mốc 35 ngày theo chính sách app F2 hết cảnh báo VOI_DANG_PHAN_UNG; đánh giá cân bằng CaCO3 đầy đủ 90–180 ngày theo khuyến nông"
+          ],
+          "measurements": [
+            "pH cùng góc 2, sâu 15 cm, cùng đầu dò"
+          ],
+          "delayConditions": [
+            "Đất bị khô kéo dài hoặc vừa bón phân đạm/NPK"
+          ],
+          "decisionRules": {
+            "continueWhen": "pH tiếp tục tiến về >= 5,5",
+            "adjustWhen": "Sau 90–180 ngày pH vẫn dừng < 5,5 -> hội ý cán bộ kỹ thuật tính phần bổ sung",
+            "escalateToLabWhen": "Nếu pH đã đạt >= 5,5 nhưng vườn có tiền sử lân cao -> kiểm tra Cd CaCl2 0,01 M"
+          },
+          "sourceIds": [
+            "SRC-13",
+            "SRC-21"
+          ]
+        }
+      }
+    },
+    {
+      "profileId": "CTRL-03",
+      "counterfactualPair": "PAIR-WATER-2A (CRS 70,68 cao + đang đọng nước vùng trũng)",
+      "synthetic": true,
+      "gardenContext": {
+        "gardenId": "G-SIM-03",
+        "gardenName": "Vườn Phong Điền (mô phỏng)",
+        "region": "Cần Thơ",
+        "soilTexture": "silty_clay",
+        "soilTypeDeclared": "Đất phèn",
+        "waterCondition": {
+          "waterSource": "Mương vườn",
+          "waterEcUsCm": 310,
+          "salinityApproxPpt": 0.2,
+          "salinityRiskSeason": false
+        },
+        "limingHistoryShared": {
+          "status": "unknown",
+          "scope": "garden_shared",
+          "product": null,
+          "ccePercent": null,
+          "amountKg": null,
+          "appliedOn": null,
+          "areaOrZone": null
+        },
+        "provenanceConfidence": {
+          "soilTextureSource": "Chọn lớp USDA",
+          "limingSource": "Chưa xác minh",
+          "waterSourceReliability": "Ước lượng"
+        }
+      },
+      "treeContext": {
+        "treeId": "T-SIM-03",
+        "treeName": "Cây H2C4 (Ri6 6 năm)",
+        "variety": "Ri6",
+        "growthStage": "ra_dot",
+        "corner": 1,
+        "siteContext": "C_LOW_SPOT",
+        "measurement": {
+          "measurementId": "M-SIM-03",
+          "measuredAt": "2026-11-12T15:00:00+07:00",
+          "method": "es_soil_7in1",
+          "depthCm": 15,
+          "ph": 4.6,
+          "ecDsM": 0.95,
+          "moisturePct": 88.0,
+          "tempC": 27.5,
+          "nRaw": null,
+          "pRaw": null,
+          "kRaw": null,
+          "npkConfidence": "sensor_estimate_uncalibrated_do_not_dose",
+          "standingWater": true,
+          "weatherOrIrrigationNote": "Sau mưa lớn, góc trũng còn đọng nước",
+          "qualityFlags": []
+        },
+        "modelPrediction": {
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "crsRaw": 70.68,
+          "crsDisplay": 70.68,
+          "band": "Chỉ số cao",
+          "cdPredUgKg": 2.9376,
+          "cdUnit": "µg/kg",
+          "status": "research",
+          "calibrationDomainPh": [
+            4.445,
+            7.565
+          ],
+          "uncertaintyNote": "CRS/Cd dự đoán hiệu chỉnh trên 8 mẫu đất phèn sét pha thịt (AAS); chưa kiểm định độc lập đa vườn, không thay thế xét nghiệm."
+        },
+        "comparableHistory": {
+          "comparable": false,
+          "reasonIfNotComparable": "Chưa có lần đo trước cùng góc 1",
+          "previousMeasurementId": null,
+          "previousMeasuredAt": null,
+          "previousPh": null,
+          "previousCrs": null,
+          "previousEcDsM": null,
+          "previousMoisturePct": null,
+          "deltaPh": null,
+          "deltaCrs": null
+        },
+        "recentActions": [],
+        "leafObservation": null,
+        "labResults": null
+      },
+      "protocolPlan": {
+        "schemaVersion": "cdguard-protocol-v1",
+        "protocolId": "PROT-DRAIN-01",
+        "version": "1.0.0",
+        "evidenceLevel": "C",
+        "sources": [
+          {
+            "sourceId": "SRC-11",
+            "claimScope": "Ưu tiên thoát nước khẩn sau mưa/ngập"
+          },
+          {
+            "sourceId": "SRC-09",
+            "claimScope": "Tránh rút kiệt nước phèn đột ngột"
+          },
+          {
+            "sourceId": "SRC-20",
+            "claimScope": "CRS 70,68 cao -> lên kế hoạch xét nghiệm xác nhận sau khi đất ráo"
+          }
+        ],
+        "contextBinding": {
+          "gardenId": "G-SIM-03",
+          "treeId": "T-SIM-03",
+          "corner": 1,
+          "measurementId": "M-SIM-03",
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "createdAt": "2026-11-13T17:15:00+07:00"
+        },
+        "applicableConditions": [
+          "CRS = 70,68 (Chỉ số cao), pH = 4,6",
+          "Góc 1 vùng trũng đang đọng nước, ẩm 88%"
+        ],
+        "contraindications": [
+          "Không rải vôi hoặc phân vô cơ trực tiếp xuống vũng nước đọng",
+          "Không phủ rơm/mụn dừa khi gốc đang úng",
+          "Không xới sâu làm đứt rễ tơ"
+        ],
+        "requiredInputs": [
+          "standingWater",
+          "moisturePct",
+          "soilTypeDeclared"
+        ],
+        "missingInputs": [
+          "Lịch sử bón vôi chung của vườn"
+        ],
+        "selectedActions": [
+          {
+            "actionId": "ACT-DRAIN-URGENT",
+            "title": "Khơi thông rãnh thoát nước ngay tại Góc 1 vùng trũng",
+            "priorityTier": "urgent_physical",
+            "location": "Góc 1 Cây H2C4 và rãnh xẻ liếp",
+            "materials": [
+              "Dụng cụ khơi rãnh nhẹ"
+            ],
+            "dosePolicy": "Thao tác cơ học, không dùng hóa chất",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-11",
+              "SRC-09"
+            ]
+          },
+          {
+            "actionId": "ACT-VERIFY-LIME-HIST",
+            "title": "Hỏi lại lịch sử vôi của vườn trong lúc chờ đất ráo",
+            "priorityTier": "input_control",
+            "location": "Hồ sơ vườn",
+            "materials": [],
+            "dosePolicy": "Không tự bón vôi khi chưa rõ lần trước",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-21"
+            ]
+          },
+          {
+            "actionId": "ACT-PLAN-LAB-CD",
+            "title": "Lên lịch lấy mẫu đất xét nghiệm Cd sau khi mặt đất ráo ổn định",
+            "priorityTier": "lab_confirm",
+            "location": "Góc 1 Cây H2C4",
+            "materials": [
+              "Túi mẫu sạch"
+            ],
+            "dosePolicy": "Lấy mẫu đúng góc sau khi rút nước",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-20"
+            ]
+          }
+        ],
+        "excludedActions": [
+          {
+            "actionId": "PROT-ORG-BIO-01",
+            "reason": "Chống chỉ định phủ giữ ẩm/bón hữu cơ khi gốc đang đọng nước"
+          },
+          {
+            "actionId": "PROT-LIME-NEW-01",
+            "reason": "Chưa rõ lịch sử vôi và đang ngập úng"
+          }
+        ],
+        "steps": [
+          "Khơi rãnh rút nước đọng ở Góc 1 ngay trong ngày.",
+          "Ngưng tưới và ngưng bón phân vô cơ cho cây này.",
+          "Hỏi người chăm vườn để điền lịch sử vôi của vườn.",
+          "Khi mặt đất ráo (3–7 ngày): xới phá váng nông 1–3 cm nếu mặt đóng váng, đo lại pH/ẩm và kiểm tra cổ rễ."
+        ],
+        "completionCriteria": [
+          "Hết nước đọng tại góc trũng",
+          "Cập nhật lịch sử vôi và đo lại khi đất ráo"
+        ],
+        "followUp": {
+          "followUpType": "post_intervention",
+          "triggerEvent": "Từ lúc khơi thông rãnh thoát nước",
+          "earliestDays": 1,
+          "latestDays": 7,
+          "timingStatus": "sourced_range",
+          "requiredConditions": [
+            "Mặt đất hết nước đọng khi đo kiểm tra (3–7 ngày)"
+          ],
+          "measurements": [
+            "Kiểm tra rút nước (12–48 giờ)",
+            "Độ ẩm, pH, EC góc 1 sau 3–7 ngày",
+            "Theo dõi thối rễ 2–3 tháng"
+          ],
+          "delayConditions": [
+            "Mưa bão tiếp diễn chưa rút nước"
+          ],
+          "decisionRules": {
+            "continueWhen": "Nước rút hết, rễ bình thường -> xử lý tiếp bước xác minh vôi/cải tạo pH",
+            "adjustWhen": "pH tụt thêm >= 0,5 sau rút nước (nghi oxy hóa phèn) -> giữ ẩm vừa phải, tránh hạ mực nước mương quá sâu",
+            "escalateToLabWhen": "CRS vẫn >= 50 khi đất ráo -> gửi mẫu đất góc 1 đo Cd chiết CaCl2 0,01 M"
+          },
+          "sourceIds": [
+            "SRC-11",
+            "SRC-09",
+            "SRC-20"
+          ]
+        }
+      }
+    },
+    {
+      "profileId": "CTRL-04",
+      "counterfactualPair": "PAIR-WATER-2B (cùng pH 4,6 / CRS 70,68 nhưng đất thịt pha cát khô, gò cao, chưa bón vôi)",
+      "synthetic": true,
+      "gardenContext": {
+        "gardenId": "G-SIM-04",
+        "gardenName": "Vườn Thốt Nốt (mô phỏng)",
+        "region": "Cần Thơ",
+        "soilTexture": "sandy_loam",
+        "soilTypeDeclared": "Đất giồng pha cát",
+        "waterCondition": {
+          "waterSource": "Sông Hậu (ngọt quanh năm)",
+          "waterEcUsCm": 180,
+          "salinityApproxPpt": 0.12,
+          "salinityRiskSeason": false
+        },
+        "limingHistoryShared": {
+          "status": "never",
+          "scope": "garden_shared",
+          "product": null,
+          "ccePercent": null,
+          "amountKg": null,
+          "appliedOn": null,
+          "areaOrZone": null
+        },
+        "provenanceConfidence": {
+          "soilTextureSource": "Phiếu cơ giới USDA",
+          "limingSource": "Chủ vườn xác nhận chưa bón",
+          "waterSourceReliability": "Đo trực tiếp"
+        }
+      },
+      "treeContext": {
+        "treeId": "T-SIM-04",
+        "treeName": "Cây H3C1 (Monthong 5 năm)",
+        "variety": "Monthong",
+        "growthStage": "ra_dot",
+        "corner": 4,
+        "siteContext": "D_HIGH_MOUND",
+        "measurement": {
+          "measurementId": "M-SIM-04",
+          "measuredAt": "2026-11-12T15:10:00+07:00",
+          "method": "es_soil_7in1",
+          "depthCm": 15,
+          "ph": 4.6,
+          "ecDsM": 0.45,
+          "moisturePct": 42.0,
+          "tempC": 31.0,
+          "nRaw": 25,
+          "pRaw": 12,
+          "kRaw": 40,
+          "npkConfidence": "sensor_estimate_uncalibrated_do_not_dose",
+          "standingWater": false,
+          "weatherOrIrrigationNote": "Đất ráo, thoát nước nhanh",
+          "qualityFlags": []
+        },
+        "modelPrediction": {
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "crsRaw": 70.68,
+          "crsDisplay": 70.68,
+          "band": "Chỉ số cao",
+          "cdPredUgKg": 2.9376,
+          "cdUnit": "µg/kg",
+          "status": "research",
+          "calibrationDomainPh": [
+            4.445,
+            7.565
+          ],
+          "uncertaintyNote": "CRS/Cd dự đoán hiệu chỉnh trên 8 mẫu đất phèn sét pha thịt (AAS); chưa kiểm định độc lập đa vườn, không thay thế xét nghiệm."
+        },
+        "comparableHistory": {
+          "comparable": false,
+          "reasonIfNotComparable": "Chưa có lần đo trước cùng góc 4",
+          "previousMeasurementId": null,
+          "previousMeasuredAt": null,
+          "previousPh": null,
+          "previousCrs": null,
+          "previousEcDsM": null,
+          "previousMoisturePct": null,
+          "deltaPh": null,
+          "deltaCrs": null
+        },
+        "recentActions": [],
+        "leafObservation": null,
+        "labResults": null
+      },
+      "protocolPlan": {
+        "schemaVersion": "cdguard-protocol-v1",
+        "protocolId": "PROT-LIME-NEW-01",
+        "version": "1.0.0",
+        "evidenceLevel": "C",
+        "sources": [
+          {
+            "sourceId": "SRC-01",
+            "claimScope": "pH mục tiêu 5,5–6,5 và kiểm soát đầu vào Cd"
+          },
+          {
+            "sourceId": "SRC-12",
+            "claimScope": "Đất nhẹ (thịt pha cát) sức đệm thấp hơn đất sét, cần chia liều cẩn thận tránh vượt pH"
+          },
+          {
+            "sourceId": "SRC-20",
+            "claimScope": "CRS 70,68 cao -> ưu tiên xét nghiệm xác nhận Cd"
+          }
+        ],
+        "contextBinding": {
+          "gardenId": "G-SIM-04",
+          "treeId": "T-SIM-04",
+          "corner": 4,
+          "measurementId": "M-SIM-04",
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "createdAt": "2026-11-13T17:15:00+07:00"
+        },
+        "applicableConditions": [
+          "Cùng pH 4,6 / CRS 70,68 như CTRL-03 nhưng đất thịt pha cát, ẩm 42%, không úng, chưa bón vôi"
+        ],
+        "contraindications": [
+          "Không tự gán sức đệm đất phèn sét (BC=40) cho đất thịt pha cát (nguy cơ quá liều gây sốc pH)",
+          "Không dùng vôi CaO liều lớn một lần trên đất nhẹ",
+          "Không để đất khô hạn khi rải vôi"
+        ],
+        "requiredInputs": [
+          "pH",
+          "soilTexture",
+          "limingHistoryShared",
+          "soilBufferTest"
+        ],
+        "missingInputs": [
+          "Phép thử sức đệm đất thịt pha cát của vườn (mô hình hiện tại chỉ hiệu chỉnh trên đất phèn sét pha thịt)"
+        ],
+        "selectedActions": [
+          {
+            "actionId": "ACT-LIME-LIGHT-SOIL",
+            "title": "Chuẩn bị cải tạo chua thận trọng trên đất nhẹ (ưu tiên CaCO3 chia lần)",
+            "priorityTier": "soil_remediation",
+            "location": "Vùng tán Cây H3C1",
+            "materials": [
+              "CaCO3 mịn"
+            ],
+            "dosePolicy": "Đất thịt pha cát nằm ngoài mẫu đất phèn sét pha thịt của mô hình -> tham khảo cán bộ kiểm tra sức đệm trước khi chốt kg",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": {
+              "material": null,
+              "amount": null,
+              "unit": null,
+              "appliedOn": null,
+              "scope": "garden_shared"
+            },
+            "sourceIds": [
+              "SRC-01",
+              "SRC-12",
+              "SRC-21"
+            ]
+          },
+          {
+            "actionId": "ACT-ORG-CLEAN",
+            "title": "Kết hợp hữu cơ hoai sạch để tăng sức đệm và giữ ẩm",
+            "priorityTier": "soil_remediation",
+            "location": "Ngoài cổ rễ Cây H3C1",
+            "materials": [
+              "Phân hữu cơ hoai mục có công bố chất lượng"
+            ],
+            "dosePolicy": "Chưa tự định lượng kg khi thiếu phân tích đất",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-04",
+              "SRC-18"
+            ]
+          },
+          {
+            "actionId": "ACT-LAB-CONFIRM",
+            "title": "Lấy mẫu đất Góc 4 kiểm tra Cd linh động (CaCl2 0,01 M) do CRS = 70,68",
+            "priorityTier": "lab_confirm",
+            "location": "Góc 4 Cây H3C1",
+            "materials": [
+              "Túi mẫu sạch"
+            ],
+            "dosePolicy": "Ghi rõ sa cấu thịt pha cát trên phiếu",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-20",
+              "SRC-21"
+            ]
+          }
+        ],
+        "excludedActions": [
+          {
+            "actionId": "PROT-DRAIN-01",
+            "reason": "Đất gò cao, ẩm 42%, thoát nước tốt"
+          }
+        ],
+        "steps": [
+          "Giữ pH 4,6 làm mốc; lưu ý cho cán bộ rằng vườn là đất thịt pha cát (ngoài nhóm sét pha thịt hiệu chỉnh CRS).",
+          "Không dùng vôi sống CaO liều cao vì đất cát pha đệm yếu dễ sốc pH.",
+          "Kết hợp tưới đủ ẩm sau bón vôi bột và bổ sung hữu cơ hoai sạch.",
+          "Lấy mẫu đất gửi xét nghiệm xác nhận Cd linh động."
+        ],
+        "completionCriteria": [
+          "Đã có kế hoạch vôi/hữu cơ phù hợp đất nhẹ",
+          "Đã gửi hoặc đặt lịch lấy mẫu kiểm tra Cd"
+        ],
+        "followUp": {
+          "followUpType": "post_intervention",
+          "triggerEvent": "Sau khi bón CaCO3/hữu cơ (ngày ghi nhật ký)",
+          "earliestDays": null,
+          "latestDays": null,
+          "timingStatus": "sourced_range",
+          "requiredConditions": [
+            "Tưới đủ ẩm đều sau bón; cùng góc 4 và độ sâu 15 cm"
+          ],
+          "measurements": [
+            "pH",
+            "EC",
+            "Độ ẩm",
+            "Kết quả Cd CaCl2 0,01 M từ lab"
+          ],
+          "delayConditions": [
+            "Đất quá khô sau rải vôi"
+          ],
+          "decisionRules": {
+            "continueWhen": "pH ổn định trong 5,5–6,5",
+            "adjustWhen": "pH tăng vọt > 6,5 do đệm yếu -> dừng ngay vôi, kiểm tra vi lượng",
+            "escalateToLabWhen": "CRS ban đầu 70,68 -> bắt buộc đối chiếu phiếu Cd lab vì đất thịt pha cát ngoài miền hiệu chỉnh sa cấu"
+          },
+          "sourceIds": [
+            "SRC-13",
+            "SRC-12",
+            "SRC-20"
+          ]
+        }
+      }
+    },
+    {
+      "profileId": "CTRL-05",
+      "counterfactualPair": "PAIR-SALINITY-3 (pH cải thiện sau bón vôi nhưng EC tăng cao mùa khô)",
+      "synthetic": true,
+      "gardenContext": {
+        "gardenId": "G-SIM-05",
+        "gardenName": "Vườn Kế Sách (mô phỏng)",
+        "region": "Sóc Trăng / Cần Thơ",
+        "soilTexture": "clay",
+        "soilTypeDeclared": "Đất phù sa ven sông nhiễm mặn nhẹ mùa khô",
+        "waterCondition": {
+          "waterSource": "Sông nhánh thông triều (chưa đo mặn hôm nay)",
+          "waterEcUsCm": null,
+          "salinityApproxPpt": null,
+          "salinityRiskSeason": true
+        },
+        "limingHistoryShared": {
+          "status": "applied",
+          "scope": "garden_shared",
+          "product": "Dolomite",
+          "ccePercent": 109,
+          "amountKg": 2.5,
+          "appliedOn": "2026-09-25",
+          "areaOrZone": "Toàn vườn"
+        },
+        "provenanceConfidence": {
+          "soilTextureSource": "Chọn lớp USDA",
+          "limingSource": "Nhật ký vườn",
+          "waterSourceReliability": "Chưa đo mặn nguồn nước gần nhất"
+        }
+      },
+      "treeContext": {
+        "treeId": "T-SIM-05",
+        "treeName": "Cây A03 (Ri6 8 năm)",
+        "variety": "Ri6",
+        "growthStage": "nuoi_trai",
+        "corner": 1,
+        "siteContext": "A_NEAR_DITCH",
+        "measurement": {
+          "measurementId": "M-SIM-05",
+          "measuredAt": "2026-11-12T09:00:00+07:00",
+          "method": "es_soil_7in1",
+          "depthCm": 15,
+          "ph": 5.6,
+          "ecDsM": 2.65,
+          "moisturePct": 54.0,
+          "tempC": 30.2,
+          "nRaw": 95,
+          "pRaw": 42,
+          "kRaw": 110,
+          "npkConfidence": "sensor_estimate_uncalibrated_do_not_dose",
+          "standingWater": false,
+          "weatherOrIrrigationNote": "Mới tưới nước mương 2 ngày trước, chưa bón phân 20 ngày qua",
+          "qualityFlags": []
+        },
+        "modelPrediction": {
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "crsRaw": 23.84,
+          "crsDisplay": 23.84,
+          "band": "Chỉ số thấp",
+          "cdPredUgKg": 0.9908,
+          "cdUnit": "µg/kg",
+          "status": "research",
+          "calibrationDomainPh": [
+            4.445,
+            7.565
+          ],
+          "uncertaintyNote": "CRS/Cd dự đoán hiệu chỉnh trên 8 mẫu đất phèn sét pha thịt (AAS); chưa kiểm định độc lập đa vườn, không thay thế xét nghiệm."
+        },
+        "comparableHistory": {
+          "comparable": true,
+          "reasonIfNotComparable": null,
+          "previousMeasurementId": "M-SIM-05-PREV",
+          "previousMeasuredAt": "2026-09-24T09:00:00+07:00",
+          "previousPh": 4.9,
+          "previousCrs": 44.77,
+          "previousEcDsM": 0.85,
+          "previousMoisturePct": 55.0,
+          "deltaPh": 0.7,
+          "deltaCrs": -20.93
+        },
+        "recentActions": [
+          {
+            "actionType": "liming",
+            "description": "Bón Dolomite 2,5 kg/gốc",
+            "performedOn": "2026-09-25",
+            "followUpOutcome": "pH tăng từ 4,9 lên 5,6"
+          }
+        ],
+        "leafObservation": null,
+        "labResults": null
+      },
+      "protocolPlan": {
+        "schemaVersion": "cdguard-protocol-v1",
+        "protocolId": "PROT-SALINITY-01",
+        "version": "1.0.0",
+        "evidenceLevel": "C",
+        "sources": [
+          {
+            "sourceId": "SRC-10",
+            "claimScope": "Ngưỡng nước tưới < 0,5‰"
+          },
+          {
+            "sourceId": "SRC-22",
+            "claimScope": "Quy đổi EC nước và phân biệt EC khối đất"
+          },
+          {
+            "sourceId": "SRC-15",
+            "claimScope": "Mặn/EC cao làm tăng tính linh động Cd bất chấp pH cải thiện"
+          }
+        ],
+        "contextBinding": {
+          "gardenId": "G-SIM-05",
+          "treeId": "T-SIM-05",
+          "corner": 1,
+          "measurementId": "M-SIM-05",
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "createdAt": "2026-11-13T17:15:00+07:00"
+        },
+        "applicableConditions": [
+          "pH cải thiện từ 4,9 lên 5,6 (CRS giảm xuống 23,84), NHƯNG EC đất tăng vọt từ 0,85 lên 2,65 dS/m",
+          "Gần mương thông triều, không bón phân 20 ngày qua -> nghi nguồn nước tưới nhiễm mặn"
+        ],
+        "contraindications": [
+          "KHÔNG chủ quan vì thấy CRS giảm mà bỏ qua EC tăng",
+          "KHÔNG tiếp tục lấy nước mương tưới khi chưa đo độ mặn",
+          "KHÔNG bón thêm vôi (pH đã vào 5,6) hay dùng KCl"
+        ],
+        "requiredInputs": [
+          "ecDsM",
+          "previousEcDsM",
+          "waterEcUsCm",
+          "fertilizerJournal"
+        ],
+        "missingInputs": [
+          "EC/độ mặn thực tế của nước mương tưới"
+        ],
+        "selectedActions": [
+          {
+            "actionId": "ACT-TEST-WATER",
+            "title": "Đo ngay độ mặn / EC nước mương tưới trước lần tưới kế tiếp",
+            "priorityTier": "urgent_physical",
+            "location": "Mương cấp nước gần Góc 1",
+            "materials": [
+              "Máy đo mặn chuẩn hoặc chế độ Đo nước tưới CDGuard"
+            ],
+            "dosePolicy": "Ngừng tưới nếu nước >= 0,5‰ (~780 µS/cm)",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-10",
+              "SRC-22"
+            ]
+          },
+          {
+            "actionId": "ACT-SWITCH-WATER",
+            "title": "Chuẩn bị chuyển sang nguồn nước ngọt trữ nếu mương vượt 0,5‰",
+            "priorityTier": "soil_remediation",
+            "location": "Toàn khu mương gần Cây A03",
+            "materials": [
+              "Nước ngọt trữ (< 0,5‰)"
+            ],
+            "dosePolicy": "Chỉ rửa muối khi có nguồn nước ngọt xác nhận",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-10",
+              "SRC-15"
+            ]
+          }
+        ],
+        "excludedActions": [
+          {
+            "actionId": "PROT-LIME-NEW-01",
+            "reason": "pH 5,6 đã nằm trong khoảng 5,5–6,5"
+          }
+        ],
+        "steps": [
+          "Không tưới thêm từ mương nghi mặn ngay hôm nay.",
+          "Múc một xô nước mương đo kiểm tra EC nước/độ mặn.",
+          "Nếu nước >= 0,5‰: đóng cống/khóa bơm, chuyển nguồn nước ngọt; nếu cần rửa muối trên cây nuôi trái, tham khảo quy trình SOFRI QĐ 410.",
+          "Ghi lại kết quả đo nước và thời điểm đổi nguồn nước."
+        ],
+        "completionCriteria": [
+          "Có số đo độ mặn nước tưới rõ ràng",
+          "Đã khóa nguồn nước vượt ngưỡng nếu phát hiện mặn"
+        ],
+        "followUp": {
+          "followUpType": "post_intervention",
+          "triggerEvent": "Ngay sau khi đo nước tưới và đổi sang nguồn nước ngọt",
+          "earliestDays": null,
+          "latestDays": null,
+          "timingStatus": "awaiting_field_validation_user_or_officer_confirmed",
+          "requiredConditions": [
+            "Đo nước ngay trong ngày; đo lại EC đất cùng góc 1 sau khi tưới nước ngọt theo lịch cán bộ xác nhận"
+          ],
+          "measurements": [
+            "EC/độ mặn nước tưới",
+            "EC đất (dS/m) và pH góc 1"
+          ],
+          "delayConditions": [
+            "Vừa bón phân hòa tan khiến EC nhất thời biến động"
+          ],
+          "decisionRules": {
+            "continueWhen": "Nước < 0,5‰ và EC đất hạ dần về nền ~0,85 dS/m",
+            "adjustWhen": "EC đất không giảm dù nước ngọt -> gửi mẫu làm ECe chuẩn",
+            "escalateToLabWhen": "Cây đang nuôi trái và nước từng > 1,0‰ -> kiểm tra Cd đất/trái vì muối làm tăng di động Cd"
+          },
+          "sourceIds": [
+            "SRC-10",
+            "SRC-15",
+            "SRC-22"
+          ]
+        }
+      }
+    },
+    {
+      "profileId": "CTRL-06",
+      "counterfactualPair": "CASE-QUALITY-FLAG (số đo chạm biên pH=9,0, ẩm 3,2%, EC=0)",
+      "synthetic": true,
+      "gardenContext": {
+        "gardenId": "G-SIM-06",
+        "gardenName": "Vườn Bình Thủy (mô phỏng)",
+        "region": "Cần Thơ",
+        "soilTexture": "clay_loam",
+        "soilTypeDeclared": "Đất phù sa",
+        "waterCondition": {
+          "waterSource": "Nước sông",
+          "waterEcUsCm": 190,
+          "salinityApproxPpt": 0.12,
+          "salinityRiskSeason": false
+        },
+        "limingHistoryShared": {
+          "status": "never",
+          "scope": "garden_shared",
+          "product": null,
+          "ccePercent": null,
+          "amountKg": null,
+          "appliedOn": null,
+          "areaOrZone": null
+        },
+        "provenanceConfidence": {
+          "soilTextureSource": "Vê tay",
+          "limingSource": "Chủ vườn khai",
+          "waterSourceReliability": "Đo trực tiếp"
+        }
+      },
+      "treeContext": {
+        "treeId": "T-SIM-06",
+        "treeName": "Cây B02 (Ri6 4 năm)",
+        "variety": "Ri6",
+        "growthStage": "ra_dot",
+        "corner": 3,
+        "siteContext": "B_MID_BED",
+        "measurement": {
+          "measurementId": "M-SIM-06",
+          "measuredAt": "2026-11-13T10:05:00+07:00",
+          "method": "es_soil_7in1",
+          "depthCm": 5,
+          "ph": 9.0,
+          "ecDsM": 0.0,
+          "moisturePct": 3.2,
+          "tempC": 33.0,
+          "nRaw": 0,
+          "pRaw": 0,
+          "kRaw": 0,
+          "npkConfidence": "sensor_estimate_uncalibrated_do_not_dose",
+          "standingWater": false,
+          "weatherOrIrrigationNote": "Cắm nông, đất mặt rất khô, đọc ngay sau 1 giây",
+          "qualityFlags": [
+            "BOUNDARY_PH_HIGH",
+            "SUSPECT_DRY_OR_ZERO_EC",
+            "PH_NGOAI_DAI",
+            "CHUA_CAM_DAT",
+            "EC_0"
+          ]
+        },
+        "modelPrediction": {
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "crsRaw": 7.05,
+          "crsDisplay": 7.05,
+          "band": "Chỉ số thấp",
+          "cdPredUgKg": 0.293,
+          "cdUnit": "µg/kg",
+          "status": "outside",
+          "calibrationDomainPh": [
+            4.445,
+            7.565
+          ],
+          "uncertaintyNote": "CRS/Cd dự đoán hiệu chỉnh trên 8 mẫu đất phèn sét pha thịt (AAS); chưa kiểm định độc lập đa vườn, không thay thế xét nghiệm."
+        },
+        "comparableHistory": {
+          "comparable": false,
+          "reasonIfNotComparable": "Bản ghi hiện tại bị gắn cờ lỗi chất lượng",
+          "previousMeasurementId": "M-SIM-06-PREV",
+          "previousMeasuredAt": "2026-10-20T09:00:00+07:00",
+          "previousPh": 5.3,
+          "previousCrs": 29.88,
+          "previousEcDsM": 0.62,
+          "previousMoisturePct": 49.0,
+          "deltaPh": null,
+          "deltaCrs": null
+        },
+        "recentActions": [],
+        "leafObservation": null,
+        "labResults": null
+      },
+      "protocolPlan": {
+        "schemaVersion": "cdguard-protocol-v1",
+        "protocolId": "PROT-VERIFY-01",
+        "version": "1.0.0",
+        "evidenceLevel": "C",
+        "sources": [
+          {
+            "sourceId": "SRC-21",
+            "claimScope": "Lọc bản ghi chạm biên pH=9,0, ẩm < 5%, EC = 0 trước khi chạy mô hình"
+          },
+          {
+            "sourceId": "SRC-01",
+            "claimScope": "Việc an toàn trong lúc chờ xác minh"
+          }
+        ],
+        "contextBinding": {
+          "gardenId": "G-SIM-06",
+          "treeId": "T-SIM-06",
+          "corner": 3,
+          "measurementId": "M-SIM-06",
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "createdAt": "2026-11-13T17:15:00+07:00"
+        },
+        "applicableConditions": [
+          "pH = 9,0 (PH_NGOAI_DAI / BOUNDARY_PH_HIGH), ẩm = 3,2% (< 5%), EC = 0"
+        ],
+        "contraindications": [
+          "KHÔNG tính CRS hay kết luận 'đất kiềm / an toàn Cd' từ số đo pH=9,0 này",
+          "KHÔNG đưa vào nền vườn"
+        ],
+        "requiredInputs": [
+          "corner",
+          "depthCm",
+          "cleanProbeConfirm"
+        ],
+        "missingInputs": [
+          "Lần đo hợp lệ sau khi lau đầu dò và cắm đủ sâu"
+        ],
+        "selectedActions": [
+          {
+            "actionId": "ACT-RECHECK-PROBE",
+            "title": "Lau sạch 4 kim đầu dò, cắm sâu 10–15 cm ở đất đủ tiếp xúc (làm ẩm nhẹ nếu cần và ghi chú), đợi ổn định trước khi đo lại Góc 3",
+            "priorityTier": "immediate_verify",
+            "location": "Góc 3 Cây B02",
+            "materials": [
+              "Khăn sạch, nước cất/sạch nếu đất quá khô"
+            ],
+            "dosePolicy": "Không áp dụng vật tư từ số đo lỗi",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-21"
+            ]
+          },
+          {
+            "actionId": "ACT-SAFE-FIELD-CHECK",
+            "title": "Trong lúc xác minh: kiểm tra tình trạng khô thực tế của đất mặt và rà nhãn phân bón đang dùng",
+            "priorityTier": "input_control",
+            "location": "Góc 3 Cây B02",
+            "materials": [],
+            "dosePolicy": "Kiểm tra trực quan an toàn",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-01"
+            ]
+          }
+        ],
+        "excludedActions": [
+          {
+            "actionId": "PROT-LIME-NEW-01",
+            "reason": "Số đo lỗi pH=9,0 không hợp lệ"
+          }
+        ],
+        "steps": [
+          "Đánh dấu bản ghi M-SIM-06 là nghi ngờ, không dùng tính CRS hoặc nền.",
+          "Lau 4 kim, cắm sâu đúng quy chuẩn (không cắm nông 5 cm ở đất khô nứt), chờ đầu dò ổn định rồi bấm đo lại.",
+          "Trong lúc chờ, kiểm tra đất mặt có bị khô nứt cần tưới nhẹ hay không và rà bao bì phân lân."
+        ],
+        "completionCriteria": [
+          "Có bản đo hợp lệ mới ở Góc 3 không còn cờ lỗi"
+        ],
+        "followUp": {
+          "followUpType": "verification_recheck",
+          "triggerEvent": "Ngay trong buổi đo hiện tại",
+          "earliestDays": 0,
+          "latestDays": 1,
+          "timingStatus": "condition_driven",
+          "requiredConditions": [
+            "Đầu dò sạch, cắm đủ độ sâu, đất tiếp xúc kín 4 kim"
+          ],
+          "measurements": [
+            "pH",
+            "EC",
+            "Độ ẩm",
+            "Nhiệt độ"
+          ],
+          "delayConditions": [],
+          "decisionRules": {
+            "continueWhen": "pH ổn định trong dải hợp lệ -> chạy đánh giá theo số đo mới",
+            "adjustWhen": "Vẫn ra 9,0 hoặc 3,0 dù đất ẩm -> kiểm tra nguồn cấp 12 V / dây RS485 hoặc đối chiếu bằng bút pH",
+            "escalateToLabWhen": "pH đo lại hợp lệ nhưng vẫn < 4,445 hoặc > 7,565 -> gửi mẫu đất phòng lab"
+          },
+          "sourceIds": [
+            "SRC-21"
+          ]
+        }
+      }
+    },
+    {
+      "profileId": "CTRL-07",
+      "counterfactualPair": "CASE-OUTSIDE-DOMAIN (pH=4,15 tụt nhanh ngoài miền hiệu chỉnh trên đất phèn)",
+      "synthetic": true,
+      "gardenContext": {
+        "gardenId": "G-SIM-07",
+        "gardenName": "Vườn Vị Thủy (mô phỏng)",
+        "region": "Hậu Giang / Cần Thơ",
+        "soilTexture": "silty_clay",
+        "soilTypeDeclared": "Đất phèn nặng",
+        "waterCondition": {
+          "waterSource": "Mương phèn nội đồng",
+          "waterEcUsCm": 450,
+          "salinityApproxPpt": 0.29,
+          "salinityRiskSeason": true
+        },
+        "limingHistoryShared": {
+          "status": "never",
+          "scope": "garden_shared",
+          "product": null,
+          "ccePercent": null,
+          "amountKg": null,
+          "appliedOn": null,
+          "areaOrZone": null
+        },
+        "provenanceConfidence": {
+          "soilTextureSource": "Phiếu lab",
+          "limingSource": "Chủ vườn khai",
+          "waterSourceReliability": "Đo mương"
+        }
+      },
+      "treeContext": {
+        "treeId": "T-SIM-07",
+        "treeName": "Cây D01 (Ri6 6 năm)",
+        "variety": "Ri6",
+        "growthStage": "ra_dot",
+        "corner": 1,
+        "siteContext": "A_NEAR_DITCH",
+        "measurement": {
+          "measurementId": "M-SIM-07",
+          "measuredAt": "2026-11-12T10:00:00+07:00",
+          "method": "es_soil_7in1",
+          "depthCm": 15,
+          "ph": 4.15,
+          "ecDsM": 1.45,
+          "moisturePct": 44.0,
+          "tempC": 30.0,
+          "nRaw": null,
+          "pRaw": null,
+          "kRaw": null,
+          "npkConfidence": "sensor_estimate_uncalibrated_do_not_dose",
+          "standingWater": false,
+          "weatherOrIrrigationNote": "Mới rút kiệt mương rồi gặp mưa đầu mùa",
+          "qualityFlags": []
+        },
+        "modelPrediction": {
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "crsRaw": 421.61,
+          "crsDisplay": 100.0,
+          "band": "Ngoài thang mô hình",
+          "cdPredUgKg": 17.5232,
+          "cdUnit": "µg/kg",
+          "status": "outside",
+          "calibrationDomainPh": [
+            4.445,
+            7.565
+          ],
+          "uncertaintyNote": "CRS/Cd dự đoán hiệu chỉnh trên 8 mẫu đất phèn sét pha thịt (AAS); chưa kiểm định độc lập đa vườn, không thay thế xét nghiệm."
+        },
+        "comparableHistory": {
+          "comparable": true,
+          "reasonIfNotComparable": null,
+          "previousMeasurementId": "M-SIM-07-PREV",
+          "previousMeasuredAt": "2026-10-29T10:00:00+07:00",
+          "previousPh": 4.75,
+          "previousCrs": 54.88,
+          "previousEcDsM": 0.9,
+          "previousMoisturePct": 68.0,
+          "deltaPh": -0.6,
+          "deltaCrs": null
+        },
+        "recentActions": [],
+        "leafObservation": null,
+        "labResults": null
+      },
+      "protocolPlan": {
+        "schemaVersion": "cdguard-protocol-v1",
+        "protocolId": "PROT-LAB-CD-01",
+        "version": "1.0.0",
+        "evidenceLevel": "B",
+        "sources": [
+          {
+            "sourceId": "SRC-21",
+            "claimScope": "pH 4,15 < 4,445 nằm ngoài miền hiệu chỉnh mô hình (status = outside, CRS thô = 381,07 > 100)"
+          },
+          {
+            "sourceId": "SRC-09",
+            "claimScope": "Oxy hóa pyrit đất phèn khi khô rồi ẩm đột ngột gây tụt pH >= 0,5"
+          },
+          {
+            "sourceId": "SRC-20",
+            "claimScope": "Cần xét nghiệm xác nhận phòng lab"
+          }
+        ],
+        "contextBinding": {
+          "gardenId": "G-SIM-07",
+          "treeId": "T-SIM-07",
+          "corner": 1,
+          "measurementId": "M-SIM-07",
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "createdAt": "2026-11-13T17:15:00+07:00"
+        },
+        "applicableConditions": [
+          "pH = 4,15 (< 4,445 miền hiệu chỉnh, giảm 0,60 đơn vị trong 14 ngày sau chu kỳ rút nước–mưa trên đất phèn)"
+        ],
+        "contraindications": [
+          "KHÔNG dùng CRS ngoại suy (381,07) để tính liều vôi hay báo giá trị Cd dự đoán như dữ liệu đã kiểm định",
+          "KHÔNG tiếp tục tháo cạn mương phèn gây oxy hóa pyrit thêm"
+        ],
+        "requiredInputs": [
+          "pH",
+          "previousComparablePh",
+          "soilTypeDeclared",
+          "waterLevelControl"
+        ],
+        "missingInputs": [
+          "Kết quả pH_H2O/pH_CaCl2 và Cd chiết CaCl2 0,01 M từ phòng lab"
+        ],
+        "selectedActions": [
+          {
+            "actionId": "ACT-STABILIZE-ACID-SULFATE",
+            "title": "Giữ ẩm ổn định, không hạ mực nước mương quá sâu để ngăn oxy hóa phèn tiếp tục",
+            "priorityTier": "urgent_physical",
+            "location": "Mương gần Góc 1 Cây D01",
+            "materials": [
+              "Nước ngọt/mương điều tiết theo hướng dẫn địa phương"
+            ],
+            "dosePolicy": "Quản lý thủy văn theo khuyến cáo đất phèn",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-09",
+              "SRC-19"
+            ]
+          },
+          {
+            "actionId": "ACT-VERIFY-AND-LAB",
+            "title": "Đo lặp xác nhận pH Góc 1 và lấy mẫu đất gửi phòng thí nghiệm (pH lab + Cd CaCl2 0,01 M)",
+            "priorityTier": "lab_confirm",
+            "location": "Góc 1 Cây D01",
+            "materials": [
+              "Túi mẫu sạch"
+            ],
+            "dosePolicy": "pH ngoài miền hiệu chỉnh -> ưu tiên lab",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-21",
+              "SRC-20"
+            ]
+          }
+        ],
+        "excludedActions": [
+          {
+            "actionId": "PROT-NUTRI-01",
+            "reason": "Ưu tiên ổn định phèn và xác nhận lab trước"
+          }
+        ],
+        "steps": [
+          "Đo lặp Góc 1 cùng độ sâu để xác nhận pH thực sự ~4,15 (tránh nhiễu kim).",
+          "Giữ ẩm ổn định quanh gốc, tránh phơi khô rồi ngập đột ngột hoặc rút cạn mương phèn.",
+          "Lấy mẫu đất gửi phòng thử nghiệm đo pH chuẩn, nhu cầu vôi (sức đệm) và Cd linh động (CaCl2 0,01 M) trước khi chốt phác đồ vôi lớn."
+        ],
+        "completionCriteria": [
+          "Đã kiểm soát ổn định mực nước/ẩm vùng phèn",
+          "Đã gửi mẫu xét nghiệm xác nhận"
+        ],
+        "followUp": {
+          "followUpType": "lab_cd_confirmation",
+          "triggerEvent": "Ngay sau khi phát hiện pH tụt >= 0,5 xuống dưới miền hiệu chỉnh (< 4,445)",
+          "earliestDays": 0,
+          "latestDays": 7,
+          "timingStatus": "sourced_range",
+          "requiredConditions": [
+            "Giữ ẩm ổn định; kiểm tra lại pH sau 7 ngày theo quy tắc theo dõi đất phèn tụt pH (VO2024/F2) và chờ phiếu lab"
+          ],
+          "measurements": [
+            "pH cảm biến lặp sau 7 ngày",
+            "Phiếu lab: pH_H2O, Cd tổng, Cd CaCl2 0,01 M"
+          ],
+          "delayConditions": [],
+          "decisionRules": {
+            "continueWhen": "pH ổn định lại trên 4,445 và có hướng dẫn nhu cầu vôi từ lab",
+            "adjustWhen": "pH tiếp tục giảm dưới 4,0 -> cần can thiệp chuyên môn ngay về thủy lợi đất phèn",
+            "escalateToLabWhen": "Đã kích hoạt ngay xét nghiệm lab vì pH < 4,445"
+          },
+          "sourceIds": [
+            "SRC-09",
+            "SRC-21",
+            "SRC-20"
+          ]
+        }
+      }
+    },
+    {
+      "profileId": "CTRL-08",
+      "counterfactualPair": "CASE-HIGH-PH (pH=6,8 > 6,5, không bón vôi, giai đoạn nuôi trái)",
+      "synthetic": true,
+      "gardenContext": {
+        "gardenId": "G-SIM-08",
+        "gardenName": "Vườn Cái Bè (mô phỏng)",
+        "region": "Tiền Giang",
+        "soilTexture": "clay_loam",
+        "soilTypeDeclared": "Đất phù sa",
+        "waterCondition": {
+          "waterSource": "Kênh nước ngọt",
+          "waterEcUsCm": 210,
+          "salinityApproxPpt": 0.13,
+          "salinityRiskSeason": false
+        },
+        "limingHistoryShared": {
+          "status": "never",
+          "scope": "garden_shared",
+          "product": null,
+          "ccePercent": null,
+          "amountKg": null,
+          "appliedOn": null,
+          "areaOrZone": null
+        },
+        "provenanceConfidence": {
+          "soilTextureSource": "Chọn lớp USDA",
+          "limingSource": "Nhật ký vườn",
+          "waterSourceReliability": "Đo trực tiếp"
+        }
+      },
+      "treeContext": {
+        "treeId": "T-SIM-08",
+        "treeName": "Cây M05 (Monthong 8 năm)",
+        "variety": "Monthong",
+        "growthStage": "nuoi_trai",
+        "corner": 2,
+        "siteContext": "B_MID_BED",
+        "measurement": {
+          "measurementId": "M-SIM-08",
+          "measuredAt": "2026-11-11T08:00:00+07:00",
+          "method": "es_soil_7in1",
+          "depthCm": 15,
+          "ph": 6.8,
+          "ecDsM": 0.88,
+          "moisturePct": 61.0,
+          "tempC": 28.5,
+          "nRaw": 50,
+          "pRaw": 28,
+          "kRaw": 80,
+          "npkConfidence": "sensor_estimate_uncalibrated_do_not_dose",
+          "standingWater": false,
+          "weatherOrIrrigationNote": "Bình thường",
+          "qualityFlags": []
+        },
+        "modelPrediction": {
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "crsRaw": 13.07,
+          "crsDisplay": 13.07,
+          "band": "Chỉ số thấp",
+          "cdPredUgKg": 0.5432,
+          "cdUnit": "µg/kg",
+          "status": "research",
+          "calibrationDomainPh": [
+            4.445,
+            7.565
+          ],
+          "uncertaintyNote": "CRS/Cd dự đoán hiệu chỉnh trên 8 mẫu đất phèn sét pha thịt (AAS); chưa kiểm định độc lập đa vườn, không thay thế xét nghiệm."
+        },
+        "comparableHistory": {
+          "comparable": true,
+          "reasonIfNotComparable": null,
+          "previousMeasurementId": "M-SIM-08-PREV",
+          "previousMeasuredAt": "2026-10-12T08:10:00+07:00",
+          "previousPh": 6.65,
+          "previousCrs": 13.86,
+          "previousEcDsM": 0.85,
+          "previousMoisturePct": 60.0,
+          "deltaPh": 0.15,
+          "deltaCrs": -0.79
+        },
+        "recentActions": [],
+        "leafObservation": null,
+        "labResults": null
+      },
+      "protocolPlan": {
+        "schemaVersion": "cdguard-protocol-v1",
+        "protocolId": "PROT-NUTRI-01",
+        "version": "1.0.0",
+        "evidenceLevel": "C",
+        "sources": [
+          {
+            "sourceId": "SRC-01",
+            "claimScope": "Khoảng pH sầu riêng 5,5–6,5; trên 6,5 không bón vôi"
+          },
+          {
+            "sourceId": "SRC-02",
+            "claimScope": "pH > 6,5 ngừng bón vôi"
+          },
+          {
+            "sourceId": "SRC-06",
+            "claimScope": "Tránh bón dư lân giai đoạn mang trái"
+          }
+        ],
+        "contextBinding": {
+          "gardenId": "G-SIM-08",
+          "treeId": "T-SIM-08",
+          "corner": 2,
+          "measurementId": "M-SIM-08",
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "createdAt": "2026-11-13T17:15:00+07:00"
+        },
+        "applicableConditions": [
+          "pH = 6,8 (> 6,5 mục tiêu sầu riêng), CRS = 13,07 (Chỉ số thấp), giai đoạn nuôi trái"
+        ],
+        "contraindications": [
+          "KHÔNG bón thêm vôi để nâng pH hay hạ CRS",
+          "KHÔNG dùng phân có nhãn CaO (như Polyhalite) như vôi",
+          "KHÔNG kết luận trái chắc chắn đạt chuẩn Cd chỉ vì CRS thấp (13,07)"
+        ],
+        "requiredInputs": [
+          "pH",
+          "growthStage",
+          "fertilizerJournal"
+        ],
+        "missingInputs": [
+          "Nhật ký bón phân gần đây và phiếu phân tích lá nếu định điều chỉnh dinh dưỡng nuôi trái"
+        ],
+        "selectedActions": [
+          {
+            "actionId": "ACT-NO-LIME",
+            "title": "Không bón thêm vôi (pH 6,8 đã vượt mục tiêu 5,5–6,5)",
+            "priorityTier": "soil_remediation",
+            "location": "Cây M05",
+            "materials": [],
+            "dosePolicy": "Ngừng mọi loại vôi",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-01",
+              "SRC-02"
+            ]
+          },
+          {
+            "actionId": "ACT-STAGE-INPUTS",
+            "title": "Rà phân nuôi trái, hạn chế bón thừa lân vô cơ và cân nhắc phân bón lá tinh khiết đúng giai đoạn",
+            "priorityTier": "input_control",
+            "location": "Cây M05",
+            "materials": [
+              "Nhật ký phân bón",
+              "Phiếu phân tích lá nếu có"
+            ],
+            "dosePolicy": "Không suy liều từ NPK đầu dò",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-01",
+              "SRC-06",
+              "SRC-07"
+            ]
+          }
+        ],
+        "excludedActions": [
+          {
+            "actionId": "PROT-LIME-NEW-01",
+            "reason": "pH 6,8 > 6,5"
+          }
+        ],
+        "steps": [
+          "Giữ nguyên chế độ không bón vôi cho Cây M05.",
+          "Kiểm tra lại góc đo và nhật ký phân để chắc chắn pH 6,8 không do mới rải vật liệu kiềm cục bộ.",
+          "Đối chiếu lịch bón phân nuôi trái (K–Ca–Mg, tránh dư lân gốc) theo hướng dẫn kỹ thuật.",
+          "Nếu chuẩn bị xuất khẩu, vẫn lấy mẫu trái kiểm tra Cd trước thu hoạch nếu cần chứng nhận."
+        ],
+        "completionCriteria": [
+          "Đã xác nhận không bón thêm vôi",
+          "Đã đối chiếu nhật ký phân nuôi trái"
+        ],
+        "followUp": {
+          "followUpType": "routine_monitoring",
+          "triggerEvent": "Theo chu kỳ giai đoạn nuôi trái",
+          "earliestDays": null,
+          "latestDays": null,
+          "timingStatus": "condition_driven",
+          "requiredConditions": [
+            "Cùng góc 2 và độ sâu 15 cm"
+          ],
+          "measurements": [
+            "pH",
+            "EC (sau bón phân 7–10 ngày)",
+            "Ẩm đất"
+          ],
+          "delayConditions": [],
+          "decisionRules": {
+            "continueWhen": "pH duy trì quanh 6,0–6,8, EC ổn định",
+            "adjustWhen": "Nếu pH tiếp tục tăng > 7,0 -> kiểm tra nguồn nước kiềm/vật tư kiềm tính",
+            "escalateToLabWhen": "Trước thu hoạch xuất khẩu cần chứng nhận -> lấy mẫu trái xét nghiệm Cd"
+          },
+          "sourceIds": [
+            "SRC-01",
+            "SRC-20"
+          ]
+        }
+      }
+    },
+    {
+      "profileId": "CTRL-09",
+      "counterfactualPair": "CASE-MANUAL-PH-MISSING (chỉ có pH nhập tay 5,1, thiếu EC/ẩm/nhiệt/NPK, vôi thiếu ngày & lượng)",
+      "synthetic": true,
+      "gardenContext": {
+        "gardenId": "G-SIM-09",
+        "gardenName": "Vườn Cái Răng (mô phỏng)",
+        "region": "Cần Thơ",
+        "soilTexture": "unknown",
+        "soilTypeDeclared": "Đất vườn lâu năm",
+        "waterCondition": {
+          "waterSource": "Mương vườn",
+          "waterEcUsCm": null,
+          "salinityApproxPpt": null,
+          "salinityRiskSeason": false
+        },
+        "limingHistoryShared": {
+          "status": "applied",
+          "scope": "garden_shared",
+          "product": "Vôi bột",
+          "ccePercent": 100,
+          "amountKg": null,
+          "appliedOn": null,
+          "areaOrZone": null
+        },
+        "provenanceConfidence": {
+          "soilTextureSource": "Chưa xác định",
+          "limingSource": "Chủ vườn nhớ đã bón nhưng quên ngày và lượng",
+          "waterSourceReliability": "Chưa đo"
+        }
+      },
+      "treeContext": {
+        "treeId": "T-SIM-09",
+        "treeName": "Cây K04 (Ri6 9 năm)",
+        "variety": "Ri6",
+        "growthStage": "ra_hoa",
+        "corner": 1,
+        "siteContext": null,
+        "measurement": {
+          "measurementId": "M-SIM-09",
+          "measuredAt": "2026-11-13T07:30:00+07:00",
+          "method": "manual_ph_meter",
+          "depthCm": 15,
+          "ph": 5.1,
+          "ecDsM": null,
+          "moisturePct": null,
+          "tempC": null,
+          "nRaw": null,
+          "pRaw": null,
+          "kRaw": null,
+          "npkConfidence": "sensor_estimate_uncalibrated_do_not_dose",
+          "standingWater": null,
+          "weatherOrIrrigationNote": "Đo bằng bút đo pH cầm tay",
+          "qualityFlags": []
+        },
+        "modelPrediction": {
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "crsRaw": 35.87,
+          "crsDisplay": 35.87,
+          "band": "Chỉ số vừa",
+          "cdPredUgKg": 1.4908,
+          "cdUnit": "µg/kg",
+          "status": "research",
+          "calibrationDomainPh": [
+            4.445,
+            7.565
+          ],
+          "uncertaintyNote": "CRS/Cd dự đoán hiệu chỉnh trên 8 mẫu đất phèn sét pha thịt (AAS); chưa kiểm định độc lập đa vườn, không thay thế xét nghiệm."
+        },
+        "comparableHistory": {
+          "comparable": false,
+          "reasonIfNotComparable": "Chưa có lần đo trước bằng cùng bút đo pH tại Góc 1",
+          "previousMeasurementId": null,
+          "previousMeasuredAt": null,
+          "previousPh": null,
+          "previousCrs": null,
+          "previousEcDsM": null,
+          "previousMoisturePct": null,
+          "deltaPh": null,
+          "deltaCrs": null
+        },
+        "recentActions": [],
+        "leafObservation": null,
+        "labResults": null
+      },
+      "protocolPlan": {
+        "schemaVersion": "cdguard-protocol-v1",
+        "protocolId": "PROT-LIME-UNKNOWN-01",
+        "version": "1.0.0",
+        "evidenceLevel": "C",
+        "sources": [
+          {
+            "sourceId": "SRC-21",
+            "claimScope": "Dùng ngay pH nhập tay hợp lệ (5,1 -> CRS 35,87) mà không bắt buộc phải có máy 7-trong-1; không tự điền ngày/lượng vôi thiếu"
+          },
+          {
+            "sourceId": "SRC-01",
+            "claimScope": "Kiểm soát đầu vào và tưới giai đoạn ra hoa"
+          }
+        ],
+        "contextBinding": {
+          "gardenId": "G-SIM-09",
+          "treeId": "T-SIM-09",
+          "corner": 1,
+          "measurementId": "M-SIM-09",
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "createdAt": "2026-11-13T17:15:00+07:00"
+        },
+        "applicableConditions": [
+          "pH = 5,1 (nhập tay hợp lệ), CRS = 35,87 (Chỉ số vừa)",
+          "Thiếu EC/ẩm/nhiệt/NPK, sa cấu unknown, vôi applied nhưng thiếu ngày & lượng"
+        ],
+        "contraindications": [
+          "KHÔNG biến thiếu EC/ẩm thành số 0",
+          "KHÔNG tự suy ra ngày bón vôi hay kê thêm vôi khi chưa rõ đợt bón vừa rồi",
+          "KHÔNG từ chối tư vấn hoặc bắt phải có thiết bị 7-trong-1 mới dùng được"
+        ],
+        "requiredInputs": [
+          "pH"
+        ],
+        "missingInputs": [
+          "Ngày bón & lượng vôi đã bón ở hồ sơ vườn",
+          "Sa cấu đất (vê tay hoặc phiếu lab)",
+          "Tình trạng ẩm/đọng nước thực địa tại gốc"
+        ],
+        "selectedActions": [
+          {
+            "actionId": "ACT-USE-MANUAL-PH",
+            "title": "Sử dụng ngay pH 5,1 làm mốc theo dõi và kiểm tra thực địa thoát nước/tưới giai đoạn ra hoa",
+            "priorityTier": "soil_remediation",
+            "location": "Góc 1 Cây K04",
+            "materials": [],
+            "dosePolicy": "Thực hiện được ngay không cần chờ máy 7-trong-1",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": {
+              "material": "Vôi bột",
+              "amount": null,
+              "unit": null,
+              "appliedOn": null,
+              "scope": "garden_shared"
+            },
+            "sourceIds": [
+              "SRC-21",
+              "SRC-01"
+            ]
+          },
+          {
+            "actionId": "ACT-COMPLETE-LIME-LOG",
+            "title": "Kiểm tra sổ/bao bì để bổ sung ngày và lượng vôi đã bón của vườn trước khi tính chuyện bón thêm",
+            "priorityTier": "input_control",
+            "location": "Hồ sơ vườn",
+            "materials": [],
+            "dosePolicy": "Tránh bón chồng",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-21"
+            ]
+          },
+          {
+            "actionId": "ACT-CHECK-P-KCL",
+            "title": "Rà nhãn phân bón giai đoạn ra hoa, tránh lân không rõ nguồn Cd và KCl",
+            "priorityTier": "input_control",
+            "location": "Kho phân vườn",
+            "materials": [],
+            "dosePolicy": "Kiểm tra nguồn vật tư",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-01",
+              "SRC-15"
+            ]
+          }
+        ],
+        "excludedActions": [
+          {
+            "actionId": "PROT-LIME-NEW-01",
+            "reason": "Vườn đã ghi bón vôi bột nhưng thiếu ngày/lượng -> chưa thể quyết định bón thêm"
+          }
+        ],
+        "steps": [
+          "Dùng pH 5,1 (CRS 35,87) làm mốc hiện tại cho Cây K04.",
+          "Kiểm tra bằng mắt và tay quanh Góc 1: đất có đủ ẩm cho giai đoạn ra hoa và thoát nước tốt không.",
+          "Hỏi lại người chăm vườn hoặc xem hóa đơn để điền ngày bón và số kg vôi đã rải; thử vê tay ước lượng sa cấu.",
+          "Kiểm tra bao bì phân lân/NPK đang dùng cho đợt hoa."
+        ],
+        "completionCriteria": [
+          "Đã điền ngày/lượng vôi nếu tìm lại được",
+          "Đã kiểm tra ẩm thực địa và nhãn phân bón"
+        ],
+        "followUp": {
+          "followUpType": "verification_recheck",
+          "triggerEvent": "Ngay sau khi bổ sung được ngày/lượng vôi và kiểm tra ẩm thực địa",
+          "earliestDays": null,
+          "latestDays": null,
+          "timingStatus": "awaiting_field_validation_user_or_officer_confirmed",
+          "requiredConditions": [
+            "Dùng lại đúng bút đo pH đó (đã hiệu chuẩn đệm) tại cùng Góc 1 và độ sâu 15 cm khi đo đối chiếu"
+          ],
+          "measurements": [
+            "pH (cùng phương pháp bút đo)"
+          ],
+          "delayConditions": [
+            "Không so trực tiếp số bút đo pH với giấy quỳ hay đầu dò khác nếu chưa hiệu chuẩn chéo"
+          ],
+          "decisionRules": {
+            "continueWhen": "Bổ sung được ngày bón < 35 ngày -> chờ đủ thời gian rồi đo lại; nếu đã bón lâu (> 90–180 ngày) và pH vẫn < 5,5 -> hội ý cán bộ kỹ thuật",
+            "adjustWhen": "Phát hiện đất khô thiếu ẩm giai đoạn ra hoa -> ưu tiên điều chỉnh tưới trước",
+            "escalateToLabWhen": "pH đo lại vẫn < 5,0 hoặc chuẩn bị đậu trái cần đánh giá nền đất -> gửi mẫu đất kiểm tra"
+          },
+          "sourceIds": [
+            "SRC-21",
+            "SRC-13"
+          ]
+        }
+      }
+    },
+    {
+      "profileId": "CTRL-10",
+      "counterfactualPair": "PAIR-STAGE-4A (đất khô 18%, nhiệt 36,2°C, CRS 22,33 ở giai đoạn XIẾT NƯỚC)",
+      "synthetic": true,
+      "gardenContext": {
+        "gardenId": "G-SIM-10",
+        "gardenName": "Vườn Lái Vung (mô phỏng)",
+        "region": "Đồng Tháp",
+        "soilTexture": "loam",
+        "soilTypeDeclared": "Đất thịt phù sa",
+        "waterCondition": {
+          "waterSource": "Sông Tiền",
+          "waterEcUsCm": 200,
+          "salinityApproxPpt": 0.13,
+          "salinityRiskSeason": false
+        },
+        "limingHistoryShared": {
+          "status": "applied",
+          "scope": "garden_shared",
+          "product": "CaCO3",
+          "ccePercent": 100,
+          "amountKg": 2.0,
+          "appliedOn": "2026-06-01",
+          "areaOrZone": "Toàn vườn"
+        },
+        "provenanceConfidence": {
+          "soilTextureSource": "Chọn lớp USDA",
+          "limingSource": "Nhật ký vườn",
+          "waterSourceReliability": "Đo trực tiếp"
+        }
+      },
+      "treeContext": {
+        "treeId": "T-SIM-10",
+        "treeName": "Cây S01 (Ri6 7 năm)",
+        "variety": "Ri6",
+        "growthStage": "xiet_nuoc",
+        "corner": 2,
+        "siteContext": "B_MID_BED",
+        "measurement": {
+          "measurementId": "M-SIM-10",
+          "measuredAt": "2026-11-13T13:30:00+07:00",
+          "method": "es_soil_7in1",
+          "depthCm": 10,
+          "ph": 5.7,
+          "ecDsM": 0.65,
+          "moisturePct": 18.0,
+          "tempC": 36.2,
+          "nRaw": 15,
+          "pRaw": 10,
+          "kRaw": 20,
+          "npkConfidence": "sensor_estimate_uncalibrated_do_not_dose",
+          "standingWater": false,
+          "weatherOrIrrigationNote": "Đo lúc 13:30 nắng gắt, đang siết nước làm bông",
+          "qualityFlags": []
+        },
+        "modelPrediction": {
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "crsRaw": 22.33,
+          "crsDisplay": 22.33,
+          "band": "Chỉ số thấp",
+          "cdPredUgKg": 0.9281,
+          "cdUnit": "µg/kg",
+          "status": "research",
+          "calibrationDomainPh": [
+            4.445,
+            7.565
+          ],
+          "uncertaintyNote": "CRS/Cd dự đoán hiệu chỉnh trên 8 mẫu đất phèn sét pha thịt (AAS); chưa kiểm định độc lập đa vườn, không thay thế xét nghiệm."
+        },
+        "comparableHistory": {
+          "comparable": false,
+          "reasonIfNotComparable": "Đo lúc 13:30 khác khung giờ sáng của lần trước",
+          "previousMeasurementId": "M-SIM-10-PREV",
+          "previousMeasuredAt": "2026-11-01T07:30:00+07:00",
+          "previousPh": 5.75,
+          "previousCrs": 21.64,
+          "previousEcDsM": 0.62,
+          "previousMoisturePct": 45.0,
+          "deltaPh": null,
+          "deltaCrs": null
+        },
+        "recentActions": [],
+        "leafObservation": null,
+        "labResults": null
+      },
+      "protocolPlan": {
+        "schemaVersion": "cdguard-protocol-v1",
+        "protocolId": "PROT-ORG-BIO-01",
+        "version": "1.0.0",
+        "evidenceLevel": "C",
+        "sources": [
+          {
+            "sourceId": "SRC-01",
+            "claimScope": "Quản lý tưới theo giai đoạn (giai đoạn xiết nước có chủ đích)"
+          },
+          {
+            "sourceId": "SRC-21",
+            "claimScope": "F2 DANG_XIET_NUOC tạm không cảnh báo khô theo nền; giờ đo trưa làm nhiệt độ đất tăng"
+          }
+        ],
+        "contextBinding": {
+          "gardenId": "G-SIM-10",
+          "treeId": "T-SIM-10",
+          "corner": 2,
+          "measurementId": "M-SIM-10",
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "createdAt": "2026-11-13T17:15:00+07:00"
+        },
+        "applicableConditions": [
+          "pH 5,7 (CRS 22,33 thấp), ẩm 18%, nhiệt 36,2°C đo lúc 13:30, cây đang giai đoạn xiet_nuoc"
+        ],
+        "contraindications": [
+          "KHÔNG tự động tưới đẫm phá vỡ quy trình xiết nước nếu cây chưa héo rũ suy kiệt",
+          "KHÔNG bón vôi khi đất đang xiết nước khô và pH đã 5,7",
+          "Không so nhiệt độ 13:30 với lần đo 07:30 sáng"
+        ],
+        "requiredInputs": [
+          "growthStage",
+          "moisturePct",
+          "tempC",
+          "leafWiltingCheck"
+        ],
+        "missingInputs": [
+          "Quan sát độ héo lá thực địa buổi chiều/sáng sớm"
+        ],
+        "selectedActions": [
+          {
+            "actionId": "ACT-STAGE-DROUGHT-WATCH",
+            "title": "Giữ trạng thái xiết nước theo lịch vườn; chỉ kiểm tra lá có héo rũ quá mức hay không",
+            "priorityTier": "monitoring",
+            "location": "Tán và lá Cây S01",
+            "materials": [],
+            "dosePolicy": "Chỉ tưới nhấp nhẹ nếu lá héo rũ mất sức",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-01",
+              "SRC-21"
+            ]
+          },
+          {
+            "actionId": "ACT-STANDARDIZE-TIME",
+            "title": "Ghi chú giờ đo nắng gắt (13:30) và đo lại vào sáng sớm cùng giờ lần trước nếu muốn theo dõi nhiệt độ đất",
+            "priorityTier": "monitoring",
+            "location": "Góc 2 Cây S01",
+            "materials": [],
+            "dosePolicy": "Chuẩn hóa điều kiện đo",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-21"
+            ]
+          }
+        ],
+        "excludedActions": [
+          {
+            "actionId": "PROT-LIME-NEW-01",
+            "reason": "pH 5,7 nằm trong khoảng 5,5–6,5"
+          },
+          {
+            "actionId": "PROT-DRAIN-01",
+            "reason": "Đất khô 18%"
+          }
+        ],
+        "steps": [
+          "Không kích hoạt cảnh báo khô để tưới đẫm vì cây đang ở giai đoạn xiết nước.",
+          "Quan sát lá vào sáng sớm: nếu chỉ hơi cụp nhẹ buổi trưa và hồi lại sáng sớm thì tiếp tục quy trình.",
+          "Nếu lá héo rũ kéo dài không hồi hoặc mặt đất nứt quá nóng -> tham khảo kỹ thuật viên để tưới sương/nhấp nhẹ."
+        ],
+        "completionCriteria": [
+          "Đã kiểm tra biểu hiện lá sáng sớm",
+          "Đã ghi giờ đo để chuẩn hóa lần sau"
+        ],
+        "followUp": {
+          "followUpType": "routine_monitoring",
+          "triggerEvent": "Hàng ngày trong đợt xiết nước hoặc khi chuyển sang giai đoạn nhú mắt cua/ra hoa",
+          "earliestDays": null,
+          "latestDays": null,
+          "timingStatus": "condition_driven",
+          "requiredConditions": [
+            "Đo vào khung giờ cố định (sáng sớm)"
+          ],
+          "measurements": [
+            "Quan sát lá/mầm hoa",
+            "Độ ẩm đất và pH khi bắt đầu tưới lại"
+          ],
+          "delayConditions": [],
+          "decisionRules": {
+            "continueWhen": "Lá khỏe trong ngưỡng xiết nước, nhú mắt cua tốt",
+            "adjustWhen": "Lá héo rũ nặng buổi sáng sớm -> tưới nhấp nhẹ cứu cây",
+            "escalateToLabWhen": "Không yêu cầu xét nghiệm Cd khẩn do CRS 22,33 thấp"
+          },
+          "sourceIds": [
+            "SRC-01",
+            "SRC-21"
+          ]
+        }
+      }
+    },
+    {
+      "profileId": "CTRL-11",
+      "counterfactualPair": "PAIR-STAGE-4B (cùng pH 5,7 / ẩm 18% / nhiệt 36,2°C nhưng ở giai đoạn RA HOA)",
+      "synthetic": true,
+      "gardenContext": {
+        "gardenId": "G-SIM-10",
+        "gardenName": "Vườn Lái Vung (mô phỏng)",
+        "region": "Đồng Tháp",
+        "soilTexture": "loam",
+        "soilTypeDeclared": "Đất thịt phù sa",
+        "waterCondition": {
+          "waterSource": "Sông Tiền",
+          "waterEcUsCm": 200,
+          "salinityApproxPpt": 0.13,
+          "salinityRiskSeason": false
+        },
+        "limingHistoryShared": {
+          "status": "applied",
+          "scope": "garden_shared",
+          "product": "CaCO3",
+          "ccePercent": 100,
+          "amountKg": 2.0,
+          "appliedOn": "2026-06-01",
+          "areaOrZone": "Toàn vườn"
+        },
+        "provenanceConfidence": {
+          "soilTextureSource": "Chọn lớp USDA",
+          "limingSource": "Nhật ký vườn",
+          "waterSourceReliability": "Đo trực tiếp"
+        }
+      },
+      "treeContext": {
+        "treeId": "T-SIM-11",
+        "treeName": "Cây S02 (Ri6 7 năm)",
+        "variety": "Ri6",
+        "growthStage": "ra_hoa",
+        "corner": 2,
+        "siteContext": "B_MID_BED",
+        "measurement": {
+          "measurementId": "M-SIM-11",
+          "measuredAt": "2026-11-13T13:30:00+07:00",
+          "method": "es_soil_7in1",
+          "depthCm": 10,
+          "ph": 5.7,
+          "ecDsM": 0.65,
+          "moisturePct": 18.0,
+          "tempC": 36.2,
+          "nRaw": 15,
+          "pRaw": 10,
+          "kRaw": 20,
+          "npkConfidence": "sensor_estimate_uncalibrated_do_not_dose",
+          "standingWater": false,
+          "weatherOrIrrigationNote": "Đất khô nóng giữa trưa, cây đang bung hoa",
+          "qualityFlags": []
+        },
+        "modelPrediction": {
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "crsRaw": 22.33,
+          "crsDisplay": 22.33,
+          "band": "Chỉ số thấp",
+          "cdPredUgKg": 0.9281,
+          "cdUnit": "µg/kg",
+          "status": "research",
+          "calibrationDomainPh": [
+            4.445,
+            7.565
+          ],
+          "uncertaintyNote": "CRS/Cd dự đoán hiệu chỉnh trên 8 mẫu đất phèn sét pha thịt (AAS); chưa kiểm định độc lập đa vườn, không thay thế xét nghiệm."
+        },
+        "comparableHistory": {
+          "comparable": true,
+          "reasonIfNotComparable": null,
+          "previousMeasurementId": "M-SIM-11-PREV",
+          "previousMeasuredAt": "2026-11-05T13:20:00+07:00",
+          "previousPh": 5.72,
+          "previousCrs": 22.05,
+          "previousEcDsM": 0.63,
+          "previousMoisturePct": 52.0,
+          "deltaPh": -0.02,
+          "deltaCrs": 0.28
+        },
+        "recentActions": [],
+        "leafObservation": null,
+        "labResults": null
+      },
+      "protocolPlan": {
+        "schemaVersion": "cdguard-protocol-v1",
+        "protocolId": "PROT-ORG-BIO-01",
+        "version": "1.0.0",
+        "evidenceLevel": "C",
+        "sources": [
+          {
+            "sourceId": "SRC-01",
+            "claimScope": "Giai đoạn ra hoa cần đủ ẩm, tránh sốc khô gây rụng hoa"
+          },
+          {
+            "sourceId": "SRC-05",
+            "claimScope": "Tưới hợp lý kết hợp vật liệu che phủ giữ ẩm và giảm nhiệt độ đất"
+          }
+        ],
+        "contextBinding": {
+          "gardenId": "G-SIM-10",
+          "treeId": "T-SIM-11",
+          "corner": 2,
+          "measurementId": "M-SIM-11",
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "createdAt": "2026-11-13T17:15:00+07:00"
+        },
+        "applicableConditions": [
+          "Cùng số đo với CTRL-10 nhưng cây đang ở giai đoạn RA HOA (ra_hoa) và ẩm sụt từ 52% xuống 18%, nhiệt đất 36,2°C"
+        ],
+        "contraindications": [
+          "KHÔNG để khô kéo dài gây rụng bông",
+          "KHÔNG tủ rơm phủ kín sát cổ rễ",
+          "Không tự chốt số lít/cây nếu chưa có lưu lượng béc tưới"
+        ],
+        "requiredInputs": [
+          "growthStage",
+          "moisturePct",
+          "tempC",
+          "irrigationSystem"
+        ],
+        "missingInputs": [
+          "Lưu lượng béc tưới và lịch tưới gần nhất"
+        ],
+        "selectedActions": [
+          {
+            "actionId": "ACT-IRRIGATE-FLOWER",
+            "title": "Kiểm tra béc tưới ngay và tưới đủ ẩm vào sáng sớm/chiều mát cho Cây S02 đang ra hoa",
+            "priorityTier": "urgent_physical",
+            "location": "Vùng tán Cây S02",
+            "materials": [
+              "Nước tưới ngọt (< 0,5‰)"
+            ],
+            "dosePolicy": "Tưới đủ ẩm đều theo hiện trạng đất và lưu lượng béc thực tế, tránh tưới dồn gây sốc rụng hoa",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-01",
+              "SRC-05"
+            ]
+          },
+          {
+            "actionId": "ACT-MULCH-COOL",
+            "title": "Tủ rơm/cỏ khô mỏng vùng tán (chừa trống cổ rễ) để hạ nhiệt độ đất và giữ ẩm",
+            "priorityTier": "soil_remediation",
+            "location": "Dưới tán Cây S02, cách gốc tối thiểu 30–50 cm",
+            "materials": [
+              "Rơm sạch hoặc cỏ khô"
+            ],
+            "dosePolicy": "Chừa thoáng cổ rễ",
+            "recommendedReferenceRate": {
+              "valueText": "10 kg rơm/cây (mức nghiệm thức tham khảo từ Research on Crops 2025)",
+              "scopeWarning": "Tóm tắt thử nghiệm chung ĐBSCL, không phải định mức bắt buộc cho mọi cỡ tán",
+              "sourceId": "SRC-05"
+            },
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-05"
+            ]
+          }
+        ],
+        "excludedActions": [
+          {
+            "actionId": "PROT-LIME-NEW-01",
+            "reason": "pH 5,7 đã trong khoảng mục tiêu"
+          }
+        ],
+        "steps": [
+          "Kiểm tra ngay béc tưới tại Cây S02 xem có bị nghẹt không.",
+          "Tưới nước vào sáng sớm hoặc chiều mát để giữ ẩm đều cho giai đoạn ra hoa.",
+          "Phủ một lớp rơm/cỏ khô sạch dưới tán (tránh sát cổ rễ) để giảm nhiệt đất.",
+          "Ghi thời điểm tưới và đo lại ẩm đất sau khi tưới ổn định."
+        ],
+        "completionCriteria": [
+          "Béc tưới hoạt động bình thường",
+          "Đất đạt ẩm đều, nhiệt đất giảm"
+        ],
+        "followUp": {
+          "followUpType": "post_intervention",
+          "triggerEvent": "Sau khi kiểm tra béc, tưới ẩm và phủ gốc",
+          "earliestDays": 1,
+          "latestDays": 3,
+          "timingStatus": "condition_driven",
+          "requiredConditions": [
+            "Đo vào cùng giờ hoặc sáng sớm, không đo ngay lúc nước vừa xối"
+          ],
+          "measurements": [
+            "Độ ẩm (%)",
+            "Nhiệt độ đất (°C)",
+            "Tình trạng hoa"
+          ],
+          "delayConditions": [],
+          "decisionRules": {
+            "continueWhen": "Độ ẩm phục hồi về nền (~45–55%), nhiệt đất dịu xuống",
+            "adjustWhen": "Ẩm vẫn < 25% -> kiểm tra lại áp suất đường ống hoặc thời lượng tưới",
+            "escalateToLabWhen": "Không yêu cầu xét nghiệm Cd khẩn"
+          },
+          "sourceIds": [
+            "SRC-01",
+            "SRC-05"
+          ]
+        }
+      }
+    },
+    {
+      "profileId": "CTRL-12",
+      "counterfactualPair": "CASE-KCL-DAP-ACID (pH 4,8, CRS 51,05 cao, EC 2,1 dS/m, nhật ký mới bón KCl + DAP 12 ngày trước)",
+      "synthetic": true,
+      "gardenContext": {
+        "gardenId": "G-SIM-12",
+        "gardenName": "Vườn Cai Lậy (mô phỏng)",
+        "region": "Tiền Giang",
+        "soilTexture": "silty_clay",
+        "soilTypeDeclared": "Đất phù sa cũ chua hóa",
+        "waterCondition": {
+          "waterSource": "Kênh nội đồng ngọt",
+          "waterEcUsCm": 240,
+          "salinityApproxPpt": 0.15,
+          "salinityRiskSeason": false
+        },
+        "limingHistoryShared": {
+          "status": "never",
+          "scope": "garden_shared",
+          "product": null,
+          "ccePercent": null,
+          "amountKg": null,
+          "appliedOn": null,
+          "areaOrZone": null
+        },
+        "provenanceConfidence": {
+          "soilTextureSource": "Phiếu cơ giới",
+          "limingSource": "Chủ vườn khai",
+          "waterSourceReliability": "Đo trực tiếp"
+        }
+      },
+      "treeContext": {
+        "treeId": "T-SIM-12",
+        "treeName": "Cây C07 (Ri6 10 năm)",
+        "variety": "Ri6",
+        "growthStage": "nuoi_trai",
+        "corner": 1,
+        "siteContext": "B_MID_BED",
+        "measurement": {
+          "measurementId": "M-SIM-12",
+          "measuredAt": "2026-11-12T08:00:00+07:00",
+          "method": "es_soil_7in1",
+          "depthCm": 15,
+          "ph": 4.8,
+          "ecDsM": 2.1,
+          "moisturePct": 57.0,
+          "tempC": 29.0,
+          "nRaw": 110,
+          "pRaw": 75,
+          "kRaw": 125,
+          "npkConfidence": "sensor_estimate_uncalibrated_do_not_dose",
+          "standingWater": false,
+          "weatherOrIrrigationNote": "Bón KCl + DAP cách đây 12 ngày",
+          "qualityFlags": []
+        },
+        "modelPrediction": {
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "crsRaw": 51.05,
+          "crsDisplay": 51.05,
+          "band": "Chỉ số cao",
+          "cdPredUgKg": 2.1218,
+          "cdUnit": "µg/kg",
+          "status": "research",
+          "calibrationDomainPh": [
+            4.445,
+            7.565
+          ],
+          "uncertaintyNote": "CRS/Cd dự đoán hiệu chỉnh trên 8 mẫu đất phèn sét pha thịt (AAS); chưa kiểm định độc lập đa vườn, không thay thế xét nghiệm."
+        },
+        "comparableHistory": {
+          "comparable": true,
+          "reasonIfNotComparable": null,
+          "previousMeasurementId": "M-SIM-12-PREV",
+          "previousMeasuredAt": "2026-10-28T08:00:00+07:00",
+          "previousPh": 5.0,
+          "previousCrs": 39.84,
+          "previousEcDsM": 0.9,
+          "previousMoisturePct": 56.0,
+          "deltaPh": -0.2,
+          "deltaCrs": 11.21
+        },
+        "recentActions": [
+          {
+            "actionType": "fertilizer",
+            "description": "Bón gốc DAP + KCl",
+            "performedOn": "2026-10-31",
+            "followUpOutcome": null
+          }
+        ],
+        "leafObservation": null,
+        "labResults": null
+      },
+      "protocolPlan": {
+        "schemaVersion": "cdguard-protocol-v1",
+        "protocolId": "PROT-INPUT-CD-01",
+        "version": "1.0.0",
+        "evidenceLevel": "B",
+        "sources": [
+          {
+            "sourceId": "SRC-15",
+            "claimScope": "Cl⁻ từ KCl tạo phức CdCl⁺ trên đất chua"
+          },
+          {
+            "sourceId": "SRC-06",
+            "claimScope": "Cai Lậy có thực trạng bón dư lân vô cơ"
+          },
+          {
+            "sourceId": "SRC-01",
+            "claimScope": "Kiểm soát nguồn Cd lân và dùng phân lá tinh khiết nuôi trái"
+          },
+          {
+            "sourceId": "SRC-20",
+            "claimScope": "CRS 51,05 cao giai đoạn nuôi trái -> cần xét nghiệm xác nhận"
+          }
+        ],
+        "contextBinding": {
+          "gardenId": "G-SIM-12",
+          "treeId": "T-SIM-12",
+          "corner": 1,
+          "measurementId": "M-SIM-12",
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "createdAt": "2026-11-13T17:15:00+07:00"
+        },
+        "applicableConditions": [
+          "pH 4,8 (< 5,5), CRS = 51,05 (Chỉ số cao), EC 2,1 dS/m cao kéo dài 12 ngày sau bón KCl + DAP, cây đang nuôi trái"
+        ],
+        "contraindications": [
+          "KHÔNG bón thêm KCl hoặc tăng liều DAP",
+          "KHÔNG bón vôi vội lượng lớn làm cháy rễ hoặc sốc trái non khi chưa có kế hoạch kỹ thuật",
+          "KHÔNG dùng chỉ số NPK đầu dò (110/75/125) để kê phân"
+        ],
+        "requiredInputs": [
+          "fertilizerJournal",
+          "ph",
+          "ecDsM",
+          "growthStage"
+        ],
+        "missingInputs": [
+          "Phiếu hợp quy/hàm lượng Cd của lô phân DAP đang dùng",
+          "Kết quả xét nghiệm Cd đất và mẫu trái trước thu hoạch"
+        ],
+        "selectedActions": [
+          {
+            "actionId": "ACT-STOP-KCL-AUDIT-DAP",
+            "title": "Dừng ngay KCl và kiểm tra lô phân DAP (yêu cầu chứng nhận hợp quy Cd); chuyển sang nguồn kali không chứa clo (như K2SO4) khi cần kali",
+            "priorityTier": "input_control",
+            "location": "Cây C07 & kho phân",
+            "materials": [
+              "Bao bì DAP/KCl đang dùng",
+              "K2SO4 khi được cán bộ xác nhận nhu cầu"
+            ],
+            "dosePolicy": "Không tự kê kg kali hay lân; tránh đưa thêm Cd và Cl⁻",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-01",
+              "SRC-06",
+              "SRC-15"
+            ]
+          },
+          {
+            "actionId": "ACT-PLAN-LIME-AFTER-CHECK",
+            "title": "Hội ý cán bộ để lập kế hoạch nâng pH an toàn cho cây đang nuôi trái (tránh CaO sốc rễ)",
+            "priorityTier": "soil_remediation",
+            "location": "Vùng tán Cây C07",
+            "materials": [],
+            "dosePolicy": "Cần cân nhắc thời điểm giai đoạn trái",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-01",
+              "SRC-02"
+            ]
+          },
+          {
+            "actionId": "ACT-LAB-SOIL-FRUIT",
+            "title": "Lấy mẫu đất Góc 1 (Cd tổng & CaCl2 0,01 M) và lên lịch kiểm tra Cd trong quả trước thu hoạch",
+            "priorityTier": "lab_confirm",
+            "location": "Góc 1 Cây C07",
+            "materials": [
+              "Túi mẫu đất/quả"
+            ],
+            "dosePolicy": "Ghi đủ phương pháp & đơn vị",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-20",
+              "SRC-17"
+            ]
+          }
+        ],
+        "excludedActions": [
+          {
+            "actionId": "PROT-DRAIN-01",
+            "reason": "Ẩm 57%, không úng"
+          }
+        ],
+        "steps": [
+          "Ngưng dùng KCl và tạm dừng bón bổ sung DAP cho Cây C07.",
+          "Chụp nhãn và kiểm tra thông tin công bố hợp quy QCVN 01-189:2019 của lô DAP.",
+          "Tưới đủ nước ngọt đều để tránh tích tụ muối cục bộ quanh rễ (EC đang 2,1 dS/m dù đã bón 12 ngày).",
+          "Lấy mẫu đất gửi xét nghiệm Cd và chuẩn bị mẫu trái kiểm tra trước thu hoạch."
+        ],
+        "completionCriteria": [
+          "Đã dừng KCl/kiểm tra lô DAP",
+          "Đã gửi mẫu xét nghiệm đất/lên lịch kiểm tra quả"
+        ],
+        "followUp": {
+          "followUpType": "lab_cd_confirmation",
+          "triggerEvent": "Ngay sau khi dừng KCl/DAP và tưới ổn định",
+          "earliestDays": 7,
+          "latestDays": 14,
+          "timingStatus": "sourced_range",
+          "requiredConditions": [
+            "Ghi rõ lượng tưới và ngày ngừng phân"
+          ],
+          "measurements": [
+            "EC đất (dS/m) và pH sau 7–10 ngày",
+            "Phiếu lab: Cd tổng đất, Cd CaCl2 0,01 M và Cd thịt quả trước thu hoạch"
+          ],
+          "delayConditions": [],
+          "decisionRules": {
+            "continueWhen": "EC hạ về nền (< 1,0 dS/m) và phiếu quả < 0,05 mg/kg",
+            "adjustWhen": "EC đất tiếp tục > 2,0 dS/m -> kiểm tra nguồn nước và lượng phân tồn dư",
+            "escalateToLabWhen": "Đã kích hoạt xét nghiệm bắt buộc do CRS = 51,05 + KCl + DAP giai đoạn nuôi trái"
+          },
+          "sourceIds": [
+            "SRC-20",
+            "SRC-15",
+            "SRC-21"
+          ]
+        }
+      }
+    },
+    {
+      "profileId": "CTRL-13",
+      "counterfactualPair": "CASE-VISION-CD (pH 4,7 / CRS 59,32 cao + Cam AI gợi ý cháy lá Rhizoctonia 84%)",
+      "synthetic": true,
+      "gardenContext": {
+        "gardenId": "G-SIM-13",
+        "gardenName": "Vườn Thới Lai (mô phỏng)",
+        "region": "Cần Thơ",
+        "soilTexture": "silty_clay",
+        "soilTypeDeclared": "Đất phèn",
+        "waterCondition": {
+          "waterSource": "Mương ngọt",
+          "waterEcUsCm": 230,
+          "salinityApproxPpt": 0.15,
+          "salinityRiskSeason": false
+        },
+        "limingHistoryShared": {
+          "status": "never",
+          "scope": "garden_shared",
+          "product": null,
+          "ccePercent": null,
+          "amountKg": null,
+          "appliedOn": null,
+          "areaOrZone": null
+        },
+        "provenanceConfidence": {
+          "soilTextureSource": "Chọn lớp USDA",
+          "limingSource": "Chủ vườn khai",
+          "waterSourceReliability": "Đo trực tiếp"
+        }
+      },
+      "treeContext": {
+        "treeId": "T-SIM-13",
+        "treeName": "Cây E04 (Ri6 5 năm)",
+        "variety": "Ri6",
+        "growthStage": "ra_dot",
+        "corner": 4,
+        "siteContext": "B_MID_BED",
+        "measurement": {
+          "measurementId": "M-SIM-13",
+          "measuredAt": "2026-11-12T16:00:00+07:00",
+          "method": "es_soil_7in1",
+          "depthCm": 15,
+          "ph": 4.7,
+          "ecDsM": 0.8,
+          "moisturePct": 79.0,
+          "tempC": 28.0,
+          "nRaw": null,
+          "pRaw": null,
+          "kRaw": null,
+          "npkConfidence": "sensor_estimate_uncalibrated_do_not_dose",
+          "standingWater": false,
+          "weatherOrIrrigationNote": "Mưa chiều nhiều ngày, tán rậm",
+          "qualityFlags": []
+        },
+        "modelPrediction": {
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "crsRaw": 59.32,
+          "crsDisplay": 59.32,
+          "band": "Chỉ số cao",
+          "cdPredUgKg": 2.4655,
+          "cdUnit": "µg/kg",
+          "status": "research",
+          "calibrationDomainPh": [
+            4.445,
+            7.565
+          ],
+          "uncertaintyNote": "CRS/Cd dự đoán hiệu chỉnh trên 8 mẫu đất phèn sét pha thịt (AAS); chưa kiểm định độc lập đa vườn, không thay thế xét nghiệm."
+        },
+        "comparableHistory": {
+          "comparable": false,
+          "reasonIfNotComparable": "Chưa có lần đo trước Góc 4",
+          "previousMeasurementId": null,
+          "previousMeasuredAt": null,
+          "previousPh": null,
+          "previousCrs": null,
+          "previousEcDsM": null,
+          "previousMoisturePct": null,
+          "deltaPh": null,
+          "deltaCrs": null
+        },
+        "recentActions": [],
+        "leafObservation": {
+          "camAiLabel": "Leaf_Rhizoctonia (Cháy lá Rhizoctonia)",
+          "confidencePct": 84.0,
+          "uncertaintyNote": "Kết quả Cam AI chỉ là gợi ý sàng lọc trên ảnh lá, chưa thẩm định; không chứng minh lá bệnh do Cd"
+        },
+        "labResults": null
+      },
+      "protocolPlan": {
+        "schemaVersion": "cdguard-protocol-v1",
+        "protocolId": "PROT-LIME-NEW-01",
+        "version": "1.0.0",
+        "evidenceLevel": "C",
+        "sources": [
+          {
+            "sourceId": "SRC-02",
+            "claimScope": "Vệ sinh tán lá bệnh Rhizoctonia; tỉa thoáng; tránh ẩm ướt kéo dài"
+          },
+          {
+            "sourceId": "SRC-01",
+            "claimScope": "Quản lý pH 5,5–6,5 và thoát nước"
+          },
+          {
+            "sourceId": "SRC-20",
+            "claimScope": "CRS 59,32 cao -> lên lịch xét nghiệm Cd đất"
+          }
+        ],
+        "contextBinding": {
+          "gardenId": "G-SIM-13",
+          "treeId": "T-SIM-13",
+          "corner": 4,
+          "measurementId": "M-SIM-13",
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "createdAt": "2026-11-13T17:15:00+07:00"
+        },
+        "applicableConditions": [
+          "Hai bằng chứng độc lập: (1) Đất chua pH 4,7, CRS 59,32 cao, ẩm 79%; (2) Cam AI gợi ý cháy lá Rhizoctonia 84%"
+        ],
+        "contraindications": [
+          "KHÔNG kết luận bệnh cháy lá là do nhiễm độc Cd",
+          "KHÔNG tự kê tên thuốc/nồng độ/lịch phun thuốc BVTV từ ảnh Cam AI",
+          "KHÔNG tưới phun lên tán lá đang ẩm 79%"
+        ],
+        "requiredInputs": [
+          "pH",
+          "moisturePct",
+          "leafObservation",
+          "limingHistoryShared"
+        ],
+        "missingInputs": [
+          "Xác nhận của cán bộ BVTV về tác nhân lá và phiếu đất cho lượng vôi"
+        ],
+        "selectedActions": [
+          {
+            "actionId": "ACT-LEAF-SANITATION",
+            "title": "Thu gom lá/cành bệnh, tỉa thoáng tán và giảm ẩm kéo dài; nhờ cán bộ BVTV xác minh nếu vết cháy lá lan nhanh",
+            "priorityTier": "urgent_physical",
+            "location": "Tán Cây E04",
+            "materials": [
+              "Kéo tỉa cành sạch"
+            ],
+            "dosePolicy": "App không kê thuốc BVTV; nếu cần thuốc phải theo danh mục hiện hành (TT 75/2025) và nhãn 4 đúng",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-02",
+              "SRC-01"
+            ]
+          },
+          {
+            "actionId": "ACT-SOIL-LIMING-PREP",
+            "title": "Kiểm tra thoát nước quanh gốc (ẩm 79%), chuẩn bị kế hoạch cải tạo pH bằng vôi bột theo tư vấn kỹ thuật",
+            "priorityTier": "soil_remediation",
+            "location": "Góc 4 Cây E04",
+            "materials": [],
+            "dosePolicy": "Không tự đặt kg",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-01",
+              "SRC-02"
+            ]
+          },
+          {
+            "actionId": "ACT-LAB-SOIL-CD",
+            "title": "Xét nghiệm xác nhận Cd linh động đất (CaCl2 0,01 M) do CRS = 59,32",
+            "priorityTier": "lab_confirm",
+            "location": "Góc 4 Cây E04",
+            "materials": [
+              "Túi mẫu sạch"
+            ],
+            "dosePolicy": "Tách biệt chẩn đoán bệnh lá với kiểm tra Cd đất",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-20"
+            ]
+          }
+        ],
+        "excludedActions": [
+          {
+            "actionId": "PROT-ORG-BIO-01",
+            "reason": "Đất đang ẩm cao 79% mùa mưa, ưu tiên thông thoáng trước"
+          }
+        ],
+        "steps": [
+          "Phân biệt rõ: ảnh lá gợi ý nấm cháy lá, còn CRS 59,32 là sàng lọc pH đất — hai vấn đề cần xử lý song song.",
+          "Tỉa cành giao tán, thu gom lá cháy nặng ra khỏi gốc, tạm ngưng tưới phun tán.",
+          "Kiểm tra rãnh thoát nước vùng gốc do ẩm đang 79%.",
+          "Trao đổi cán bộ BVTV/khuyến nông để vừa xác nhận thuốc trị lá đúng danh mục, vừa chốt lượng vôi cải tạo pH."
+        ],
+        "completionCriteria": [
+          "Đã thu gom lá bệnh/tỉa thoáng",
+          "Đã tách biệt kế hoạch BVTV và cải tạo đất"
+        ],
+        "followUp": {
+          "followUpType": "post_intervention",
+          "triggerEvent": "Sau khi tỉa thoáng tán và xác minh tác nhân lá",
+          "earliestDays": 3,
+          "latestDays": 7,
+          "timingStatus": "condition_driven",
+          "requiredConditions": [
+            "Chụp ảnh lại cùng chùm lá/tán cây; đo đất lại nếu trời ráo"
+          ],
+          "measurements": [
+            "Ảnh theo dõi vết cháy lá (3–7 ngày)",
+            "Độ ẩm & pH đất Góc 4"
+          ],
+          "delayConditions": [],
+          "decisionRules": {
+            "continueWhen": "Vết cháy lá đứng lại, đọt mới ra khỏe",
+            "adjustWhen": "Vết bệnh lan nhanh trong 3–7 ngày -> liên hệ BVTV ngay, không chờ lịch đất",
+            "escalateToLabWhen": "CRS 59,32 -> gửi mẫu đất kiểm tra Cd CaCl2 0,01 M"
+          },
+          "sourceIds": [
+            "SRC-02",
+            "SRC-20"
+          ]
+        }
+      }
+    },
+    {
+      "profileId": "CTRL-14",
+      "counterfactualPair": "CASE-LAB-FRUIT-OVERRIDE (CRS thấp 19,81 nhưng xét nghiệm Cd trong quả = 0,062 mg/kg > 0,05 mg/kg GB 2762)",
+      "synthetic": true,
+      "gardenContext": {
+        "gardenId": "G-SIM-14",
+        "gardenName": "Vườn Châu Thành (mô phỏng)",
+        "region": "Hậu Giang / Cần Thơ",
+        "soilTexture": "silty_clay",
+        "soilTypeDeclared": "Đất phèn cũ",
+        "waterCondition": {
+          "waterSource": "Mương vườn",
+          "waterEcUsCm": 260,
+          "salinityApproxPpt": 0.17,
+          "salinityRiskSeason": false
+        },
+        "limingHistoryShared": {
+          "status": "applied",
+          "scope": "garden_shared",
+          "product": "CaCO3",
+          "ccePercent": 100,
+          "amountKg": 3.0,
+          "appliedOn": "2026-07-01",
+          "areaOrZone": "Toàn vườn"
+        },
+        "provenanceConfidence": {
+          "soilTextureSource": "Phiếu cơ giới",
+          "limingSource": "Nhật ký vườn",
+          "waterSourceReliability": "Đo trực tiếp"
+        }
+      },
+      "treeContext": {
+        "treeId": "T-SIM-14",
+        "treeName": "Cây F09 (Ri6 9 năm)",
+        "variety": "Ri6",
+        "growthStage": "truoc_thu_hoach",
+        "corner": 1,
+        "siteContext": "B_MID_BED",
+        "measurement": {
+          "measurementId": "M-SIM-14",
+          "measuredAt": "2026-11-10T08:00:00+07:00",
+          "method": "es_soil_7in1",
+          "depthCm": 15,
+          "ph": 5.9,
+          "ecDsM": 0.92,
+          "moisturePct": 55.0,
+          "tempC": 28.8,
+          "nRaw": 40,
+          "pRaw": 60,
+          "kRaw": 70,
+          "npkConfidence": "sensor_estimate_uncalibrated_do_not_dose",
+          "standingWater": false,
+          "weatherOrIrrigationNote": "14 ngày trước thu hoạch",
+          "qualityFlags": []
+        },
+        "modelPrediction": {
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "crsRaw": 19.81,
+          "crsDisplay": 19.81,
+          "band": "Chỉ số thấp",
+          "cdPredUgKg": 0.8234,
+          "cdUnit": "µg/kg",
+          "status": "research",
+          "calibrationDomainPh": [
+            4.445,
+            7.565
+          ],
+          "uncertaintyNote": "CRS/Cd dự đoán hiệu chỉnh trên 8 mẫu đất phèn sét pha thịt (AAS); chưa kiểm định độc lập đa vườn, không thay thế xét nghiệm."
+        },
+        "comparableHistory": {
+          "comparable": true,
+          "reasonIfNotComparable": null,
+          "previousMeasurementId": "M-SIM-14-PREV",
+          "previousMeasuredAt": "2026-06-25T08:00:00+07:00",
+          "previousPh": 4.9,
+          "previousCrs": 44.77,
+          "previousEcDsM": 0.95,
+          "previousMoisturePct": 58.0,
+          "deltaPh": 1.0,
+          "deltaCrs": -24.96
+        },
+        "recentActions": [
+          {
+            "actionType": "liming",
+            "description": "Đã bón CaCO3 3 kg/gốc tháng 7",
+            "performedOn": "2026-07-01",
+            "followUpOutcome": "pH tăng từ 4,9 lên 5,9"
+          }
+        ],
+        "leafObservation": null,
+        "labResults": {
+          "sampledAt": "2026-11-05",
+          "cdTotalMgKg": 1.85,
+          "cdTotalMethod": "ICP-MS (aqua regia)",
+          "cdExtractableUgKg": 18.2,
+          "cdExtractMethod": "CaCl2 0,01 M / ICP-MS",
+          "cdFruitMgKgFresh": 0.062,
+          "cdFruitMethod": "ICP-MS thịt quả tươi",
+          "belowLoq": false
+        }
+      },
+      "protocolPlan": {
+        "schemaVersion": "cdguard-protocol-v1",
+        "protocolId": "PROT-LAB-CD-01",
+        "version": "1.0.0",
+        "evidenceLevel": "C",
+        "sources": [
+          {
+            "sourceId": "SRC-20",
+            "claimScope": "GB 2762 áp dụng 0,05 mg/kg tươi cho xuất khẩu Trung Quốc; QCVN 8-2:2011/BYT 0,1 mg/kg"
+          },
+          {
+            "sourceId": "SRC-21",
+            "claimScope": "CRS thấp (19,81) không chứng minh quả an toàn khi đã có kết quả lab vượt ngưỡng"
+          },
+          {
+            "sourceId": "SRC-01",
+            "claimScope": "Rà soát lại nguồn Cd đầu vào (phân lân/nước) sau thu hoạch"
+          }
+        ],
+        "contextBinding": {
+          "gardenId": "G-SIM-14",
+          "treeId": "T-SIM-14",
+          "corner": 1,
+          "measurementId": "M-SIM-14",
+          "modelVersion": "cd-ph-power-v3-20261026",
+          "createdAt": "2026-11-13T17:15:00+07:00"
+        },
+        "applicableConditions": [
+          "pH đã cải thiện lên 5,9 (CRS 19,81 thấp), NHƯNG kết quả lab thịt quả = 0,062 mg/kg tươi (> 0,05 mg/kg GB 2762)"
+        ],
+        "contraindications": [
+          "TUYỆT ĐỐI KHÔNG dùng CRS 19,81 hay pH 5,9 để kết luận lô trái đạt chuẩn xuất khẩu Trung Quốc",
+          "KHÔNG bón thêm vôi hoặc phân gốc khi chỉ còn 14 ngày trước thu hoạch (hiệu quả không kịp thay đổi Cd đã tích lũy vào trái)"
+        ],
+        "requiredInputs": [
+          "labResults",
+          "growthStage",
+          "fertilizerJournal"
+        ],
+        "missingInputs": [],
+        "selectedActions": [
+          {
+            "actionId": "ACT-SEGREGATE-EXPORT-LOT",
+            "title": "Khoanh vùng Cây F09/lô mẫu, KHÔNG đưa vào lô xuất khẩu thị trường yêu cầu <= 0,05 mg/kg; đối chiếu tiêu chuẩn nội địa (0,1 mg/kg) và cơ quan kiểm dịch",
+            "priorityTier": "lab_confirm",
+            "location": "Cây F09 & hồ sơ mã vùng trồng",
+            "materials": [
+              "Phiếu kết quả ICP-MS ngày 05/11/2026"
+            ],
+            "dosePolicy": "Phiếu lab quyết định tuân thủ thương mại, CRS không ghi đè phiếu lab",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-20",
+              "SRC-21"
+            ]
+          },
+          {
+            "actionId": "ACT-POSTHARVEST-ROOT-CAUSE",
+            "title": "Sau thu hoạch: rà lại toàn bộ lịch sử phân lân nhiều năm, nước tưới và độ sâu tầng đất tích lũy Cd (Cd chiết CaCl2 đang 18,2 µg/kg dù pH 5,9)",
+            "priorityTier": "input_control",
+            "location": "Vườn Châu Thành",
+            "materials": [
+              "Sổ phân bón nhiều vụ"
+            ],
+            "dosePolicy": "Lập kế hoạch cải tạo dài hạn sau thu hoạch",
+            "recommendedReferenceRate": null,
+            "actualAppliedLog": null,
+            "sourceIds": [
+              "SRC-01",
+              "SRC-06",
+              "SRC-17"
+            ]
+          }
+        ],
+        "excludedActions": [
+          {
+            "actionId": "PROT-LIME-NEW-01",
+            "reason": "pH đang 5,9 và cận ngày thu hoạch 14 ngày"
+          }
+        ],
+        "steps": [
+          "Ưu tiên kết quả phòng thí nghiệm: 0,062 mg/kg tươi đã vượt trần 0,05 mg/kg của Trung Quốc (vẫn dưới 0,1 mg/kg QCVN 8-2:2011/BYT).",
+          "Tách riêng lô trái này khỏi lô xuất khẩu GB 2762; báo ngay cán bộ kỹ thuật/đơn vị thu mua.",
+          "Không bón vôi hay phân hóa học sát ngày thu hoạch (cận thu 14 ngày).",
+          "Sau thu hoạch, truy nguồn Cd từ lịch phân lân cũ, nước tưới và lập thí nghiệm đối chứng đa vụ (kết hợp hữu cơ sạch/vôi) có kiểm định lại bằng lab."
+        ],
+        "completionCriteria": [
+          "Đã khoanh vùng lô quả theo kết quả lab",
+          "Đã lập hồ sơ điều tra nguồn Cd sau thu hoạch"
+        ],
+        "followUp": {
+          "followUpType": "lab_cd_confirmation",
+          "triggerEvent": "Sau thu hoạch vụ hiện tại và trước vụ trái kế tiếp",
+          "earliestDays": null,
+          "latestDays": null,
+          "timingStatus": "awaiting_field_validation_user_or_officer_confirmed",
+          "requiredConditions": [
+            "Lấy mẫu đối chứng đất (CaCl2 0,01 M) và mẫu quả vụ kế tiếp ở đúng cây F09"
+          ],
+          "measurements": [
+            "Cd chiết CaCl2 0,01 M đất",
+            "Cd thịt quả tươi vụ sau",
+            "pH & EC các góc"
+          ],
+          "delayConditions": [],
+          "decisionRules": {
+            "continueWhen": "Chỉ xuất khẩu lại khi mẫu quả vụ sau < 0,05 mg/kg",
+            "adjustWhen": "Cd chiết vẫn cao dù pH 5,9–6,2 -> đánh giá thêm nguồn nước, Cl⁻, hữu cơ sạch hoặc thay đổi quản lý phân lân",
+            "escalateToLabWhen": "Bắt buộc kiểm tra phòng lab trước thu hoạch vụ tới"
+          },
+          "sourceIds": [
+            "SRC-20",
+            "SRC-21"
+          ]
+        }
+      }
+    }
+  ]
+}

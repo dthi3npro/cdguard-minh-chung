@@ -1,0 +1,11 @@
+12:04 8/12/26 (giờ Việt Nam)
+fix lỗi 502 với mấy câu trả lời lạc ý đi bro, cho AI bám đúng cây và checklist, không suy CRS ra lượng Cd cây hấp thu. Xong test lại đủ 100 câu trên localhost coi có ổn để giám khảo hỏi tự do chưa, chưa úp site nha
+
+20:33 8/12/26 (giờ Việt Nam)
+úp bản sửa lên site CDGuard chính luôn đi bro, giữ nguyên link rồi kiểm tra lại coi ESP32 gửi mẫu mới thì trên web với APK có hiện Xem & lưu đúng số và giờ đo chưa nha
+
+12:21 9/12/26 (giờ Việt Nam)
+làm cái html gì đó mô phỏng cơ chế hoạt động của thuật toán AI của app mình dễ hiểu trực quan ( nhiều thuật toán cũng được ) kiểu có 1 cái tổng hợp có 1 cái lẻ kiểu vậy bạn thấy s
+
+12:44 9/12/26 (giờ Việt Nam)
+làm lại full các thuật toán trong app luôn

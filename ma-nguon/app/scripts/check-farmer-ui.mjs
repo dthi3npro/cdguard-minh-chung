@@ -1,0 +1,61 @@
+import fs from 'node:fs';
+const tabs = await (await fetch('http://127.0.0.1:9334/json/list')).json();
+const socket = new WebSocket(tabs.find(tab => tab.type === 'page').webSocketDebuggerUrl);
+await new Promise(resolve => socket.addEventListener('open', resolve, {once:true}));
+let n=0; const pending = new Map(); const errors=[];
+socket.addEventListener('message', event => { const value=JSON.parse(event.data); if(value.id){const h=pending.get(value.id); pending.delete(value.id); value.error?h.reject(new Error(JSON.stringify(value.error))):h.resolve(value.result);} else if(value.method==='Runtime.exceptionThrown') errors.push(value.params.exceptionDetails.text+': '+value.params.exceptionDetails.exception?.description); });
+const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++n;pending.set(id,{resolve,reject}); socket.send(JSON.stringify({id,method,params}));});
+process.on('uncaughtException', error => { console.error('Runtime errors:', errors); console.error(error); process.exit(1); });
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw new Error(r.exceptionDetails.exception?.description);return r.result.value;};
+const click=async text=>evaluate(`(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===${JSON.stringify(text)}); if(!b)throw new Error('Button missing '+${JSON.stringify(text)}); b.click(); return true;})()`);
+const shot=async name=>{const {data}=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync('C:/Users/duyth/.codex/visualizations/2026/10/03/01a1027d-249d-7fa1-b734-0e52230a1fe9/'+name+'.png',Buffer.from(data,'base64'));};
+await send('Page.enable'); await send('Runtime.enable');
+await send('Emulation.setDeviceMetricsOverride',{width:360,height:780,deviceScaleFactor:1,mobile:true});
+await send('Page.addScriptToEvaluateOnNewDocument',{source:`
+localStorage.setItem('cdguard_user_profile',JSON.stringify({id:'verification',displayName:'Demo',isDemo:true}));
+localStorage.setItem('cdguard_settings',JSON.stringify({authMode:'demo',onboardingCompleted:true,currentGardenId:'phi-yen-2026-09-05'}));
+localStorage.setItem('cdguard-usage-tour-v3','done');
+window.appTools=new Map(); document.modelContext={registerTool:(tool,{signal})=>{window.appTools.set(tool.name,tool);signal.addEventListener('abort',()=>window.appTools.delete(tool.name));}};
+`});
+await send('Page.navigate',{url:'http://127.0.0.1:4173/'}); await pause(3000);
+console.log('Navigation:',await evaluate(`[...document.querySelectorAll('nav[aria-label="Điều hướng chính"] button')].map(b=>b.textContent.trim())`));
+console.log('Overflow:',await evaluate(`({viewport:innerWidth,width:document.documentElement.scrollWidth})`));
+await shot('cdguard-today');
+const context=await evaluate(`appTools.get('read_current_garden').execute({})`); console.log('WebMCP trees:',context.trees.length);
+await evaluate(`appTools.get('open_tree_profile').execute({treeId:${JSON.stringify(context.trees[0].id)}})`);await pause(500);
+await shot('cdguard-tree');
+await click('Ghi chú'); await pause(100);
+await evaluate(`(()=>{const area=document.querySelector('textarea[name="text"]');const setter=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set;setter.call(area,'Ghi chú kiểm tra giao diện');area.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+await click('Lưu ghi chú'); await pause(250);
+console.log('Journal saved:',await evaluate(`JSON.parse(localStorage.getItem('cdguard-field-journal-v1')).notes.some(n=>n.text==='Ghi chú kiểm tra giao diện')`));
+await evaluate(`document.querySelector('button[aria-label="Đóng"]').click()`);await pause(100);
+await click('Tiện ích'); await pause(250);await click('Cài đặt');await pause(100);await shot('cdguard-settings');
+await evaluate(`document.querySelector('button[aria-label="Bật cỡ chữ lớn"]').click()`); console.log('Large text:',await evaluate(`document.documentElement.dataset.textSize`));
+await evaluate(`document.querySelector('button[aria-label="Tắt nút trợ lý nổi"]').click()`);await pause(100);console.log('Helper hidden:',await evaluate(`!document.querySelector('button[aria-label="Chạy tutorial CDGuard"]')`));
+await evaluate(`document.querySelector('button[aria-label="Bật hoặc tắt nút trợ lý nổi"]').click()`);await pause(100);
+await evaluate(`document.querySelector('button[aria-label="Chạy tutorial CDGuard"]').click()`);await pause(100);await click('Xem hướng dẫn');await pause(300);await shot('cdguard-tutorial');
+console.log('Spotlight:',await evaluate(`!!document.querySelector('svg mask rect[fill="black"]')`));
+await click('Tiếp'); await pause(300);console.log('Tutorial:',await evaluate(`document.querySelector('#tour-step-title').textContent`));
+await evaluate(`document.querySelector('button[aria-label="Đóng tutorial"]').click()`);
+await click('Trợ lý');await pause(300); await shot('cdguard-assistant');
+await click('Vườn đang thế nào?'); await pause(4000);
+console.log('Assistant local answer:',await evaluate(`document.body.innerText.includes('Tình trạng hiện tại')`));
+console.log('WebMCP rejects wrong tree:',await evaluate(`appTools.get('open_tree_profile').execute({treeId:'not-a-tree'}).then(()=>false,()=>true)`));
+await click('Hôm nay');await pause(100);await click('Chụp lá');await pause(100);
+await evaluate(`(async()=>{const b=await(await fetch('/leaf-reference/Leaf_Healthy.jpg')).blob();const transfer=new DataTransfer();transfer.items.add(new File([b],'sample-leaf.jpg',{type:'image/jpeg'}));const input=document.querySelector('input[aria-label="Chọn ảnh lá từ thư viện"]');input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+await click('Nhận dạng và xem hướng xử lý');await pause(14000);
+console.log('Leaf result:',await evaluate(`({result:document.body.innerText.includes('Điểm nhóm đứng đầu'),error:[...document.querySelectorAll('[role="alert"]')].map(x=>x.textContent)})`));
+await shot('cdguard-leaf');
+await click('Hôm nay');await pause(300);
+await evaluate(`navigator.serviceWorker.ready.then(()=>true)`);await pause(400);
+await send('Network.enable'); await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+await send('Page.reload');await pause(2000);
+console.log('Offline page:',await evaluate(`document.body.innerText.includes('Một ngày tốt')`));
+console.log('Runtime errors:',JSON.stringify(errors));
+await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+await send('Browser.close');
+
+
+
+

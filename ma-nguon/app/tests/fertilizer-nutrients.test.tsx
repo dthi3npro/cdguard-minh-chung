@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict';
+import { beforeEach, test } from 'node:test';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { fertilizerJournal, validJournalDate } from '../src/services/fertilizerJournal';
+import { FERTILIZER_REMINDERS, FERTILIZER_TYPES } from '../src/config/fertilizerParams';
+import { readNutrientEstimates } from '../src/services/nutrientEstimates';
+import { NutrientEstimatesPanel } from '../src/components/NutrientEstimatesPanel';
+import { roomStorageService } from '../src/services/roomStorageService';
+import { parseRealtimeReading } from '../src/services/realtimeReading';
+import { applyRealtimeToTree } from '../src/services/saveRealtimeTree';
+import { DEFAULT_GARDEN } from '../src/services/demoDataService';
+import { PH_INDEX_VERSION } from '../src/services/phIndex';
+import { createGardenBackup, parseGardenBackup, importGardenBackup } from '../src/services/gardenBackup';
+import { readGardenSnapshot } from '../src/components/GuestCloudStatus';
+import { parseRecordToReading } from '../src/services/firebaseService';
+const storage = new Map<string, string>();
+beforeEach(() => { storage.clear(); Object.assign(globalThis, { localStorage: { getItem: (key: string) => storage.get(key) ?? null, setItem: (key: string, value: string) => storage.set(key, value), removeItem: (key: string) => storage.delete(key) }, window: new EventTarget() }); });
+const input = { gardenId: 'g1', dateStr: '2026-10-19', fertilizerType: 'kcl' as const, amount: 2, unit: 'kg' as const, notes: 'Vùng quanh tán' };
+test('fertilizer diary CRUD is durable, garden-scoped, and never reseeds deleted entries', () => {
+  assert.deepEqual(fertilizerJournal.list('g1'), []); assert.deepEqual(roomStorageService.getFertilizerLogs(), []);
+  const row = fertilizerJournal.save(input); fertilizerJournal.save({ ...input, gardenId: 'g2', amount: 5 });
+  assert.equal(fertilizerJournal.list('g1').length, 1);
+  const updated = fertilizerJournal.save({ ...input, amount: 3 }, row.id);
+  assert.equal(updated.createdAt, row.createdAt); assert.equal(updated.dosage, '3 kg');
+  assert.throws(() => fertilizerJournal.save({ ...input, gardenId: 'g2' }, row.id));
+  fertilizerJournal.remove('g2', row.id); assert.equal(fertilizerJournal.list('g1').length, 1);
+  fertilizerJournal.remove('g1', row.id); assert.deepEqual(fertilizerJournal.list('g1'), []);
+  assert.equal(fertilizerJournal.list('g2').length, 1);
+});
+test('invalid dates, amounts, units and broken storage cannot create successful diary writes', () => {
+  assert.equal(validJournalDate('2026-02-30'), false);
+  for (const value of [0, -1, NaN, Infinity]) assert.throws(() => fertilizerJournal.save({ ...input, amount: value }));
+  assert.throws(() => fertilizerJournal.save({ ...input, dateStr: '2026-02-30' }));
+  assert.throws(() => fertilizerJournal.save({ ...input, unit: 'bag' as never }));
+  storage.set('room_fertilizer_logs', '{broken'); assert.throws(() => fertilizerJournal.save(input));
+  assert.equal(storage.get('room_fertilizer_logs'), '{broken');
+  assert.equal(FERTILIZER_TYPES.length, 9); assert.equal(FERTILIZER_REMINDERS[0].enabled, false);
+  assert.equal(FERTILIZER_REMINDERS[0].text, '');
+});
+test('optional nutrients preserve null and zero, reject invalid numbers, and show clear provenance', () => {
+  assert.deepEqual(readNutrientEstimates({ n: null, p: 0, k: 10 }), { n: null, p: 0, k: 10 });
+  assert.deepEqual(readNutrientEstimates({}), {});
+  for (const value of [-1, NaN, Infinity, '12']) assert.throws(() => readNutrientEstimates({ n: value }));
+  const html = renderToStaticMarkup(<NutrientEstimatesPanel reading={{ n: null, p: 0 }} />);
+  assert.match(html, /chưa ghi nguồn/); assert.doesNotMatch(html, /ước lượng từ cảm biến/); assert.match(html, /N<\/b><strong[^>]*>—<\/strong><small[^>]*>Chưa có số liệu/); assert.match(html, /P<\/b><strong[^>]*>0<\/strong>/);
+});
+test('nutrients survive Firebase parsing and storage without creating a pending pH score', () => {
+  const now = Date.now(); const garden = { ...DEFAULT_GARDEN, id: 'g1' };
+  const tree = { id: 't1', gardenId: garden.id, spotNumber: 1, name: 'Cây 1', variety: '', treeAge: 1, height: 1, canopyWidth: 1 };
+  roomStorageService.saveTreeLocations([tree]);
+  const reading = parseRealtimeReading({ key: { device_id: 'esp32-01', ts: now, values: { ph: 5.1, ec: 200, moisture: 60, temp: 28, n: null, p: 0, k: 12 } } });
+  const legacy = parseRecordToReading({ device_id: 'esp32-01', ts: now, values: { ph: 5.1, ec: 200, moisture: 60, temp: 28, n: null, p: 0, k: 12 } });
+  assert.equal(legacy.success, true); assert.deepEqual(readNutrientEstimates(legacy.data), { n: null, p: 0, k: 12, nutrientSources: { p: 'sensor', k: 'sensor' } });
+  const record = applyRealtimeToTree(garden, tree, reading, now);
+  assert.deepEqual(readNutrientEstimates(record), { n: null, p: 0, k: 12, nutrientSources: { p: 'sensor', k: 'sensor' } });
+  assert.equal(record.crs, null); assert.equal(record.indexVersion, PH_INDEX_VERSION);
+  assert.deepEqual(readNutrientEstimates(roomStorageService.getMeasurements('g1')[0]), { n: null, p: 0, k: 12, nutrientSources: { p: 'sensor', k: 'sensor' } });
+});
+
+test('texture, journal and nullable nutrients survive backup/import and private cloud snapshot', () => {
+  const garden = { ...DEFAULT_GARDEN, id: 'g1', soilTexture: 'heavy_loam' as const };
+  const now = Date.now(); const tree = { id: 't1', gardenId: garden.id, spotNumber: 1, name: 'Cây 1', variety: '', treeAge: 1, height: 1, canopyWidth: 1 };
+  roomStorageService.saveTreeLocations([tree]);
+  const reading = parseRealtimeReading({ key: { device_id: 'esp32-01', ts: now, values: { ph: 5.1, ec: 200, moisture: 60, temp: 28, n: null, p: 0, k: 12 } } });
+  applyRealtimeToTree(garden, tree, reading, now); fertilizerJournal.save(input);
+  const backup = createGardenBackup(garden);
+  assert.equal(backup.garden.soilTexture, 'heavy_loam'); assert.equal(backup.fertilizerLogs.length, 1);
+  assert.deepEqual(readNutrientEstimates(backup.measurements[0]), { n: null, p: 0, k: 12, nutrientSources: { p: 'sensor', k: 'sensor' } });
+  assert.equal(readGardenSnapshot().fertilizerLogs.length, 1);
+  storage.clear(); importGardenBackup(backup);
+  assert.equal(fertilizerJournal.list('g1').length, 1);
+  const invalid = structuredClone(backup); invalid.fertilizerLogs[0].amount = -1;
+  assert.throws(() => parseGardenBackup(JSON.stringify(invalid)));
+});

@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {classifyGuideIntent,chatGuideTopic} from '../src/tutorial/chatGuide';
+test('trained model recognizes examples while domain guards keep unrelated questions outside tutorial',()=>{assert.equal(classifyGuideIntent('hello broo làm sao đo vậy'),'measure');assert.equal(classifyGuideIntent('cách xem dữ liệu'),'history');assert.equal(classifyGuideIntent('cách sử dụng sản phẩm'),'usage');assert.equal(chatGuideTopic('đất của tôi thế nào'),null);assert.equal(chatGuideTopic('tại sao ph thấp'),null);assert.equal(chatGuideTopic('bón bao nhiêu kg vôi'),null);});

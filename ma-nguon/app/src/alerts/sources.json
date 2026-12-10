@@ -1,0 +1,128 @@
+[
+  {
+    "id": "app_policy",
+    "name": "CDGuard F2 — chính sách nội bộ đã được chủ dự án duyệt",
+    "year": 2026,
+    "url": null,
+    "type": "quy_tac_app",
+    "reviewed": true,
+    "note": "Lọc số đo, cửa sổ nền, chống trùng và quy tắc thao tác; không phải ngưỡng sinh học đã kiểm định."
+  },
+  {
+    "id": "garden_baseline",
+    "name": "Nền đo riêng của vườn: trung vị và MAD",
+    "year": null,
+    "url": null,
+    "type": "nen_vuon",
+    "reviewed": true,
+    "note": "So sánh tương đối, chưa xác nhận mặn/úng hoặc bệnh."
+  },
+  {
+    "id": "ttbvtv_ph",
+    "name": "Cục TT&BVTV — dự thảo quy trình, được Báo NN&MT dẫn ngày 11/08/2025",
+    "year": 2025,
+    "url": "https://nongnghiepmoitruong.vn/lap-ban-do-canh-bao-cadimi-cho-vung-sau-rieng-trong-diem-d767191.html",
+    "type": "co_quan",
+    "reviewed": true,
+    "note": "Đã đối chiếu 20/10/2026: pH đất 5,5–6,5. Đây là tin dẫn dự thảo, không phải quy chuẩn bắt buộc hoặc ngưỡng Cd."
+  },
+  {
+    "id": "sofri_salt",
+    "name": "Võ Hữu Thoại/SOFRI — biện pháp canh tác trong hạn mặn",
+    "year": null,
+    "url": "https://nongnghiepmoitruong.vn/bien-phap-ky-thuat-canh-tac-cay-an-qua-trong-dieu-kien-han-man-d270864.html",
+    "type": "co_quan",
+    "reviewed": true,
+    "note": "Đã đối chiếu: không tưới nhóm nhạy mặn khi nước >0,5‰. Không phải ngưỡng EC khối đất."
+  },
+  {
+    "id": "sofri_one",
+    "name": "Viện Cây ăn quả miền Nam — nhóm cây nhạy mặn, Báo NN&MT 10/01/2020",
+    "year": 2020,
+    "url": "https://nongnghiepmoitruong.vn/cham-soc-vuon-cay-an-trai-ung-pho-han-man-d255480.html",
+    "type": "co_quan",
+    "reviewed": true,
+    "note": "Dẫn ngưỡng chịu mặn dưới 1‰; không thay mốc tưới thận trọng 0,5‰."
+  },
+  {
+    "id": "fao_ec",
+    "name": "FAO — Saline soils and their management, quy đổi EC/TDS",
+    "year": null,
+    "url": "https://www.fao.org/4/x5871e/x5871e04.htm",
+    "type": "co_quan",
+    "reviewed": true,
+    "note": "EC dS/m ×640 ≈ mg/L, nước/chiết đất EC tới5 dS/m. Quy đổi gần đúng, không tương đương đo riêng NaCl."
+  },
+  {
+    "id": "kn_drain",
+    "name": "Khuyến nông Lâm Đồng — khắc phục mưa lũ 26/11/2025",
+    "year": 2025,
+    "url": "https://khuyennong.lamdong.gov.vn/News/thong-tin-nong-nghiep/2025/11/1929.aspx",
+    "type": "co_quan",
+    "reviewed": true,
+    "note": "Chỉ dùng khuyến cáo kiểm tra/khơi thông thoát nước, không suy ra lịch bón dolomite/thuốc."
+  },
+  {
+    "id": "baldi_npk",
+    "name": "Baldi và cộng sự — Horticulturae 12(7):898",
+    "year": 2026,
+    "url": "https://www.mdpi.com/2311-7524/12/7/898",
+    "type": "binh_duyet",
+    "reviewed": true,
+    "note": "Đã tìm đúng bài 20/10/2026: giới hạn các đầu dò thử nghiệm; không suy rằng mọi máy đo NPK đều giống nhau."
+  },
+  {
+    "id": "dris",
+    "name": "DRIS cho sầu riêng ĐBSCL, Horticulturae 10(6):561",
+    "year": 2024,
+    "url": "https://doi.org/10.3390/horticulturae10060561",
+    "type": "binh_duyet",
+    "reviewed": false,
+    "note": "Chờ đọc toàn văn; không gán thiếu dinh dưỡng cho từng vườn."
+  },
+  {
+    "id": "vo2024",
+    "name": "Vo Quang Minh và cộng sự, IJAR58(3):369–379",
+    "year": 2024,
+    "url": null,
+    "type": "binh_duyet",
+    "reviewed": false,
+    "note": "Chờ đúng toàn văn và đối chiếu ngưỡng."
+  },
+  {
+    "id": "dona",
+    "name": "DONA-TECHNO — quy trình canh tác giai đoạn kinh doanh",
+    "year": 2025,
+    "url": null,
+    "type": "doanh_nghiep",
+    "reviewed": false,
+    "note": "Chờ tài liệu gốc; chưa bật tăng nước5–10% hoặc ngừng tưới15ngày."
+  },
+  {
+    "id": "fischer",
+    "name": "Fischer và cộng sự — nhiệt độ đất/cây ăn quả",
+    "year": 2021,
+    "url": null,
+    "type": "binh_duyet",
+    "reviewed": false,
+    "note": "Chờ đối chiếu toàn văn/phạm vi."
+  },
+  {
+    "id": "hussain",
+    "name": "Hussain và cộng sự — chloride từ phân bón và Cd ở lúa",
+    "year": 2022,
+    "url": null,
+    "type": "binh_duyet",
+    "reviewed": false,
+    "note": "Chờ đối chiếu; không mặc định hiệu ứng trên lúa đúng định lượng cho sầu riêng."
+  },
+  {
+    "id": "li2015",
+    "name": "Li và cộng sự — chu kỳ khô ướt/kim loại nặng",
+    "year": 2015,
+    "url": null,
+    "type": "binh_duyet",
+    "reviewed": false,
+    "note": "Chờ toàn văn và ngưỡng."
+  }
+]

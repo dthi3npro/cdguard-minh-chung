@@ -1,0 +1,551 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdguard.local/schemas/chatbot-context-v2.json",
+  "title": "CDGuard Chatbot Grounded Input Context Schema",
+  "type": "object",
+  "required": [
+    "contextVersion",
+    "capturedAt",
+    "gardenContext",
+    "treeContext",
+    "appContext"
+  ],
+  "properties": {
+    "contextVersion": {
+      "type": "string",
+      "const": "cdguard-chat-ctx-v2-20261113"
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "gardenContext": {
+      "type": "object",
+      "required": [
+        "gardenId",
+        "gardenName",
+        "soilTexture",
+        "soilTypeDeclared",
+        "waterCondition",
+        "limingHistoryShared",
+        "provenanceConfidence"
+      ],
+      "properties": {
+        "gardenId": {
+          "type": "string"
+        },
+        "gardenName": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "soilTexture": {
+          "type": "string"
+        },
+        "soilTypeDeclared": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "waterCondition": {
+          "type": "object",
+          "properties": {
+            "waterSource": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "waterEcUsCm": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "salinityApproxPpt": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "salinityRiskSeason": {
+              "type": "boolean"
+            }
+          }
+        },
+        "limingHistoryShared": {
+          "type": "object",
+          "required": [
+            "status",
+            "scope"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "never",
+                "applied",
+                "unknown"
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "const": "garden_shared"
+            },
+            "product": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "ccePercent": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "amountKg": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "appliedOn": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "areaOrZone": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "provenanceConfidence": {
+          "type": "object",
+          "properties": {
+            "soilTextureSource": {
+              "type": "string"
+            },
+            "limingSource": {
+              "type": "string"
+            },
+            "waterSourceReliability": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "treeContext": {
+      "type": "object",
+      "required": [
+        "treeId",
+        "treeName",
+        "growthStage",
+        "corner",
+        "measurement",
+        "modelPrediction",
+        "comparableHistory",
+        "recentActions",
+        "leafObservation",
+        "labResults"
+      ],
+      "properties": {
+        "treeId": {
+          "type": "string"
+        },
+        "treeName": {
+          "type": "string"
+        },
+        "variety": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "growthStage": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "sau_thu_hoach",
+            "ra_dot",
+            "xiet_nuoc",
+            "ra_hoa",
+            "nuoi_trai",
+            "truoc_thu_hoach"
+          ]
+        },
+        "corner": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 4
+        },
+        "siteContext": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "measurement": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "measurementId": {
+              "type": "string"
+            },
+            "measuredAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "method": {
+              "type": "string",
+              "enum": [
+                "es_soil_7in1",
+                "manual_ph_meter",
+                "litmus_paper",
+                "lab_ph_h2o",
+                "lab_ph_cacl2"
+              ]
+            },
+            "depthCm": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "ph": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "ecDsM": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "moisturePct": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "tempC": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "nRaw": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "pRaw": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "kRaw": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "npkConfidence": {
+              "type": "string",
+              "const": "sensor_estimate_uncalibrated_do_not_dose"
+            },
+            "standingWater": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "weatherOrIrrigationNote": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "qualityFlags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "modelPrediction": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "modelVersion": {
+              "type": "string"
+            },
+            "crsRaw": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "crsDisplay": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "band": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cdPredUgKg": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "cdUnit": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "research",
+                "outside",
+                "missing"
+              ]
+            },
+            "calibrationDomainPh": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "uncertaintyNote": {
+              "type": "string"
+            }
+          }
+        },
+        "comparableHistory": {
+          "type": "object",
+          "properties": {
+            "comparable": {
+              "type": "boolean"
+            },
+            "reasonIfNotComparable": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "previousMeasurementId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "previousMeasuredAt": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "previousPh": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "previousCrs": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "previousEcDsM": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "previousMoisturePct": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "deltaPh": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "deltaCrs": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "recentActions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "actionType": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "performedOn": {
+                "type": "string"
+              },
+              "followUpOutcome": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "leafObservation": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "camAiLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "confidencePct": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "uncertaintyNote": {
+              "type": "string"
+            }
+          }
+        },
+        "labResults": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "sampledAt": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cdTotalMgKg": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "cdTotalMethod": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cdExtractableUgKg": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "cdExtractMethod": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cdFruitMgKgFresh": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "cdFruitMethod": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "belowLoq": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "appContext": {
+      "type": "object",
+      "required": [
+        "currentScreen",
+        "selectedProtocols",
+        "activeChecklist",
+        "scheduledTasks",
+        "missingCriticalInputs"
+      ],
+      "properties": {
+        "currentScreen": {
+          "type": "string"
+        },
+        "selectedProtocols": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "activeChecklist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scheduledTasks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missingCriticalInputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

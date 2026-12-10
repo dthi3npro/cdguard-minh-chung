@@ -1,0 +1,1199 @@
+{
+  "datasetId": "fpt-cd-experiment-v1",
+  "sourceFile": "Số liệu Cd FPT.xlsx",
+  "sha256": "dcce2933b8a02c095886d80bc6c713d98ffaa8cc2150540e0a0d78ef3d2e55c2",
+  "sheet": "Sheet1",
+  "label": "16 cây đại diện từ dữ liệu thí nghiệm",
+  "unitNote": "Giữ nhãn và giá trị từng cột Excel; không tự gán đơn vị cho C_ref hoặc mức vôi.",
+  "experimentalGroups": 8,
+  "representativeTrees": 16,
+  "independentReplicatesConfirmed": false,
+  "groups": [
+    {
+      "groupId": "Không vôi",
+      "label": "Không vôi",
+      "phMean": 4.445,
+      "phCells": {
+        "A": {
+          "value": "Không vôi",
+          "raw": "1",
+          "formula": null
+        },
+        "B": {
+          "value": 4.44,
+          "raw": "4.4400000000000004",
+          "formula": null
+        },
+        "C": {
+          "value": 4.45,
+          "raw": "4.45",
+          "formula": null
+        },
+        "D": {
+          "value": 4.445,
+          "raw": "4.4450000000000003",
+          "formula": "AVERAGE(B4:C4)"
+        }
+      },
+      "labCells": {
+        "A26": {
+          "heading": null,
+          "cell": {
+            "value": "Không vôi",
+            "raw": "1",
+            "formula": null
+          }
+        },
+        "B26": {
+          "heading": "abs",
+          "cell": {
+            "value": 0.3351,
+            "raw": "0.33510000000000001",
+            "formula": null
+          }
+        },
+        "C26": {
+          "heading": "abs'",
+          "cell": {
+            "value": 0.3285,
+            "raw": "0.32850000000000001",
+            "formula": null
+          }
+        },
+        "D26": {
+          "heading": "V hút",
+          "cell": {
+            "value": 0.8,
+            "raw": "0.8",
+            "formula": null
+          }
+        },
+        "E26": {
+          "heading": "conc",
+          "cell": {
+            "value": 3.3625000000000003,
+            "raw": "3.3625000000000003",
+            "formula": "(B26-0.0392)/0.088"
+          }
+        },
+        "F26": {
+          "heading": "conc'",
+          "cell": {
+            "value": 3.2875,
+            "raw": "3.2875000000000001",
+            "formula": "(C26-0.0392)/0.088"
+          }
+        },
+        "G26": {
+          "heading": "TB",
+          "cell": {
+            "value": 3.325,
+            "raw": "3.3250000000000002",
+            "formula": "AVERAGE(E26:F26)"
+          }
+        },
+        "H26": {
+          "heading": "HSHL",
+          "cell": {
+            "value": 1.25,
+            "raw": "1.25",
+            "formula": "1/D26"
+          }
+        },
+        "I26": {
+          "heading": "ppb",
+          "cell": {
+            "value": 4.15625,
+            "raw": "4.15625",
+            "formula": "G26*H26"
+          }
+        },
+        "J26": {
+          "heading": "w (g)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "K26": {
+          "heading": "V trích (ml)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "L26": {
+          "heading": "Cd, ug/kg",
+          "cell": {
+            "value": 4.15625,
+            "raw": "4.15625",
+            "formula": "I26*K26/J26"
+          }
+        },
+        "M26": {
+          "heading": "Cd, mg/kg",
+          "cell": {
+            "value": null,
+            "raw": null,
+            "formula": null
+          }
+        }
+      },
+      "cMeasuredReportScale": 4.15625
+    },
+    {
+      "groupId": "0.015",
+      "label": 0.015,
+      "phMean": 4.865,
+      "phCells": {
+        "A": {
+          "value": 0.015,
+          "raw": "1.4999999999999999E-2",
+          "formula": null
+        },
+        "B": {
+          "value": 4.9,
+          "raw": "4.9000000000000004",
+          "formula": null
+        },
+        "C": {
+          "value": 4.83,
+          "raw": "4.83",
+          "formula": null
+        },
+        "D": {
+          "value": 4.865,
+          "raw": "4.8650000000000002",
+          "formula": "AVERAGE(B5:C5)"
+        }
+      },
+      "labCells": {
+        "A27": {
+          "heading": null,
+          "cell": {
+            "value": 0.015,
+            "raw": "1.4999999999999999E-2",
+            "formula": null
+          }
+        },
+        "B27": {
+          "heading": "abs",
+          "cell": {
+            "value": 0.1825,
+            "raw": "0.1825",
+            "formula": null
+          }
+        },
+        "C27": {
+          "heading": "abs'",
+          "cell": {
+            "value": 0.1517,
+            "raw": "0.1517",
+            "formula": null
+          }
+        },
+        "D27": {
+          "heading": "V hút",
+          "cell": {
+            "value": 0.8,
+            "raw": "0.8",
+            "formula": null
+          }
+        },
+        "E27": {
+          "heading": "conc",
+          "cell": {
+            "value": 1.628409090909091,
+            "raw": "1.6284090909090909",
+            "formula": "(B27-0.0392)/0.088"
+          }
+        },
+        "F27": {
+          "heading": "conc'",
+          "cell": {
+            "value": 1.278409090909091,
+            "raw": "1.2784090909090911",
+            "formula": "(C27-0.0392)/0.088"
+          }
+        },
+        "G27": {
+          "heading": "TB",
+          "cell": {
+            "value": 1.453409090909091,
+            "raw": "1.4534090909090911",
+            "formula": "AVERAGE(E27:F27)"
+          }
+        },
+        "H27": {
+          "heading": "HSHL",
+          "cell": {
+            "value": 1.25,
+            "raw": "1.25",
+            "formula": "1/D27"
+          }
+        },
+        "I27": {
+          "heading": "ppb",
+          "cell": {
+            "value": 1.8167613636363638,
+            "raw": "1.8167613636363638",
+            "formula": "G27*H27"
+          }
+        },
+        "J27": {
+          "heading": "w (g)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "K27": {
+          "heading": "V trích (ml)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "L27": {
+          "heading": "Cd, ug/kg",
+          "cell": {
+            "value": 1.8167613636363638,
+            "raw": "1.8167613636363638",
+            "formula": "I27*K27/J27"
+          }
+        },
+        "M27": {
+          "heading": "Cd, mg/kg",
+          "cell": {
+            "value": 0.0018167613636363637,
+            "raw": "1.8167613636363637E-3",
+            "formula": "L27/1000"
+          }
+        }
+      },
+      "cMeasuredReportScale": 1.8167613636363638
+    },
+    {
+      "groupId": "0.03",
+      "label": 0.03,
+      "phMean": 5.1899999999999995,
+      "phCells": {
+        "A": {
+          "value": 0.03,
+          "raw": "0.03",
+          "formula": null
+        },
+        "B": {
+          "value": 5.2,
+          "raw": "5.2",
+          "formula": null
+        },
+        "C": {
+          "value": 5.18,
+          "raw": "5.18",
+          "formula": null
+        },
+        "D": {
+          "value": 5.1899999999999995,
+          "raw": "5.1899999999999995",
+          "formula": null
+        }
+      },
+      "labCells": {
+        "A28": {
+          "heading": null,
+          "cell": {
+            "value": 0.03,
+            "raw": "0.03",
+            "formula": null
+          }
+        },
+        "B28": {
+          "heading": "abs",
+          "cell": {
+            "value": 0.1497,
+            "raw": "0.1497",
+            "formula": null
+          }
+        },
+        "C28": {
+          "heading": "abs'",
+          "cell": {
+            "value": 0.1355,
+            "raw": "0.13550000000000001",
+            "formula": null
+          }
+        },
+        "D28": {
+          "heading": "V hút",
+          "cell": {
+            "value": 0.8,
+            "raw": "0.8",
+            "formula": null
+          }
+        },
+        "E28": {
+          "heading": "conc",
+          "cell": {
+            "value": 1.2556818181818183,
+            "raw": "1.2556818181818183",
+            "formula": null
+          }
+        },
+        "F28": {
+          "heading": "conc'",
+          "cell": {
+            "value": 1.094318181818182,
+            "raw": "1.094318181818182",
+            "formula": null
+          }
+        },
+        "G28": {
+          "heading": "TB",
+          "cell": {
+            "value": 1.1750000000000003,
+            "raw": "1.1750000000000003",
+            "formula": null
+          }
+        },
+        "H28": {
+          "heading": "HSHL",
+          "cell": {
+            "value": 1.25,
+            "raw": "1.25",
+            "formula": null
+          }
+        },
+        "I28": {
+          "heading": "ppb",
+          "cell": {
+            "value": 1.4687500000000004,
+            "raw": "1.4687500000000004",
+            "formula": "G28*H28"
+          }
+        },
+        "J28": {
+          "heading": "w (g)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "K28": {
+          "heading": "V trích (ml)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "L28": {
+          "heading": "Cd, ug/kg",
+          "cell": {
+            "value": 1.4687500000000004,
+            "raw": "1.4687500000000004",
+            "formula": "I28*K28/J28"
+          }
+        },
+        "M28": {
+          "heading": "Cd, mg/kg",
+          "cell": {
+            "value": 0.0014687500000000004,
+            "raw": "1.4687500000000004E-3",
+            "formula": "L28/1000"
+          }
+        }
+      },
+      "cMeasuredReportScale": 1.4687500000000004
+    },
+    {
+      "groupId": "0.06",
+      "label": 0.06,
+      "phMean": 5.91,
+      "phCells": {
+        "A": {
+          "value": 0.06,
+          "raw": "0.06",
+          "formula": null
+        },
+        "B": {
+          "value": 5.86,
+          "raw": "5.86",
+          "formula": null
+        },
+        "C": {
+          "value": 5.96,
+          "raw": "5.96",
+          "formula": null
+        },
+        "D": {
+          "value": 5.91,
+          "raw": "5.91",
+          "formula": null
+        }
+      },
+      "labCells": {
+        "A29": {
+          "heading": null,
+          "cell": {
+            "value": 0.06,
+            "raw": "0.06",
+            "formula": null
+          }
+        },
+        "B29": {
+          "heading": "abs",
+          "cell": {
+            "value": 0.1065,
+            "raw": "0.1065",
+            "formula": null
+          }
+        },
+        "C29": {
+          "heading": "abs'",
+          "cell": {
+            "value": 0.0961,
+            "raw": "9.6100000000000005E-2",
+            "formula": null
+          }
+        },
+        "D29": {
+          "heading": "V hút",
+          "cell": {
+            "value": 0.8,
+            "raw": "0.8",
+            "formula": null
+          }
+        },
+        "E29": {
+          "heading": "conc",
+          "cell": {
+            "value": 0.7647727272727273,
+            "raw": "0.76477272727272727",
+            "formula": null
+          }
+        },
+        "F29": {
+          "heading": "conc'",
+          "cell": {
+            "value": 0.6465909090909092,
+            "raw": "0.64659090909090922",
+            "formula": null
+          }
+        },
+        "G29": {
+          "heading": "TB",
+          "cell": {
+            "value": 0.7056818181818183,
+            "raw": "0.7056818181818183",
+            "formula": null
+          }
+        },
+        "H29": {
+          "heading": "HSHL",
+          "cell": {
+            "value": 1.25,
+            "raw": "1.25",
+            "formula": null
+          }
+        },
+        "I29": {
+          "heading": "ppb",
+          "cell": {
+            "value": 0.8821022727272729,
+            "raw": "0.88210227272727293",
+            "formula": null
+          }
+        },
+        "J29": {
+          "heading": "w (g)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "K29": {
+          "heading": "V trích (ml)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "L29": {
+          "heading": "Cd, ug/kg",
+          "cell": {
+            "value": 0.882102272727273,
+            "raw": "0.88210227272727304",
+            "formula": null
+          }
+        },
+        "M29": {
+          "heading": "Cd, mg/kg",
+          "cell": {
+            "value": 0.000882102272727273,
+            "raw": "8.8210227272727301E-4",
+            "formula": null
+          }
+        }
+      },
+      "cMeasuredReportScale": 0.882102272727273
+    },
+    {
+      "groupId": "0.12",
+      "label": 0.12,
+      "phMean": 6.24,
+      "phCells": {
+        "A": {
+          "value": 0.12,
+          "raw": "0.12",
+          "formula": null
+        },
+        "B": {
+          "value": 6.26,
+          "raw": "6.26",
+          "formula": null
+        },
+        "C": {
+          "value": 6.22,
+          "raw": "6.22",
+          "formula": null
+        },
+        "D": {
+          "value": 6.24,
+          "raw": "6.24",
+          "formula": null
+        }
+      },
+      "labCells": {
+        "A30": {
+          "heading": null,
+          "cell": {
+            "value": 0.12,
+            "raw": "0.12",
+            "formula": null
+          }
+        },
+        "B30": {
+          "heading": "abs",
+          "cell": {
+            "value": 0.0931,
+            "raw": "9.3100000000000002E-2",
+            "formula": null
+          }
+        },
+        "C30": {
+          "heading": "abs'",
+          "cell": {
+            "value": 0.0951,
+            "raw": "9.5100000000000004E-2",
+            "formula": null
+          }
+        },
+        "D30": {
+          "heading": "V hút",
+          "cell": {
+            "value": 0.8,
+            "raw": "0.8",
+            "formula": null
+          }
+        },
+        "E30": {
+          "heading": "conc",
+          "cell": {
+            "value": 0.6125,
+            "raw": "0.61250000000000004",
+            "formula": null
+          }
+        },
+        "F30": {
+          "heading": "conc'",
+          "cell": {
+            "value": 0.6352272727272729,
+            "raw": "0.63522727272727286",
+            "formula": null
+          }
+        },
+        "G30": {
+          "heading": "TB",
+          "cell": {
+            "value": 0.6238636363636365,
+            "raw": "0.62386363636363651",
+            "formula": null
+          }
+        },
+        "H30": {
+          "heading": "HSHL",
+          "cell": {
+            "value": 1.25,
+            "raw": "1.25",
+            "formula": null
+          }
+        },
+        "I30": {
+          "heading": "ppb",
+          "cell": {
+            "value": 0.7798295454545456,
+            "raw": "0.77982954545454564",
+            "formula": null
+          }
+        },
+        "J30": {
+          "heading": "w (g)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "K30": {
+          "heading": "V trích (ml)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "L30": {
+          "heading": "Cd, ug/kg",
+          "cell": {
+            "value": 0.7798295454545456,
+            "raw": "0.77982954545454564",
+            "formula": null
+          }
+        },
+        "M30": {
+          "heading": "Cd, mg/kg",
+          "cell": {
+            "value": 0.0007798295454545457,
+            "raw": "7.7982954545454568E-4",
+            "formula": null
+          }
+        }
+      },
+      "cMeasuredReportScale": 0.7798295454545456
+    },
+    {
+      "groupId": "0.24",
+      "label": 0.24,
+      "phMean": 6.73,
+      "phCells": {
+        "A": {
+          "value": 0.24,
+          "raw": "0.24",
+          "formula": null
+        },
+        "B": {
+          "value": 6.74,
+          "raw": "6.74",
+          "formula": null
+        },
+        "C": {
+          "value": 6.72,
+          "raw": "6.72",
+          "formula": null
+        },
+        "D": {
+          "value": 6.73,
+          "raw": "6.73",
+          "formula": null
+        }
+      },
+      "labCells": {
+        "A31": {
+          "heading": null,
+          "cell": {
+            "value": 0.24,
+            "raw": "0.24",
+            "formula": null
+          }
+        },
+        "B31": {
+          "heading": "abs",
+          "cell": {
+            "value": 0.0836,
+            "raw": "8.3599999999999994E-2",
+            "formula": null
+          }
+        },
+        "C31": {
+          "heading": "abs'",
+          "cell": {
+            "value": 0.0915,
+            "raw": "9.1499999999999998E-2",
+            "formula": null
+          }
+        },
+        "D31": {
+          "heading": "V hút",
+          "cell": {
+            "value": 0.8,
+            "raw": "0.8",
+            "formula": null
+          }
+        },
+        "E31": {
+          "heading": "conc",
+          "cell": {
+            "value": 0.5045454545454545,
+            "raw": "0.50454545454545452",
+            "formula": null
+          }
+        },
+        "F31": {
+          "heading": "conc'",
+          "cell": {
+            "value": 0.5943181818181819,
+            "raw": "0.59431818181818186",
+            "formula": null
+          }
+        },
+        "G31": {
+          "heading": "TB",
+          "cell": {
+            "value": 0.5494318181818182,
+            "raw": "0.54943181818181819",
+            "formula": null
+          }
+        },
+        "H31": {
+          "heading": "HSHL",
+          "cell": {
+            "value": 1.25,
+            "raw": "1.25",
+            "formula": null
+          }
+        },
+        "I31": {
+          "heading": "ppb",
+          "cell": {
+            "value": 0.6867897727272727,
+            "raw": "0.68678977272727271",
+            "formula": null
+          }
+        },
+        "J31": {
+          "heading": "w (g)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "K31": {
+          "heading": "V trích (ml)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "L31": {
+          "heading": "Cd, ug/kg",
+          "cell": {
+            "value": 0.6867897727272727,
+            "raw": "0.68678977272727271",
+            "formula": null
+          }
+        },
+        "M31": {
+          "heading": "Cd, mg/kg",
+          "cell": {
+            "value": 0.0006867897727272727,
+            "raw": "6.8678977272727273E-4",
+            "formula": null
+          }
+        }
+      },
+      "cMeasuredReportScale": 0.6867897727272727
+    },
+    {
+      "groupId": "0.48",
+      "label": 0.48,
+      "phMean": 7.27,
+      "phCells": {
+        "A": {
+          "value": 0.48,
+          "raw": "0.48",
+          "formula": null
+        },
+        "B": {
+          "value": 7.24,
+          "raw": "7.24",
+          "formula": null
+        },
+        "C": {
+          "value": 7.3,
+          "raw": "7.3",
+          "formula": null
+        },
+        "D": {
+          "value": 7.27,
+          "raw": "7.27",
+          "formula": null
+        }
+      },
+      "labCells": {
+        "A32": {
+          "heading": null,
+          "cell": {
+            "value": 0.48,
+            "raw": "0.48",
+            "formula": null
+          }
+        },
+        "B32": {
+          "heading": "abs",
+          "cell": {
+            "value": 0.0687,
+            "raw": "6.8699999999999997E-2",
+            "formula": null
+          }
+        },
+        "C32": {
+          "heading": "abs'",
+          "cell": {
+            "value": 0.0601,
+            "raw": "6.0100000000000001E-2",
+            "formula": null
+          }
+        },
+        "D32": {
+          "heading": "V hút",
+          "cell": {
+            "value": 0.8,
+            "raw": "0.8",
+            "formula": null
+          }
+        },
+        "E32": {
+          "heading": "conc",
+          "cell": {
+            "value": 0.3352272727272727,
+            "raw": "0.33522727272727271",
+            "formula": null
+          }
+        },
+        "F32": {
+          "heading": "conc'",
+          "cell": {
+            "value": 0.23750000000000004,
+            "raw": "0.23750000000000004",
+            "formula": null
+          }
+        },
+        "G32": {
+          "heading": "TB",
+          "cell": {
+            "value": 0.2863636363636364,
+            "raw": "0.28636363636363638",
+            "formula": null
+          }
+        },
+        "H32": {
+          "heading": "HSHL",
+          "cell": {
+            "value": 1.25,
+            "raw": "1.25",
+            "formula": null
+          }
+        },
+        "I32": {
+          "heading": "ppb",
+          "cell": {
+            "value": 0.35795454545454547,
+            "raw": "0.35795454545454547",
+            "formula": null
+          }
+        },
+        "J32": {
+          "heading": "w (g)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "K32": {
+          "heading": "V trích (ml)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "L32": {
+          "heading": "Cd, ug/kg",
+          "cell": {
+            "value": 0.35795454545454547,
+            "raw": "0.35795454545454547",
+            "formula": null
+          }
+        },
+        "M32": {
+          "heading": "Cd, mg/kg",
+          "cell": {
+            "value": 0.00035795454545454547,
+            "raw": "3.5795454545454547E-4",
+            "formula": null
+          }
+        }
+      },
+      "cMeasuredReportScale": 0.35795454545454547
+    },
+    {
+      "groupId": "0.96",
+      "label": 0.96,
+      "phMean": 7.5649999999999995,
+      "phCells": {
+        "A": {
+          "value": 0.96,
+          "raw": "0.96",
+          "formula": null
+        },
+        "B": {
+          "value": 7.53,
+          "raw": "7.53",
+          "formula": null
+        },
+        "C": {
+          "value": 7.6,
+          "raw": "7.6",
+          "formula": null
+        },
+        "D": {
+          "value": 7.5649999999999995,
+          "raw": "7.5649999999999995",
+          "formula": null
+        }
+      },
+      "labCells": {
+        "A33": {
+          "heading": null,
+          "cell": {
+            "value": 0.96,
+            "raw": "0.96",
+            "formula": null
+          }
+        },
+        "B33": {
+          "heading": "abs",
+          "cell": {
+            "value": 0.0529,
+            "raw": "5.2900000000000003E-2",
+            "formula": null
+          }
+        },
+        "C33": {
+          "heading": "abs'",
+          "cell": {
+            "value": 0.0517,
+            "raw": "5.1700000000000003E-2",
+            "formula": null
+          }
+        },
+        "D33": {
+          "heading": "V hút",
+          "cell": {
+            "value": 0.8,
+            "raw": "0.8",
+            "formula": null
+          }
+        },
+        "E33": {
+          "heading": "conc",
+          "cell": {
+            "value": 0.15568181818181823,
+            "raw": "0.15568181818181823",
+            "formula": null
+          }
+        },
+        "F33": {
+          "heading": "conc'",
+          "cell": {
+            "value": 0.1420454545454546,
+            "raw": "0.14204545454545461",
+            "formula": null
+          }
+        },
+        "G33": {
+          "heading": "TB",
+          "cell": {
+            "value": 0.14886363636363642,
+            "raw": "0.14886363636363642",
+            "formula": null
+          }
+        },
+        "H33": {
+          "heading": "HSHL",
+          "cell": {
+            "value": 1.25,
+            "raw": "1.25",
+            "formula": null
+          }
+        },
+        "I33": {
+          "heading": "ppb",
+          "cell": {
+            "value": 0.18607954545454553,
+            "raw": "0.18607954545454553",
+            "formula": null
+          }
+        },
+        "J33": {
+          "heading": "w (g)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "K33": {
+          "heading": "V trích (ml)",
+          "cell": {
+            "value": 20.0,
+            "raw": "20",
+            "formula": null
+          }
+        },
+        "L33": {
+          "heading": "Cd, ug/kg",
+          "cell": {
+            "value": 0.18607954545454553,
+            "raw": "0.18607954545454553",
+            "formula": null
+          }
+        },
+        "M33": {
+          "heading": "Cd, mg/kg",
+          "cell": {
+            "value": 0.00018607954545454554,
+            "raw": "1.8607954545454554E-4",
+            "formula": null
+          }
+        }
+      },
+      "cMeasuredReportScale": 0.18607954545454553
+    }
+  ],
+  "readings": [
+    {
+      "code": "CD01",
+      "groupId": "Không vôi",
+      "replicate": "A",
+      "ph": 4.44,
+      "phCell": "B4"
+    },
+    {
+      "code": "CD02",
+      "groupId": "Không vôi",
+      "replicate": "B",
+      "ph": 4.45,
+      "phCell": "C4"
+    },
+    {
+      "code": "CD03",
+      "groupId": "0.015",
+      "replicate": "A",
+      "ph": 4.9,
+      "phCell": "B5"
+    },
+    {
+      "code": "CD04",
+      "groupId": "0.015",
+      "replicate": "B",
+      "ph": 4.83,
+      "phCell": "C5"
+    },
+    {
+      "code": "CD05",
+      "groupId": "0.03",
+      "replicate": "A",
+      "ph": 5.2,
+      "phCell": "B6"
+    },
+    {
+      "code": "CD06",
+      "groupId": "0.03",
+      "replicate": "B",
+      "ph": 5.18,
+      "phCell": "C6"
+    },
+    {
+      "code": "CD07",
+      "groupId": "0.06",
+      "replicate": "A",
+      "ph": 5.86,
+      "phCell": "B7"
+    },
+    {
+      "code": "CD08",
+      "groupId": "0.06",
+      "replicate": "B",
+      "ph": 5.96,
+      "phCell": "C7"
+    },
+    {
+      "code": "CD09",
+      "groupId": "0.12",
+      "replicate": "A",
+      "ph": 6.26,
+      "phCell": "B8"
+    },
+    {
+      "code": "CD10",
+      "groupId": "0.12",
+      "replicate": "B",
+      "ph": 6.22,
+      "phCell": "C8"
+    },
+    {
+      "code": "CD11",
+      "groupId": "0.24",
+      "replicate": "A",
+      "ph": 6.74,
+      "phCell": "B9"
+    },
+    {
+      "code": "CD12",
+      "groupId": "0.24",
+      "replicate": "B",
+      "ph": 6.72,
+      "phCell": "C9"
+    },
+    {
+      "code": "CD13",
+      "groupId": "0.48",
+      "replicate": "A",
+      "ph": 7.24,
+      "phCell": "B10"
+    },
+    {
+      "code": "CD14",
+      "groupId": "0.48",
+      "replicate": "B",
+      "ph": 7.3,
+      "phCell": "C10"
+    },
+    {
+      "code": "CD15",
+      "groupId": "0.96",
+      "replicate": "A",
+      "ph": 7.53,
+      "phCell": "B11"
+    },
+    {
+      "code": "CD16",
+      "groupId": "0.96",
+      "replicate": "B",
+      "ph": 7.6,
+      "phCell": "C11"
+    }
+  ]
+}
