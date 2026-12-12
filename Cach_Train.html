@@ -18,7 +18,7 @@ python ml/multicrop/train_crop_head.py
 python ml/trunk-disease/train.py
 python ml/multicrop/train_photo_gate.py</pre>
 <p>Đọc F1 từng lớp, ma trận nhầm lẫn và tỷ lệ ảnh bị từ chối. Thử ảnh mờ, lá khác loại và thân/quả. Kiểm tra ONNX trên web và Android trước khi thay model. Script cổng ảnh chỉ cập nhật ONNX khi truyền <code>--write</code>.</p></article>
-<article class="train-block" id="train-chatbot"><h3>2. Chatbot · Học ý định, tra cứu và SFT</h3>
+<article class="train-block" id="train-chatbot"><h3>2. Chatbot · Học ý định, tra cứu và SFT</h3><p><a class="button" href="Mau_Chatbot.html">Xem mẫu gốc, biến thể và câu trả lời</a></p>
 <ol><li><strong>Nhận ý định:</strong> thêm cách nói tự nhiên vào đúng nhãn trong <code>ml/dialogue/examples.json</code>. Giữ một tập câu riêng để đo F1 theo nhãn, nhất là câu tiếng Việt không dấu và câu ngoài phạm vi.</li><li><strong>Tra FAQ:</strong> cập nhật câu hỏi, đáp án và nguồn trong <code>src/data/faq_corpus.json</code>. Chạy thử truy xuất và so xem FAQ đúng có vào Top 3 hay không.</li><li><strong>SFT thử nghiệm:</strong> nạp <code>chatbot_train_mo_rong.jsonl</code> làm train và <code>chatbot_validation.jsonl</code> làm eval. Dữ liệu có cột <code>messages</code>. Chọn mô hình instruct có chat template hỗ trợ vai trò system/user/assistant, sau đó dùng một lượt train thử với TRL và PEFT/LoRA trên mô hình có giấy phép phù hợp. Giữ holdout cho lượt chấm cuối.</li></ol>
 <pre>python -m pip install scikit-learn
 python ml/dialogue/train.py
